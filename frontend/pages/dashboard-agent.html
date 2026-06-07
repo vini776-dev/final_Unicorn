@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agent Dashboard | Unicorn Vista Realty</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="icon" href="../images/logo.png" type="image/png"/>
+  <style>
+    body { background: var(--bg-light); }
+    .dash-layout { display:grid; grid-template-columns:260px 1fr; min-height:100vh; padding-top:72px; }
+    @media(max-width:900px){ .dash-layout{grid-template-columns:1fr;} .dash-sidebar{display:none;} }
+    .dash-sidebar { background:#fff; border-right:1px solid var(--border); padding:28px 0; position:sticky; top:72px; height:calc(100vh - 72px); overflow-y:auto; }
+    .sidebar-user { padding:0 24px 24px; border-bottom:1px solid var(--border); margin-bottom:16px; }
+    .user-avatar { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(--gold-main),#B8923A); display:flex; align-items:center; justify-content:center; font-size:22px; color:#fff; font-family:var(--font-display); font-weight:700; margin-bottom:12px; }
+    .user-name { font-size:15px; font-weight:500; color:var(--text-dark); }
+    .user-role { font-size:11px; color:var(--gold-main); text-transform:uppercase; letter-spacing:1px; font-weight:500; margin-top:2px; }
+    .sidebar-nav a { display:flex; align-items:center; gap:12px; padding:12px 24px; font-size:14px; color:var(--text-mid); transition:all 0.2s; border-left:3px solid transparent; }
+    .sidebar-nav a:hover, .sidebar-nav a.active { background:var(--purple-pale); color:var(--purple-main); border-left-color:var(--purple-main); font-weight:500; }
+    .sidebar-nav .nav-icon { font-size:18px; width:22px; text-align:center; }
+    .sidebar-divider { height:1px; background:var(--border); margin:12px 24px; }
+
+    .dash-main { padding:32px; }
+    .dash-greeting { font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--purple-deep); margin-bottom:4px; }
+    .dash-subtitle { font-size:14px; color:var(--text-soft); margin-bottom:32px; }
+
+    .stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin-bottom:32px; }
+    .stat-card { background:#fff; border-radius:var(--radius-md); border:1px solid var(--border); padding:20px; box-shadow:var(--shadow-sm); }
+    .stat-icon { font-size:28px; margin-bottom:10px; }
+    .stat-num { font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--purple-main); }
+    .stat-label { font-size:12px; color:var(--text-soft); margin-top:2px; }
+
+    .dash-section { background:#fff; border-radius:var(--radius-md); border:1px solid var(--border); padding:24px; margin-bottom:24px; box-shadow:var(--shadow-sm); }
+    .dash-section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:12px; }
+    .dash-section-title { font-family:var(--font-display); font-size:19px; font-weight:600; color:var(--purple-deep); }
+
+    /* MY LISTINGS TABLE */
+    .listings-table { width:100%; border-collapse:collapse; }
+    .listings-table th { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-soft); font-weight:500; padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); background:var(--purple-pale); }
+    .listings-table td { padding:14px 12px; font-size:13px; color:var(--text-dark); border-bottom:1px solid var(--border); vertical-align:middle; }
+    .listings-table tr:last-child td { border-bottom:none; }
+    .listings-table tr:hover td { background:var(--bg-light); }
+    .status-badge { font-size:11px; padding:4px 10px; border-radius:20px; font-weight:500; }
+    .status-active { background:#D1F2EB; color:#1E8449; }
+    .status-pending { background:#FFF3CD; color:#856404; }
+    .status-sold { background:#FDECEA; color:#C62828; }
+    .action-btns { display:flex; gap:8px; }
+    .action-btn { padding:5px 12px; border-radius:6px; font-size:12px; font-weight:500; cursor:pointer; border:none; font-family:var(--font-body); transition:all 0.2s; }
+    .edit-btn { background:var(--purple-pale); color:var(--purple-main); }
+    .edit-btn:hover { background:var(--purple-main); color:#fff; }
+    .del-btn { background:#FDECEA; color:#C62828; }
+    .del-btn:hover { background:#C62828; color:#fff; }
+
+    /* ADD PROPERTY FORM */
+    .add-form { display:none; }
+    .add-form.show { display:block; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media(max-width:600px){ .form-grid{grid-template-columns:1fr;} }
+    .form-group { margin-bottom:0; }
+    .form-group label { display:block; font-size:11px; font-weight:500; color:var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-bottom:7px; }
+    .form-group input, .form-group select, .form-group textarea { width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:14px; color:var(--text-dark); outline:none; transition:all 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--purple-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
+    .form-full { grid-column:1/-1; }
+    .img-upload { border:2px dashed var(--border); border-radius:var(--radius-md); padding:32px; text-align:center; cursor:pointer; transition:all 0.2s; }
+    .img-upload:hover { border-color:var(--purple-main); background:var(--purple-pale); }
+    .img-upload-icon { font-size:36px; margin-bottom:8px; }
+    .img-upload-text { font-size:13px; color:var(--text-soft); }
+
+    /* ENQUIRIES */
+    .enq-item { display:flex; justify-content:space-between; align-items:flex-start; padding:16px; border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:12px; gap:12px; flex-wrap:wrap; }
+    .enq-from { font-size:14px; font-weight:500; color:var(--text-dark); }
+    .enq-msg { font-size:13px; color:var(--text-soft); margin-top:4px; }
+    .enq-prop-name { font-size:12px; color:var(--purple-main); font-weight:500; margin-top:4px; }
+    .enq-status { font-size:11px; padding:4px 12px; border-radius:20px; font-weight:500; white-space:nowrap; }
+    .enq-new { background:#FFF3CD; color:#856404; }
+    .enq-replied { background:#D1F2EB; color:#1E8449; }
+    .reply-btn { padding:6px 14px; background:var(--purple-pale); color:var(--purple-main); border:none; border-radius:6px; font-size:12px; font-weight:500; cursor:pointer; font-family:var(--font-body); transition:all 0.2s; }
+    .reply-btn:hover { background:var(--purple-main); color:#fff; }
+    @media(max-width:600px){ .listings-table{font-size:12px;} .listings-table th,.listings-table td{padding:10px 8px;} }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/logo.png" alt="Logo"/>
+    <div class="nav-logo-text">
+      <span class="brand">Unicorn Vista Realty</span>
+      <span class="tagline">Agent Portal</span>
+    </div>
+  </a>
+  <div class="nav-actions">
+    <span style="font-size:13px;color:var(--text-soft);">Agent: <strong id="navName">Agent</strong></span>
+    <button onclick="logout()" class="btn-outline" style="padding:8px 18px;font-size:13px;">Logout</button>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar">
+    <div class="sidebar-user">
+      <div class="user-avatar">A</div>
+      <div class="user-name" id="sidebarName">Agent</div>
+      <div class="user-role">🏢 Agent</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="active"><span class="nav-icon">📊</span> Overview</a>
+      <a href="#my-listings"><span class="nav-icon">🏠</span> My Listings</a>
+      <a href="#add-property"><span class="nav-icon">➕</span> Add Property</a>
+      <a href="#enquiries"><span class="nav-icon">📩</span> Enquiries</a>
+      <div class="sidebar-divider"></div>
+      <a href="listings.html"><span class="nav-icon">🔍</span> Browse All</a>
+      <a href="#" onclick="logout()"><span class="nav-icon">🚪</span> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-greeting">Agent Dashboard 🏢</div>
+    <div class="dash-subtitle">Manage your property listings and client enquiries.</div>
+
+    <!-- STATS -->
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-icon">🏠</div><div class="stat-num">5</div><div class="stat-label">Active Listings</div></div>
+      <div class="stat-card"><div class="stat-icon">📩</div><div class="stat-num">12</div><div class="stat-label">Total Enquiries</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-num">3</div><div class="stat-label">Deals Closed</div></div>
+      <div class="stat-card"><div class="stat-icon">👁️</div><div class="stat-num">248</div><div class="stat-label">Total Views</div></div>
+    </div>
+
+    <!-- MY LISTINGS -->
+    <div class="dash-section" id="my-listings">
+      <div class="dash-section-header">
+        <div class="dash-section-title">🏠 My Listings</div>
+        <button class="btn-primary" style="padding:9px 18px;font-size:13px;" onclick="toggleAddForm()">➕ Add Property</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="listings-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Views</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2 BHK Flat</strong><br/><small style="color:var(--text-soft);">Vasai West</small></td>
+              <td>Buy</td>
+              <td>₹42L</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td>87</td>
+              <td><div class="action-btns"><button class="action-btn edit-btn">✏️ Edit</button><button class="action-btn del-btn" onclick="this.closest('tr').remove()">🗑️</button></div></td>
+            </tr>
+            <tr>
+              <td><strong>3 BHK Apartment</strong><br/><small style="color:var(--text-soft);">Virar East</small></td>
+              <td>Rent</td>
+              <td>₹14K/mo</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td>64</td>
+              <td><div class="action-btns"><button class="action-btn edit-btn">✏️ Edit</button><button class="action-btn del-btn" onclick="this.closest('tr').remove()">🗑️</button></div></td>
+            </tr>
+            <tr>
+              <td><strong>Plot 1200sqft</strong><br/><small style="color:var(--text-soft);">Nalasopara East</small></td>
+              <td>Sell</td>
+              <td>₹28L</td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+              <td>42</td>
+              <td><div class="action-btns"><button class="action-btn edit-btn">✏️ Edit</button><button class="action-btn del-btn" onclick="this.closest('tr').remove()">🗑️</button></div></td>
+            </tr>
+            <tr>
+              <td><strong>1 BHK Flat</strong><br/><small style="color:var(--text-soft);">Nalasopara West</small></td>
+              <td>Buy</td>
+              <td>₹25L</td>
+              <td><span class="status-badge status-sold">Sold</span></td>
+              <td>55</td>
+              <td><div class="action-btns"><button class="action-btn edit-btn">✏️ Edit</button><button class="action-btn del-btn" onclick="this.closest('tr').remove()">🗑️</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADD PROPERTY FORM -->
+    <div class="dash-section add-form" id="add-property">
+      <div class="dash-section-header">
+        <div class="dash-section-title">➕ Add New Property</div>
+        <button onclick="toggleAddForm()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-soft);">✕</button>
+      </div>
+      <input type="hidden" id="editingId"/>
+      <div class="form-grid">
+        <div class="form-group form-full"><label>Property Title</label><input type="text" id="prop-title" placeholder="e.g. 2 BHK Flat Near Station"/></div>
+        <div class="form-group"><label>Listing Type</label>
+          <select id="prop-type"><option value="buy">Buy</option><option value="rent">Rent</option><option value="sell">Sell</option></select>
+        </div>
+        <div class="form-group"><label>Property Type</label>
+          <select id="prop-proptype"><option value="flat">Flat / Apartment</option><option value="house">Independent House</option><option value="plot">Plot / Land</option><option value="shop">Shop / Office</option><option value="villa">Villa</option><option value="rowhouse">Row House</option></select>
+        </div>
+        <div class="form-group"><label>BHK</label>
+          <select id="prop-bhk"><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4+ BHK</option><option value="0">N/A (Plot)</option></select>
+        </div>
+        <div class="form-group"><label>Price (₹)</label><input type="number" id="prop-price" placeholder="e.g. 4200000"/></div>
+        <div class="form-group"><label>Area (sq.ft)</label><input type="number" id="prop-area" placeholder="e.g. 850"/></div>
+        <div class="form-group"><label>Locality</label>
+          <select id="prop-locality">
+            <option>Vasai East</option><option>Vasai West</option>
+            <option>Virar East</option><option>Virar West</option>
+            <option>Nalasopara East</option><option>Nalasopara West</option>
+            <option>Arnala</option><option>Agashi</option><option>Pelhar</option><option>Nallasopara</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Floor</label><input type="text" id="prop-floor" placeholder="e.g. 5th of 10"/></div>
+        <div class="form-group form-full"><label>Full Address</label><input type="text" id="prop-address" placeholder="Society name, street, landmark..."/></div>
+        <div class="form-group"><label>RERA Number (if any)</label><input type="text" id="prop-rera" placeholder="e.g. P99000012345"/></div>
+        <div class="form-group form-full"><label>Description</label>
+          <textarea id="prop-desc" rows="4" placeholder="Describe the property — features, nearby landmarks, society name..."></textarea>
+        </div>
+        <div class="form-group form-full">
+          <label>Amenities</label>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13px;padding:8px 0;" id="prop-amenities">
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="security" style="width:auto;"> 24/7 Security</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="lift" style="width:auto;"> Lift</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="parking" style="width:auto;"> Parking</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="water" style="width:auto;"> Water Supply</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="power" style="width:auto;"> Power Backup</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="gym" style="width:auto;"> Gym</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="pool" style="width:auto;"> Swimming Pool</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="cctv" style="width:auto;"> CCTV</label>
+          </div>
+        </div>
+        <div class="form-group form-full">
+          <label>Property Images</label>
+          <div class="img-upload" onclick="document.getElementById('imgInput').click()">
+            <div class="img-upload-icon">📸</div>
+            <div class="img-upload-text">Click to upload photos (JPG, PNG — max 5MB each)</div>
+          </div>
+          <input type="file" id="imgInput" multiple accept="image/*" style="display:none"/>
+          <div id="imgPreview" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;"></div>
+          <div style="font-size:11px;color:var(--text-soft);margin-top:6px;">📌 Image upload to Cloudinary will work once backend is running.</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button id="submitPropBtn" class="btn-primary" onclick="submitProperty()">✅ Submit Listing</button>
+        <button class="btn-outline" onclick="toggleAddForm()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- ENQUIRIES -->
+    <div class="dash-section" id="enquiries">
+      <div class="dash-section-header">
+        <div class="dash-section-title">📩 Client Enquiries</div>
+        <span style="font-size:13px;color:var(--text-soft);">3 new</span>
+      </div>
+      <div class="enq-item">
+        <div>
+          <div class="enq-from">Rahul Sharma &nbsp;·&nbsp; +91 98765 43210</div>
+          <div class="enq-prop-name">2 BHK Flat – Vasai West</div>
+          <div class="enq-msg">Interested in visiting this weekend. Is it still available?</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+          <span class="enq-status enq-new">🔔 New</span>
+          <button class="reply-btn" onclick="alert('Calling +91 98765 43210...')">📞 Call</button>
+        </div>
+      </div>
+      <div class="enq-item">
+        <div>
+          <div class="enq-from">Priya Nair &nbsp;·&nbsp; +91 90123 45678</div>
+          <div class="enq-prop-name">3 BHK Apartment – Virar East</div>
+          <div class="enq-msg">What is the exact maintenance charge? Any negotiation on rent?</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+          <span class="enq-status enq-replied">✅ Replied</span>
+          <button class="reply-btn">✉️ Message</button>
+        </div>
+      </div>
+      <div class="enq-item">
+        <div>
+          <div class="enq-from">Suresh Patil &nbsp;·&nbsp; +91 77801 23456</div>
+          <div class="enq-prop-name">Plot – Nalasopara East</div>
+          <div class="enq-msg">Is the plot RERA approved? Need documents urgently.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+          <span class="enq-status enq-new">🔔 New</span>
+          <button class="reply-btn" onclick="alert('Calling +91 77801 23456...')">📞 Call</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  // ── Auth check ──
+  if (!isLoggedIn() || getRole() !== 'agent') window.location.href = 'login.html?role=agent';
+
+  const user = getUser();
+  if (user) {
+    document.getElementById('navName').textContent      = user.firstName;
+    document.getElementById('sidebarName').textContent  = `${user.firstName} ${user.lastName}`;
+  }
+
+  // ── Selected images for upload ──
+  let selectedImages = [];
+
+  // ── Load agent's listings ──
+  async function loadMyListings() {
+    try {
+      const data = await Properties.getMine();
+      const tbody = document.querySelector('#my-listings table tbody');
+      if (!tbody) return;
+
+      // Update stat cards
+      const active  = data.properties.filter(p => p.status === 'active').length;
+      const totalViews = data.properties.reduce((s, p) => s + (p.views || 0), 0);
+      const statCards = document.querySelectorAll('.stat-card');
+      if (statCards[0]) statCards[0].querySelector('.stat-num').textContent = active;
+      if (statCards[3]) statCards[3].querySelector('.stat-num').textContent = totalViews;
+
+      if (!data.properties || data.properties.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-soft);">No listings yet. Add your first property!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = data.properties.map(p => `
+        <tr data-id="${p._id}">
+          <td>
+            <strong>${p.title}</strong><br/>
+            <small style="color:var(--text-soft);">${p.locality}</small>
+          </td>
+          <td style="text-transform:capitalize;">${p.listingType}</td>
+          <td>${formatPrice(p.price, p.priceUnit)}</td>
+          <td><span class="status-badge status-${p.status === 'active' ? 'active' : p.status === 'pending' ? 'pending' : 'sold'}">${p.status.charAt(0).toUpperCase() + p.status.slice(1)}</span></td>
+          <td>${p.views || 0}</td>
+          <td>
+            <div class="action-btns">
+              <button class="action-btn edit-btn" onclick="editProperty('${p._id}')">✏️ Edit</button>
+              <button class="action-btn del-btn"  onclick="deleteProperty('${p._id}', this)">🗑️</button>
+            </div>
+          </td>
+        </tr>`).join('');
+    } catch(err) {
+      console.log('Using static listing data — backend offline.');
+    }
+  }
+
+  // ── Delete property ──
+  async function deleteProperty(id, btn) {
+    if (!confirm('Delete this property? This cannot be undone.')) return;
+    try {
+      await Properties.delete(id);
+      btn.closest('tr').remove();
+      showToast('Property deleted.');
+      loadMyListings();
+    } catch(err) {
+      showToast(err.message, 'error');
+    }
+  }
+
+  // ── Edit property (pre-fill form) ──
+  async function editProperty(id) {
+    try {
+      const data = await Properties.getOne(id);
+      const p    = data.property;
+      fillForm(p);
+      document.getElementById('editingId').value = id;
+      document.getElementById('add-property').classList.add('show');
+      document.querySelector('#add-property .dash-section-title').textContent = '✏️ Edit Property';
+      document.getElementById('add-property').scrollIntoView({ behavior: 'smooth' });
+    } catch(err) {
+      showToast(err.message, 'error');
+    }
+  }
+
+  function fillForm(p) {
+    setField('prop-title',    p.title);
+    setField('prop-type',     p.listingType);
+    setField('prop-proptype', p.propertyType);
+    setField('prop-bhk',      p.bhk);
+    setField('prop-price',    p.price);
+    setField('prop-area',     p.area);
+    setField('prop-locality', p.locality);
+    setField('prop-floor',    p.floor);
+    setField('prop-address',  p.address);
+    setField('prop-desc',     p.description);
+    setField('prop-rera',     p.reraNumber);
+    document.querySelectorAll('#prop-amenities input[type=checkbox]').forEach(cb => {
+      cb.checked = p.amenities?.includes(cb.value) || false;
+    });
+  }
+
+  function setField(id, val) {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null) el.value = val;
+  }
+
+  // ── Image preview ──
+  document.getElementById('imgInput')?.addEventListener('change', function() {
+    selectedImages = Array.from(this.files);
+    const preview = document.getElementById('imgPreview');
+    if (!preview) return;
+    preview.innerHTML = selectedImages.map((f, i) => `
+      <div style="position:relative;display:inline-block;">
+        <img src="${URL.createObjectURL(f)}" style="width:90px;height:70px;object-fit:cover;border-radius:8px;border:2px solid var(--border);"/>
+        <button onclick="removeImg(${i})" style="position:absolute;top:-6px;right:-6px;background:#E53E3E;color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:12px;cursor:pointer;line-height:1;">✕</button>
+      </div>`).join('');
+  });
+
+  function removeImg(index) {
+    selectedImages.splice(index, 1);
+    const dt = new DataTransfer();
+    selectedImages.forEach(f => dt.items.add(f));
+    document.getElementById('imgInput').files = dt.files;
+    document.getElementById('imgInput').dispatchEvent(new Event('change'));
+  }
+
+  // ── Submit / Update property ──
+  async function submitProperty() {
+    const editingId = document.getElementById('editingId')?.value;
+
+    const title       = document.getElementById('prop-title')?.value.trim();
+    const listingType = document.getElementById('prop-type')?.value;
+    const propertyType= document.getElementById('prop-proptype')?.value;
+    const bhk         = document.getElementById('prop-bhk')?.value;
+    const price       = document.getElementById('prop-price')?.value;
+    const area        = document.getElementById('prop-area')?.value;
+    const locality    = document.getElementById('prop-locality')?.value;
+    const floor       = document.getElementById('prop-floor')?.value;
+    const address     = document.getElementById('prop-address')?.value;
+    const description = document.getElementById('prop-desc')?.value;
+    const reraNumber  = document.getElementById('prop-rera')?.value;
+    const amenities   = Array.from(document.querySelectorAll('#prop-amenities input[type=checkbox]:checked')).map(cb => cb.value);
+
+    if (!title || !price || !locality || !description) {
+      showToast('Please fill Title, Price, Location and Description.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('submitPropBtn');
+    btn.disabled = true;
+
+    // ── Step 1: Upload images if selected ──
+    let images = [];
+    if (selectedImages.length > 0) {
+      btn.textContent = `📸 Uploading ${selectedImages.length} image(s)...`;
+      try {
+        const uploadData = await Upload.images(selectedImages);
+        images = uploadData.images;
+        showToast(`📸 ${images.length} image(s) uploaded!`);
+      } catch(err) {
+        showToast('Image upload failed. Property will be saved without images.', 'error');
+      }
+    }
+
+    // ── Step 2: Save property ──
+    btn.textContent = editingId ? 'Updating...' : 'Submitting...';
+
+    const payload = {
+      title, listingType, propertyType,
+      bhk: Number(bhk) || 0,
+      price: Number(price),
+      area: Number(area) || 0,
+      locality, floor, address, description, reraNumber,
+      isReraApproved: !!reraNumber,
+      amenities,
+      ...(images.length > 0 && { images }),
+    };
+
+    try {
+      if (editingId) {
+        await Properties.update(editingId, payload);
+        showToast('✅ Property updated successfully!');
+        document.getElementById('editingId').value = '';
+        document.querySelector('#add-property .dash-section-title').textContent = '➕ Add New Property';
+      } else {
+        await Properties.create(payload);
+        showToast('✅ Property submitted! Admin will review within 24 hours.');
+      }
+
+      document.getElementById('add-property').classList.remove('show');
+      clearForm();
+      loadMyListings();
+    } catch(err) {
+      showToast(err.message || 'Failed to submit. Is backend running?', 'error');
+    }
+
+    btn.textContent = editingId ? 'Update Property' : '✅ Submit Listing';
+    btn.disabled = false;
+  }
+
+  function clearForm() {
+    ['prop-title','prop-price','prop-area','prop-floor','prop-address','prop-desc','prop-rera']
+      .forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+    document.querySelectorAll('#prop-amenities input[type=checkbox]').forEach(cb => cb.checked = false);
+    selectedImages = [];
+    const preview = document.getElementById('imgPreview');
+    if (preview) preview.innerHTML = '';
+  }
+
+  // ── Toggle add form ──
+  function toggleAddForm() {
+    const f = document.getElementById('add-property');
+    f.classList.toggle('show');
+    if (f.classList.contains('show')) {
+      document.getElementById('editingId').value = '';
+      document.querySelector('#add-property .dash-section-title').textContent = '➕ Add New Property';
+      f.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // ── Logout ──
+  function logout() {
+    clearAuth();
+    showToast('Logged out!');
+    setTimeout(() => window.location.href = '../index.html', 800);
+  }
+
+  // ── Init ──
+  loadMyListings();
+</script>
+</body>
+</html>

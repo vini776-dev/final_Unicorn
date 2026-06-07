@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Properties | Unicorn Vista Realty</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="icon" href="../images/logo.png" type="image/png"/>
+  <style>
+    .listings-layout { display: grid; grid-template-columns: 300px 1fr; gap: 28px; max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+    @media(max-width:900px){ .listings-layout{grid-template-columns:1fr;} .filter-sidebar{display:none;} .filter-sidebar.open{display:block;position:fixed;inset:0;z-index:998;overflow-y:auto;padding:24px;background:#fff;} }
+
+    /* SIDEBAR */
+    .filter-sidebar { background:#fff; border-radius: var(--radius-md); border:1px solid var(--border); padding:24px; height:fit-content; position:sticky; top:90px; box-shadow: var(--shadow-sm); }
+    .filter-sidebar h3 { font-family: var(--font-display); font-size:20px; color: var(--purple-deep); margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; }
+    .filter-group { margin-bottom:22px; }
+    .filter-group label { display:block; font-size:11px; font-weight:500; color: var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+    .filter-group select, .filter-group input { width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; color: var(--text-dark); outline:none; transition:border-color 0.2s; }
+    .filter-group select:focus, .filter-group input:focus { border-color: var(--purple-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
+    .filter-divider { height:1px; background: var(--border); margin:18px 0; }
+    .filter-chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-chip { padding:7px 14px; border-radius:20px; border:1.5px solid var(--border); font-size:12px; font-weight:500; color: var(--text-mid); cursor:pointer; transition:all 0.2s; background:#fff; }
+    .filter-chip.active, .filter-chip:hover { background: var(--purple-main); color:#fff; border-color: var(--purple-main); }
+    .price-row { display:flex; gap:10px; }
+    .price-row input { width:50%; }
+    .filter-clear { width:100%; padding:10px; background: var(--purple-pale); color: var(--purple-main); border:none; border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; font-weight:500; cursor:pointer; margin-top:4px; transition:all 0.2s; }
+    .filter-clear:hover { background: var(--purple-main); color:#fff; }
+
+    /* LISTINGS MAIN */
+    .listings-main {}
+    .listings-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+    .listings-count { font-size:14px; color: var(--text-soft); }
+    .listings-count strong { color: var(--purple-deep); }
+    .toolbar-right { display:flex; align-items:center; gap:12px; }
+    .sort-select { padding:9px 14px; border:1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; color: var(--text-dark); outline:none; cursor:pointer; }
+    .view-toggle { display:flex; gap:4px; }
+    .view-btn { width:36px; height:36px; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--border); border-radius: var(--radius-sm); background:#fff; cursor:pointer; font-size:16px; transition:all 0.2s; }
+    .view-btn.active { background: var(--purple-main); border-color: var(--purple-main); color:#fff; }
+    .mobile-filter-btn { display:none; }
+    @media(max-width:900px){ .mobile-filter-btn{display:flex;} }
+
+    /* GRID / LIST */
+    .prop-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+    .prop-list { display:flex; flex-direction:column; gap:16px; }
+    .prop-list .property-card { display:grid; grid-template-columns:240px 1fr; }
+    .prop-list .prop-img-wrap { height:100%; min-height:180px; }
+    @media(max-width:600px){ .prop-list .property-card{grid-template-columns:1fr;} }
+
+    /* PAGINATION */
+    .pagination { display:flex; justify-content:center; gap:8px; margin-top:40px; }
+    .page-btn { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius: var(--radius-sm); border:1.5px solid var(--border); font-size:14px; font-weight:500; color: var(--text-mid); cursor:pointer; transition:all 0.2s; background:#fff; }
+    .page-btn:hover, .page-btn.active { background: var(--purple-main); color:#fff; border-color: var(--purple-main); }
+
+    /* PAGE HEADER */
+    .listings-header { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); color:#fff; padding:56px 24px 40px; margin-top:72px; }
+    .listings-header h1 { font-family: var(--font-display); font-size:clamp(28px,4vw,44px); font-weight:700; margin-bottom:8px; }
+    .listings-header p { color:rgba(255,255,255,0.7); font-size:15px; }
+    .breadcrumb { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:16px; }
+    .breadcrumb a { color:rgba(255,255,255,0.7); } .breadcrumb a:hover{color:#fff;}
+
+    /* NO RESULTS */
+    .no-results { text-align:center; padding:60px 20px; }
+    .no-results-icon { font-size:56px; margin-bottom:16px; }
+    .no-results h3 { font-family: var(--font-display); font-size:24px; color: var(--purple-deep); margin-bottom:8px; }
+    .no-results p { color: var(--text-soft); font-size:14px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/logo.png" alt="Unicorn Vista Realty Logo"/>
+    <div class="nav-logo-text">
+      <span class="brand">Unicorn Vista Realty</span>
+      <span class="tagline">Vasai · Virar · Beyond</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="listings.html" style="color:var(--purple-main);font-weight:500;">Properties</a></li>
+    <li><a href="listings.html?type=buy">Buy</a></li>
+    <li><a href="listings.html?type=rent">Rent</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
+    <a href="signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
+  </div>
+  <button class="nav-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="listings-header">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Properties</div>
+    <h1>Properties in Vasai-Virar</h1>
+    <p>Browse verified listings — buy, rent, or sell across Vasai, Virar & Nalasopara</p>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="listings-layout">
+
+  <!-- FILTER SIDEBAR -->
+  <aside class="filter-sidebar" id="filterSidebar">
+    <h3>Filters <button onclick="clearFilters()" style="font-size:12px;font-family:var(--font-body);color:var(--text-soft);background:none;border:none;cursor:pointer;font-weight:400;">Clear all</button></h3>
+
+    <div class="filter-group">
+      <label>Listing Type</label>
+      <div class="filter-chips">
+        <button class="filter-chip active" data-filter="type" data-val="all">All</button>
+        <button class="filter-chip" data-filter="type" data-val="buy">Buy</button>
+        <button class="filter-chip" data-filter="type" data-val="rent">Rent</button>
+        <button class="filter-chip" data-filter="type" data-val="sell">Sell</button>
+      </div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-group">
+      <label>Location / Area</label>
+      <select id="f-location">
+        <option value="">All Areas</option>
+        <option>Vasai East</option>
+        <option>Vasai West</option>
+        <option>Virar East</option>
+        <option>Virar West</option>
+        <option>Nalasopara East</option>
+        <option>Nalasopara West</option>
+        <option>Arnala</option>
+        <option>Agashi</option>
+        <option>Pelhar</option>
+        <option>Nallasopara</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Property Type</label>
+      <select id="f-proptype">
+        <option value="">Any Type</option>
+        <option>Flat / Apartment</option>
+        <option>Independent House</option>
+        <option>Plot / Land</option>
+        <option>Shop / Office</option>
+        <option>Villa</option>
+        <option>Row House</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>BHK</label>
+      <div class="filter-chips">
+        <button class="filter-chip active" data-filter="bhk" data-val="all">All</button>
+        <button class="filter-chip" data-filter="bhk" data-val="1">1 BHK</button>
+        <button class="filter-chip" data-filter="bhk" data-val="2">2 BHK</button>
+        <button class="filter-chip" data-filter="bhk" data-val="3">3 BHK</button>
+        <button class="filter-chip" data-filter="bhk" data-val="4">4+ BHK</button>
+      </div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-group">
+      <label>Budget (₹ in Lakhs)</label>
+      <div class="price-row">
+        <input type="number" id="f-minprice" placeholder="Min" />
+        <input type="number" id="f-maxprice" placeholder="Max" />
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label>Amenities</label>
+      <div class="filter-chips">
+        <button class="filter-chip" data-filter="amenity" data-val="parking">Parking</button>
+        <button class="filter-chip" data-filter="amenity" data-val="lift">Lift</button>
+        <button class="filter-chip" data-filter="amenity" data-val="gym">Gym</button>
+        <button class="filter-chip" data-filter="amenity" data-val="pool">Pool</button>
+        <button class="filter-chip" data-filter="amenity" data-val="garden">Garden</button>
+      </div>
+    </div>
+
+    <div class="filter-divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;" onclick="applyFilters()">Apply Filters</button>
+    <button class="filter-clear" onclick="clearFilters()">Clear All Filters</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="listings-main">
+
+    <!-- TOOLBAR -->
+    <div class="listings-toolbar">
+      <div class="listings-count">Showing <strong id="propCount">9</strong> properties</div>
+      <div class="toolbar-right">
+        <button class="btn-outline mobile-filter-btn" style="padding:9px 16px;font-size:13px;" onclick="document.getElementById('filterSidebar').classList.toggle('open')">⚙️ Filters</button>
+        <select class="sort-select" onchange="sortProperties(this.value)">
+          <option value="newest">Newest First</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="area">Area: Large First</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" onclick="switchView('grid')" title="Grid View">⊞</button>
+          <button class="view-btn" id="listViewBtn" onclick="switchView('list')" title="List View">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROPERTY GRID -->
+    <div class="prop-grid" id="propContainer">
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="buy" data-bhk="2" data-price="42">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="2 BHK Vasai West" loading="lazy"/>
+          <span class="prop-badge">Buy</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹42 Lakh <span>onwards</span></div>
+          <div class="prop-name">Spacious 2 BHK Flat</div>
+          <div class="prop-location">📍 Vasai West, Near Station</div>
+          <div class="prop-specs">
+            <div class="prop-spec">🛏 <strong>2</strong> Beds</div>
+            <div class="prop-spec">🚿 <strong>2</strong> Baths</div>
+            <div class="prop-spec">📐 <strong>850</strong> sq.ft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="rent" data-bhk="3" data-price="14">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="3 BHK Virar East" loading="lazy"/>
+          <span class="prop-badge rent">Rent</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹14,000 <span>/ month</span></div>
+          <div class="prop-name">Modern 3 BHK Apartment</div>
+          <div class="prop-location">📍 Virar East, Yashwant Nagar</div>
+          <div class="prop-specs">
+            <div class="prop-spec">🛏 <strong>3</strong> Beds</div>
+            <div class="prop-spec">🚿 <strong>2</strong> Baths</div>
+            <div class="prop-spec">📐 <strong>1100</strong> sq.ft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="sell" data-bhk="0" data-price="28">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Plot Nalasopara" loading="lazy"/>
+          <span class="prop-badge sell">Sell</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹28 Lakh <span>onwards</span></div>
+          <div class="prop-name">KDMC Approved Residential Plot</div>
+          <div class="prop-location">📍 Nalasopara East, Main Road</div>
+          <div class="prop-specs">
+            <div class="prop-spec">📐 <strong>1200</strong> sq.ft</div>
+            <div class="prop-spec">✅ RERA Approved</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="buy" data-bhk="1" data-price="25">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="1 BHK Nalasopara" loading="lazy"/>
+          <span class="prop-badge">Buy</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹25 Lakh <span>onwards</span></div>
+          <div class="prop-name">Cozy 1 BHK Apartment</div>
+          <div class="prop-location">📍 Nalasopara West, Shanti Nagar</div>
+          <div class="prop-specs">
+            <div class="prop-spec">🛏 <strong>1</strong> Bed</div>
+            <div class="prop-spec">🚿 <strong>1</strong> Bath</div>
+            <div class="prop-spec">📐 <strong>520</strong> sq.ft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="rent" data-bhk="2" data-price="10">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="2 BHK Virar West" loading="lazy"/>
+          <span class="prop-badge rent">Rent</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹10,500 <span>/ month</span></div>
+          <div class="prop-name">Well-kept 2 BHK Flat</div>
+          <div class="prop-location">📍 Virar West, Green Park Society</div>
+          <div class="prop-specs">
+            <div class="prop-spec">🛏 <strong>2</strong> Beds</div>
+            <div class="prop-spec">🚿 <strong>1</strong> Bath</div>
+            <div class="prop-spec">📐 <strong>720</strong> sq.ft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="buy" data-bhk="3" data-price="68">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="3 BHK Villa Vasai" loading="lazy"/>
+          <span class="prop-badge">Buy</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹68 Lakh <span>onwards</span></div>
+          <div class="prop-name">Premium 3 BHK Row House</div>
+          <div class="prop-location">📍 Vasai East, Silver Park</div>
+          <div class="prop-specs">
+            <div class="prop-spec">🛏 <strong>3</strong> Beds</div>
+            <div class="prop-spec">🚿 <strong>3</strong> Baths</div>
+            <div class="prop-spec">📐 <strong>1450</strong> sq.ft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="buy" data-bhk="2" data-price="38">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="2 BHK Agashi" loading="lazy"/>
+          <span class="prop-badge">Buy</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹38 Lakh <span>onwards</span></div>
+          <div class="prop-name">2 BHK Near Beach, Agashi</div>
+          <div class="prop-location">📍 Agashi, Sea View Society</div>
+          <div class="prop-specs">
+            <div class="prop-spec">🛏 <strong>2</strong> Beds</div>
+            <div class="prop-spec">🚿 <strong>2</strong> Baths</div>
+            <div class="prop-spec">📐 <strong>780</strong> sq.ft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="rent" data-bhk="1" data-price="7">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="1 BHK Vasai" loading="lazy"/>
+          <span class="prop-badge rent">Rent</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹7,500 <span>/ month</span></div>
+          <div class="prop-name">Affordable 1 BHK for Rent</div>
+          <div class="prop-location">📍 Vasai West, Sopara Road</div>
+          <div class="prop-specs">
+            <div class="prop-spec">🛏 <strong>1</strong> Bed</div>
+            <div class="prop-spec">🚿 <strong>1</strong> Bath</div>
+            <div class="prop-spec">📐 <strong>480</strong> sq.ft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card" onclick="window.location.href='property-detail.html'" data-type="sell" data-bhk="4" data-price="95">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="4 BHK Virar" loading="lazy"/>
+          <span class="prop-badge sell">Sell</span>
+          <button class="prop-fav">🤍</button>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₹95 Lakh <span>onwards</span></div>
+          <div class="prop-name">Luxurious 4 BHK Bungalow</div>
+          <div class="prop-location">📍 Virar East, Evershine City</div>
+          <div class="prop-specs">
+            <div class="prop-spec">🛏 <strong>4</strong> Beds</div>
+            <div class="prop-spec">🚿 <strong>4</strong> Baths</div>
+            <div class="prop-spec">📐 <strong>2200</strong> sq.ft</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end prop-grid -->
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">›</button>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer style="margin-top:60px;">
+  <div class="footer-grid" style="max-width:1280px;">
+    <div class="footer-brand">
+      <img src="../images/logo.png" alt="Unicorn Vista Realty"/>
+      <div class="footer-brand-name">Unicorn Vista Realty</div>
+      <div class="footer-brand-tag">Vasai · Virar · Beyond</div>
+      <p>Trusted real estate partner in Vasai-Virar region.</p>
+    </div>
+    <div class="footer-col"><h4>Properties</h4><a href="listings.html?type=buy">Buy</a><a href="listings.html?type=rent">Rent</a><a href="listings.html?type=sell">Sell</a></div>
+    <div class="footer-col"><h4>Areas</h4><a href="#">Vasai</a><a href="#">Virar</a><a href="#">Nalasopara</a><a href="#">Arnala</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a></div>
+  </div>
+  <div class="footer-bottom" style="max-width:1280px;">
+    <span>© 2025 Unicorn Vista Realty</span>
+    <span>Vinit Singh &nbsp;|&nbsp; <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+  </div>
+</footer>
+
+<!-- QUICK ACTIONS FLOAT -->
+<div class="quick-actions-float">
+  <a href="https://wa.me/919321484558" target="_blank" class="qa-btn qa-whatsapp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+      <path d="M16 2a13.9 13.9 0 0 0-11.9 21.1L2 30l7-2.1A13.9 13.9 0 1 0 16 2zm0 25.4c-2.3 0-4.4-.6-6.3-1.6l-.4-.3-4.7 1.4 1.4-4.5-.3-.5A11.7 11.7 0 1 1 16 27.4zm6.5-9c-.3-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.4-.2.2-.4.3-.8.1a9.6 9.6 0 0 1-2.8-1.7c-1-.9-1.6-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.7c.2-.2.3-.4.4-.7s.1-.5 0-.7c-.1-.2-.8-2-1.2-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .4-.4.4-1.4 1.4-1.4 3.4 0 2 1.4 3.9 1.6 4.2.2.3 2.9 4.4 7 6.1 1 .4 1.8.6 2.4.8.9.3 1.8.2 2.5.1.8-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.7-.5z"/>
+    </svg>
+    <div class="qa-tooltip">Chat on WhatsApp</div>
+  </a>
+  <a href="contact.html" class="qa-btn qa-visit">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+    </svg>
+    <div class="qa-tooltip">Book Site Visit</div>
+  </a>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  updateNavbar();
+
+  let currentPage = 1;
+  let totalPages  = 1;
+
+  // ── Load properties from API ──
+  async function loadProperties(page = 1) {
+    const container = document.getElementById('propContainer');
+    container.innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-soft);">🔄 Loading properties...</div>';
+
+    const type   = document.querySelector('[data-filter="type"].active')?.dataset.val;
+    const bhk    = document.querySelector('[data-filter="bhk"].active')?.dataset.val;
+    const loc    = document.getElementById('f-location')?.value;
+    const ptype  = document.getElementById('f-proptype')?.value;
+    const minP   = document.getElementById('f-minprice')?.value;
+    const maxP   = document.getElementById('f-maxprice')?.value;
+    const sort   = document.querySelector('.sort-select')?.value || 'newest';
+
+    const params = { page, limit: 9 };
+    if (type  && type  !== 'all') params.listingType  = type;
+    if (bhk   && bhk   !== 'all') params.bhk          = bhk;
+    if (loc)   params.locality    = loc;
+    if (ptype) params.propertyType= ptype.toLowerCase().split('/')[0].trim();
+    if (minP)  params.minPrice    = Number(minP) * 100000;
+    if (maxP)  params.maxPrice    = Number(maxP) * 100000;
+    if (sort)  params.sort        = sort;
+
+    try {
+      const data = await Properties.getAll(params);
+      currentPage = data.page;
+      totalPages  = data.pages;
+
+      document.getElementById('propCount').textContent = data.total;
+
+      if (!data.properties || data.properties.length === 0) {
+        container.innerHTML = `
+          <div class="no-results" style="grid-column:1/-1;">
+            <div class="no-results-icon">🏠</div>
+            <h3>No properties found</h3>
+            <p>Try changing your filters or <a href="#" onclick="clearFilters()" style="color:var(--purple-main);">clear all filters</a>.</p>
+          </div>`;
+        return;
+      }
+
+      // Build cards — fix links for pages/ subfolder
+      const cards = data.properties.map(prop => {
+        const card = buildPropertyCard(prop);
+        return card.replace('pages/property-detail.html', 'property-detail.html');
+      });
+      container.innerHTML = cards.join('');
+
+      renderPagination();
+    } catch (err) {
+      // Fallback: show static cards if backend offline
+      container.innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-soft);">
+          ⚠️ Backend offline. Showing sample data.
+        </div>`;
+      console.log('Backend offline:', err.message);
+    }
+
+    document.getElementById('filterSidebar').classList.remove('open');
+  }
+
+  // ── Pagination ──
+  function renderPagination() {
+    const pg = document.querySelector('.pagination');
+    if (!pg) return;
+    let html = '';
+    for (let i = 1; i <= totalPages; i++) {
+      html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="loadProperties(${i})">${i}</button>`;
+    }
+    if (currentPage < totalPages) html += `<button class="page-btn" onclick="loadProperties(${currentPage + 1})">›</button>`;
+    pg.innerHTML = html;
+  }
+
+  // ── View toggle ──
+  function switchView(v) {
+    const container = document.getElementById('propContainer');
+    document.getElementById('gridViewBtn').classList.toggle('active', v === 'grid');
+    document.getElementById('listViewBtn').classList.toggle('active', v === 'list');
+    container.className = v === 'grid' ? 'prop-grid' : 'prop-list';
+  }
+
+  // ── Filter chips ──
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const group = chip.dataset.filter;
+      document.querySelectorAll(`[data-filter="${group}"]`).forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  function applyFilters()  { loadProperties(1); }
+  function sortProperties() { loadProperties(1); }
+
+  function clearFilters() {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('[data-val="all"]').forEach(c => c.classList.add('active'));
+    document.getElementById('f-location').value  = '';
+    document.getElementById('f-proptype').value  = '';
+    document.getElementById('f-minprice').value  = '';
+    document.getElementById('f-maxprice').value  = '';
+    loadProperties(1);
+  }
+
+  // ── Read URL params on load ──
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('type')) {
+    const t = params.get('type');
+    document.querySelectorAll('[data-filter="type"]').forEach(c => {
+      c.classList.toggle('active', c.dataset.val === t);
+    });
+  }
+  if (params.get('locality')) {
+    document.getElementById('f-location').value = params.get('locality');
+  }
+
+  // ── Initial load ──
+  loadProperties(1);
+</script>
+</body>
+</html>

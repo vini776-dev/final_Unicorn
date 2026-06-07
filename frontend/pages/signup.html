@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up | Unicorn Vista Realty</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="icon" href="../images/logo.png" type="image/png"/>
+  <style>
+    body { background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-main) 60%, #7C3DBF 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    body::before { content:''; position:fixed; inset:0; background: radial-gradient(circle at 20% 50%, rgba(201,168,76,0.12) 0%, transparent 50%); pointer-events:none; }
+
+    .auth-card { background:#fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); width:100%; max-width:480px; overflow:hidden; position:relative; z-index:1; }
+    .auth-top { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); padding:28px 36px 20px; text-align:center; }
+    .auth-logo { width:56px; height:56px; border-radius:50%; border:3px solid rgba(255,255,255,0.3); margin:0 auto 12px; display:block; }
+    .auth-brand { font-family: var(--font-display); font-size:19px; font-weight:700; color:#fff; }
+    .auth-tagline { font-size:11px; color:rgba(255,255,255,0.6); letter-spacing:2px; text-transform:uppercase; margin-top:2px; }
+    .auth-body { padding:28px 36px 32px; }
+
+    .role-tabs { display:grid; grid-template-columns:1fr 1fr; background: var(--purple-pale); border-radius: var(--radius-md); padding:4px; gap:4px; margin-bottom:24px; }
+    .role-tab { padding:11px 6px; text-align:center; border-radius: var(--radius-sm); cursor:pointer; transition:all 0.2s; border:none; background:transparent; font-family: var(--font-body); }
+    .role-tab-icon { font-size:20px; display:block; margin-bottom:3px; }
+    .role-tab-label { font-size:12px; font-weight:500; color: var(--text-soft); }
+    .role-tab-desc { font-size:10px; color: var(--text-soft); opacity:0.7; margin-top:1px; }
+    .role-tab.active { background:#fff; box-shadow: var(--shadow-sm); }
+    .role-tab.active .role-tab-label { color: var(--purple-main); }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media(max-width:480px){ .form-row{grid-template-columns:1fr;} }
+
+    .form-group { margin-bottom:14px; }
+    .form-group label { display:block; font-size:11px; font-weight:500; color: var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+    .form-group input, .form-group select { width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size:14px; color: var(--text-dark); outline:none; transition:all 0.2s; background:#fff; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--purple-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
+
+    .agent-fields { display:none; }
+    .agent-fields.show { display:block; }
+
+    .terms { font-size:12px; color: var(--text-soft); margin-bottom:18px; line-height:1.5; }
+    .terms a { color: var(--purple-main); }
+    .terms input[type=checkbox] { accent-color: var(--purple-main); margin-right:7px; vertical-align:middle; }
+
+    .auth-btn { width:100%; padding:14px; background: linear-gradient(135deg, var(--purple-main), var(--purple-deep)); color:#fff; border:none; border-radius: var(--radius-sm); font-family: var(--font-body); font-size:15px; font-weight:500; cursor:pointer; transition:all 0.3s; box-shadow:0 4px 16px rgba(91,45,142,0.3); }
+    .auth-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(91,45,142,0.4); }
+
+    .auth-switch { text-align:center; font-size:14px; color: var(--text-soft); margin-top:18px; }
+    .auth-switch a { color: var(--purple-main); font-weight:500; }
+
+    .back-home { position:fixed; top:20px; left:20px; background:rgba(255,255,255,0.15); color:#fff; padding:9px 18px; border-radius:20px; font-size:13px; backdrop-filter:blur(10px); transition:all 0.2s; z-index:10; }
+    .back-home:hover { background:rgba(255,255,255,0.25); }
+
+    .strength-bar { height:4px; border-radius:2px; margin-top:6px; background:var(--border); overflow:hidden; }
+    .strength-fill { height:100%; width:0%; border-radius:2px; transition:all 0.3s; }
+  </style>
+</head>
+<body>
+  <a href="../index.html" class="back-home">← Back to Home</a>
+
+  <div class="auth-card">
+    <div class="auth-top">
+      <img src="../images/logo.png" alt="Logo" class="auth-logo"/>
+      <div class="auth-brand">Unicorn Vista Realty</div>
+      <div class="auth-tagline">Create your free account</div>
+    </div>
+
+    <div class="auth-body">
+      <div class="role-tabs">
+        <button class="role-tab active" onclick="setRole('visitor',this)">
+          <span class="role-tab-icon">👤</span>
+          <span class="role-tab-label">I'm a Visitor</span>
+          <span class="role-tab-desc">Looking to buy/rent</span>
+        </button>
+        <button class="role-tab" onclick="setRole('agent',this)">
+          <span class="role-tab-icon">🏢</span>
+          <span class="role-tab-label">I'm an Agent</span>
+          <span class="role-tab-desc">Want to list properties</span>
+        </button>
+      </div>
+
+      <input type="hidden" id="selectedRole" value="visitor"/>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Rahul"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com"/>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 98765 43210"/>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="passwordInput" placeholder="Min. 8 characters" oninput="checkStrength(this.value)"/>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+      </div>
+
+      <!-- AGENT EXTRA FIELDS -->
+      <div class="agent-fields" id="agentFields">
+        <div class="form-group">
+          <label>Agency / Company Name</label>
+          <input type="text" placeholder="Your Real Estate Agency"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>RERA License No.</label>
+            <input type="text" placeholder="RERA12345"/>
+          </div>
+          <div class="form-group">
+            <label>Experience (Years)</label>
+            <input type="number" placeholder="5"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Primary Area</label>
+          <select>
+            <option>Vasai East</option>
+            <option>Vasai West</option>
+            <option>Virar East</option>
+            <option>Virar West</option>
+            <option>Nalasopara East</option>
+            <option>Nalasopara West</option>
+            <option>All Vasai-Virar</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="terms">
+        <input type="checkbox" id="termsCheck"/>
+        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of Unicorn Vista Realty.
+      </label>
+
+      <button class="auth-btn" onclick="handleSignup()">Create Account →</button>
+
+      <div class="auth-switch">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+<script src="../js/api.js"></script>
+<script>
+  function setRole(role, btn) {
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('selectedRole').value = role;
+    document.getElementById('agentFields').classList.toggle('show', role === 'agent');
+  }
+
+  function checkStrength(val) {
+    const fill = document.getElementById('strengthFill');
+    let strength = 0;
+    if (val.length >= 8) strength++;
+    if (/[A-Z]/.test(val)) strength++;
+    if (/[0-9]/.test(val)) strength++;
+    if (/[^A-Za-z0-9]/.test(val)) strength++;
+    const colors = ['#E53E3E','#F6AD55','#68D391','#38A169'];
+    const widths  = ['25%','50%','75%','100%'];
+    fill.style.width = widths[strength-1] || '0%';
+    fill.style.background = colors[strength-1] || 'transparent';
+  }
+
+  async function handleSignup() {
+    const role = document.getElementById('selectedRole').value;
+    if (!document.getElementById('termsCheck').checked) {
+      showToast('Please accept the terms to continue.', 'error'); return;
+    }
+
+    const firstName = document.querySelectorAll('input[type=text]')[0].value.trim();
+    const lastName  = document.querySelectorAll('input[type=text]')[1].value.trim();
+    const email     = document.querySelector('input[type=email]').value.trim();
+    const phone     = document.querySelector('input[type=tel]').value.trim();
+    const password  = document.getElementById('passwordInput').value.trim();
+
+    if (!firstName || !email || !phone || !password) {
+      showToast('Please fill all required fields.', 'error'); return;
+    }
+
+    const payload = { firstName, lastName, email, phone, password, role };
+
+    if (role === 'agent') {
+      payload.agencyName  = document.querySelectorAll('input[type=text]')[2]?.value.trim();
+      payload.reraLicense = document.querySelectorAll('input[type=text]')[3]?.value.trim();
+      payload.experience  = document.querySelector('input[type=number]')?.value;
+      payload.primaryArea = document.querySelector('select')?.value;
+    }
+
+    const btn = document.querySelector('.auth-btn');
+    btn.textContent = 'Creating account...';
+    btn.disabled = true;
+
+    try {
+      const data = await Auth.register(payload);
+      saveAuth(data.token, data.user);
+      showToast(`Account created! Welcome 🎉`);
+      setTimeout(() => {
+        window.location.href = role === 'agent' ? 'dashboard-agent.html' : 'dashboard-visitor.html';
+      }, 800);
+    } catch (err) {
+      showToast(err.message, 'error');
+      btn.textContent = 'Create Account →';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>

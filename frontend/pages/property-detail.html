@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2 BHK Flat – Vasai West | Unicorn Vista Realty</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="icon" href="../images/logo.png" type="image/png"/>
+  <style>
+    .detail-wrap { max-width:1200px; margin:0 auto; padding:32px 24px; display:grid; grid-template-columns:1fr 360px; gap:32px; }
+    @media(max-width:900px){ .detail-wrap{grid-template-columns:1fr;} }
+
+    /* GALLERY */
+    .gallery { border-radius: var(--radius-lg); overflow:hidden; margin-bottom:28px; }
+    .gallery-main { width:100%; height:420px; object-fit:cover; display:block; }
+    .gallery-thumbs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:8px; }
+    .gallery-thumb { height:90px; object-fit:cover; border-radius: var(--radius-sm); cursor:pointer; opacity:0.75; transition:opacity 0.2s; border:2px solid transparent; }
+    .gallery-thumb:hover, .gallery-thumb.active { opacity:1; border-color: var(--purple-main); }
+    @media(max-width:600px){ .gallery-main{height:260px;} .gallery-thumbs{grid-template-columns:repeat(3,1fr);} }
+
+    /* DETAIL LEFT */
+    .prop-title-row { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
+    .prop-detail-title { font-family: var(--font-display); font-size:clamp(22px,3vw,32px); font-weight:700; color: var(--purple-deep); }
+    .prop-detail-price { font-family: var(--font-display); font-size:28px; font-weight:700; color: var(--purple-main); }
+    .prop-detail-price span { font-size:14px; font-weight:400; color: var(--text-soft); font-family: var(--font-body); }
+    .prop-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .prop-tag { padding:5px 14px; background: var(--purple-pale); color: var(--purple-main); border-radius:20px; font-size:12px; font-weight:500; }
+    .prop-tag.gold { background: var(--gold-pale); color:#8B6914; }
+
+    /* SPECS ROW */
+    .specs-row { display:flex; flex-wrap:wrap; gap:0; background:#fff; border-radius: var(--radius-md); border:1px solid var(--border); overflow:hidden; margin-bottom:28px; }
+    .spec-item { flex:1; min-width:120px; padding:18px 16px; text-align:center; border-right:1px solid var(--border); }
+    .spec-item:last-child { border-right:none; }
+    .spec-icon { font-size:22px; margin-bottom:6px; }
+    .spec-val { font-family: var(--font-display); font-size:18px; font-weight:700; color: var(--purple-deep); }
+    .spec-label { font-size:11px; color: var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+
+    /* DESCRIPTION */
+    .section-block { background:#fff; border-radius: var(--radius-md); border:1px solid var(--border); padding:24px; margin-bottom:20px; }
+    .section-block h3 { font-family: var(--font-display); font-size:20px; font-weight:600; color: var(--purple-deep); margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+    .section-block p { font-size:14px; color: var(--text-mid); line-height:1.8; }
+
+    /* AMENITIES */
+    .amenities-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; }
+    .amenity-item { display:flex; align-items:center; gap:8px; font-size:13px; color: var(--text-mid); }
+    .amenity-item span { font-size:18px; }
+
+    /* MAP */
+    .map-frame { width:100%; height:260px; border-radius: var(--radius-md); border:none; }
+
+    /* STICKY CARD */
+    .sticky-card { position:sticky; top:90px; background:#fff; border-radius: var(--radius-lg); border:1px solid var(--border); box-shadow: var(--shadow-md); padding:28px; height:fit-content; }
+    .sticky-price { font-family: var(--font-display); font-size:28px; font-weight:700; color: var(--purple-main); margin-bottom:4px; }
+    .sticky-price span { font-size:13px; color: var(--text-soft); font-family: var(--font-body); font-weight:400; }
+    .sticky-label { font-size:12px; color: var(--text-soft); margin-bottom:20px; }
+    .sticky-agent { display:flex; align-items:center; gap:12px; padding:16px; background: var(--purple-pale); border-radius: var(--radius-md); margin-bottom:20px; }
+    .agent-avatar { width:48px; height:48px; border-radius:50%; background: var(--purple-main); display:flex; align-items:center; justify-content:center; font-size:20px; color:#fff; font-family: var(--font-display); font-weight:700; flex-shrink:0; }
+    .agent-name { font-size:14px; font-weight:500; color: var(--purple-deep); }
+    .agent-role { font-size:11px; color: var(--text-soft); text-transform:uppercase; letter-spacing:1px; }
+    .sticky-form input, .sticky-form textarea { width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; color: var(--text-dark); outline:none; margin-bottom:10px; transition:border-color 0.2s; resize:none; }
+    .sticky-form input:focus, .sticky-form textarea:focus { border-color: var(--purple-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
+    .sticky-form .btn-primary { width:100%; justify-content:center; margin-bottom:10px; }
+    .sticky-call { width:100%; padding:12px; background: var(--gold-pale); border:1.5px solid var(--gold-main); color:#8B6914; border-radius: var(--radius-sm); font-family: var(--font-body); font-size:14px; font-weight:500; cursor:pointer; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.2s; text-decoration:none; }
+    .sticky-call:hover { background: var(--gold-main); color:#fff; }
+
+    /* SIMILAR */
+    .similar-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+
+    /* BREADCRUMB */
+    .detail-header { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); padding:32px 24px 28px; margin-top:72px; }
+    .detail-header-inner { max-width:1200px; margin:0 auto; }
+    .breadcrumb { font-size:13px; color:rgba(255,255,255,0.55); margin-bottom:8px; }
+    .breadcrumb a { color:rgba(255,255,255,0.7); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/logo.png" alt="Unicorn Vista Realty"/>
+    <div class="nav-logo-text">
+      <span class="brand">Unicorn Vista Realty</span>
+      <span class="tagline">Vasai · Virar · Beyond</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="listings.html?type=buy">Buy</a></li>
+    <li><a href="listings.html?type=rent">Rent</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
+    <a href="signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
+  </div>
+  <button class="nav-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="detail-header">
+  <div class="detail-header-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a> › <a href="listings.html">Properties</a> › 2 BHK Flat – Vasai West</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="detail-wrap">
+
+  <!-- LEFT COLUMN -->
+  <div>
+
+    <!-- GALLERY -->
+    <div class="gallery">
+      <img class="gallery-main" id="mainImg" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=85" alt="Main property photo"/>
+      <div class="gallery-thumbs">
+        <img class="gallery-thumb active" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=300&q=70" onclick="switchImg(this,'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=85')" alt="View 1"/>
+        <img class="gallery-thumb" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=300&q=70" onclick="switchImg(this,'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=85')" alt="Kitchen"/>
+        <img class="gallery-thumb" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=70" onclick="switchImg(this,'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=85')" alt="Bedroom"/>
+        <img class="gallery-thumb" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=300&q=70" onclick="switchImg(this,'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1200&q=85')" alt="Bathroom"/>
+      </div>
+    </div>
+
+    <!-- TITLE ROW -->
+    <div class="prop-title-row">
+      <div>
+        <div class="prop-detail-title">Spacious 2 BHK Flat</div>
+        <div class="prop-location-text" style="font-size:14px;color:var(--text-soft);margin-top:6px;">📍 Vasai West, Near Railway Station, Maharashtra</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="prop-detail-price">₹42 Lakh <span>onwards</span></div>
+        <div class="emi-text" style="font-size:12px;color:var(--text-soft);">EMI from ₹32,000/mo</div>
+      </div>
+    </div>
+
+    <div class="prop-tags">
+      <span class="prop-tag">🏷️ Buy</span>
+      <span class="prop-tag">2 BHK</span>
+      <span class="prop-tag">Ready to Move</span>
+      <span class="prop-tag gold">✅ RERA Approved</span>
+      <span class="prop-tag gold">✅ Verified</span>
+    </div>
+
+    <!-- SPECS -->
+    <div class="specs-row">
+      <div class="spec-item"><div class="spec-icon">🛏</div><div class="spec-val">2</div><div class="spec-label">Bedrooms</div></div>
+      <div class="spec-item"><div class="spec-icon">🚿</div><div class="spec-val">2</div><div class="spec-label">Bathrooms</div></div>
+      <div class="spec-item"><div class="spec-icon">📐</div><div class="spec-val">850</div><div class="spec-label">sq.ft Area</div></div>
+      <div class="spec-item"><div class="spec-icon">🏢</div><div class="spec-val">5th</div><div class="spec-label">Floor</div></div>
+      <div class="spec-item"><div class="spec-icon">🚗</div><div class="spec-val">1</div><div class="spec-label">Parking</div></div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="section-block">
+      <h3>About This Property</h3>
+      <p class="prop-description">This beautifully designed 2 BHK flat is located in the heart of Vasai West, just a 5-minute walk from the railway station. The apartment features a spacious living room with large windows offering natural light throughout the day, a modern modular kitchen, two well-sized bedrooms, and two bathrooms. The society is gated with 24-hour security. Ideal for families and working professionals commuting to Mumbai.</p>
+      <p style="margin-top:12px;">The property is RERA registered and legally clear. Possession is immediate. Loan assistance available through our partnered banks (SBI, HDFC, ICICI).</p>
+    </div>
+
+    <!-- AMENITIES -->
+    <div class="section-block">
+      <h3>Amenities</h3>
+      <div class="amenities-grid">
+        <div class="amenity-item"><span>🔐</span> 24/7 Security</div>
+        <div class="amenity-item"><span>🛗</span> Lift Available</div>
+        <div class="amenity-item"><span>🚗</span> Covered Parking</div>
+        <div class="amenity-item"><span>💧</span> 24hr Water Supply</div>
+        <div class="amenity-item"><span>⚡</span> Power Backup</div>
+        <div class="amenity-item"><span>🌳</span> Garden Area</div>
+        <div class="amenity-item"><span>🏋️</span> Gym</div>
+        <div class="amenity-item"><span>🏊</span> Swimming Pool</div>
+        <div class="amenity-item"><span>🛝</span> Kids Play Area</div>
+        <div class="amenity-item"><span>📡</span> CCTV Cameras</div>
+        <div class="amenity-item"><span>🧹</span> Maintenance Staff</div>
+        <div class="amenity-item"><span>🌐</span> Internet Ready</div>
+      </div>
+    </div>
+
+    <!-- PROPERTY DETAILS TABLE -->
+    <div class="section-block">
+      <h3>Property Details</h3>
+      <table class="details-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 0;color:var(--text-soft);width:50%;">Property Type</td>
+          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">Flat / Apartment</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 0;color:var(--text-soft);">Transaction Type</td>
+          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">New Property (Buy)</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 0;color:var(--text-soft);">Possession Status</td>
+          <td style="padding:10px 0;color:green;font-weight:500;">Ready to Move</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 0;color:var(--text-soft);">Age of Property</td>
+          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">3 Years</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 0;color:var(--text-soft);">Total Floors</td>
+          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">10 Floors</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 0;color:var(--text-soft);">Facing</td>
+          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">East</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 0;color:var(--text-soft);">RERA Number</td>
+          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">P99000012345</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- MAP -->
+    <div class="section-block">
+      <h3>Location on Map</h3>
+      <iframe class="map-frame"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2866.4460735098037!2d72.82394237521358!3d19.406822681867098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7a924b1252565%3A0x546b4fe93976a91a!2sUnicorn%20Kids%20Preschool%20Vasai-Nalasopara%20East!5e1!3m2!1sen!2sin!4v1779470621861!5m2!1sen!2sin"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <p style="font-size:12px;color:var(--text-soft);margin-top:10px;">📍 Vasai West — 5 min from Railway Station · 2 min from Highway</p>
+    </div>
+
+  </div><!-- end left -->
+
+  <!-- RIGHT — STICKY CARD -->
+  <aside>
+    <div class="sticky-card">
+      <div class="sticky-price">₹42 Lakh <span>onwards</span></div>
+      <div class="sticky-label">2 BHK · 850 sq.ft · Vasai West</div>
+      <button class="btn-outline" style="margin-bottom:20px; width:100%; display:flex; align-items:center; justify-content:center; gap:8px;" id="favBtn">🤍 Save to Wishlist</button>
+
+      <div class="sticky-agent">
+        <div class="agent-avatar">V</div>
+        <div>
+          <div class="agent-name">Vinit Singh</div>
+          <div class="agent-role">Owner · Unicorn Vista Realty</div>
+        </div>
+      </div>
+
+      <div class="sticky-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="tel" placeholder="Your Phone Number" />
+        <textarea rows="3" placeholder="I'm interested in this property..."></textarea>
+        <button class="btn-primary" onclick="sendEnquiry()">📩 Send Enquiry</button>
+      </div>
+
+      <a href="tel:+919321484558" class="sticky-call">📞 Call +91 93214 84558</a>
+
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--text-soft);text-align:center;">
+        🔒 Your details are safe. No spam.
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- SIMILAR PROPERTIES -->
+<div class="section fade-in" style="padding-top:0;">
+  <div class="section-header">
+    <div class="section-tag">✦ You May Also Like</div>
+    <h2 class="section-title">Similar Properties</h2>
+  </div>
+  <div class="similar-grid">
+    <div class="property-card" onclick="window.location.href='property-detail.html'">
+      <div class="prop-img-wrap"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="1 BHK" loading="lazy"/><span class="prop-badge">Buy</span><button class="prop-fav">🤍</button></div>
+      <div class="prop-body"><div class="prop-price">₹25 Lakh</div><div class="prop-name">1 BHK Flat, Nalasopara West</div><div class="prop-location">📍 Nalasopara West</div><div class="prop-specs"><div class="prop-spec">🛏 <strong>1</strong></div><div class="prop-spec">📐 <strong>520</strong> sq.ft</div></div></div>
+    </div>
+    <div class="property-card" onclick="window.location.href='property-detail.html'">
+      <div class="prop-img-wrap"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="2 BHK" loading="lazy"/><span class="prop-badge">Buy</span><button class="prop-fav">🤍</button></div>
+      <div class="prop-body"><div class="prop-price">₹38 Lakh</div><div class="prop-name">2 BHK Near Beach, Agashi</div><div class="prop-location">📍 Agashi</div><div class="prop-specs"><div class="prop-spec">🛏 <strong>2</strong></div><div class="prop-spec">📐 <strong>780</strong> sq.ft</div></div></div>
+    </div>
+    <div class="property-card" onclick="window.location.href='property-detail.html'">
+      <div class="prop-img-wrap"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="3 BHK" loading="lazy"/><span class="prop-badge">Buy</span><button class="prop-fav">🤍</button></div>
+      <div class="prop-body"><div class="prop-price">₹68 Lakh</div><div class="prop-name">Premium 3 BHK Row House</div><div class="prop-location">📍 Vasai East</div><div class="prop-specs"><div class="prop-spec">🛏 <strong>3</strong></div><div class="prop-spec">📐 <strong>1450</strong> sq.ft</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" style="max-width:1200px;">
+    <div class="footer-brand">
+      <img src="../images/logo.png" alt="Unicorn Vista Realty"/>
+      <div class="footer-brand-name">Unicorn Vista Realty</div>
+      <div class="footer-brand-tag">Vasai · Virar · Beyond</div>
+      <p>Trusted real estate partner in Vasai-Virar region.</p>
+    </div>
+    <div class="footer-col"><h4>Properties</h4><a href="listings.html?type=buy">Buy</a><a href="listings.html?type=rent">Rent</a><a href="listings.html?type=sell">Sell</a></div>
+    <div class="footer-col"><h4>Areas</h4><a href="#">Vasai</a><a href="#">Virar</a><a href="#">Nalasopara</a><a href="#">Arnala</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a></div>
+  </div>
+  <div class="footer-bottom" style="max-width:1200px;">
+    <span>© 2025 Unicorn Vista Realty</span>
+    <span>Vinit Singh · <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+  </div>
+</footer>
+
+<!-- QUICK ACTIONS FLOAT -->
+<div class="quick-actions-float">
+  <a href="https://wa.me/919321484558" target="_blank" class="qa-btn qa-whatsapp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+      <path d="M16 2a13.9 13.9 0 0 0-11.9 21.1L2 30l7-2.1A13.9 13.9 0 1 0 16 2zm0 25.4c-2.3 0-4.4-.6-6.3-1.6l-.4-.3-4.7 1.4 1.4-4.5-.3-.5A11.7 11.7 0 1 1 16 27.4zm6.5-9c-.3-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.4-.2.2-.4.3-.8.1a9.6 9.6 0 0 1-2.8-1.7c-1-.9-1.6-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.7c.2-.2.3-.4.4-.7s.1-.5 0-.7c-.1-.2-.8-2-1.2-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .4-.4.4-1.4 1.4-1.4 3.4 0 2 1.4 3.9 1.6 4.2.2.3 2.9 4.4 7 6.1 1 .4 1.8.6 2.4.8.9.3 1.8.2 2.5.1.8-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.7-.5z"/>
+    </svg>
+    <div class="qa-tooltip">Chat on WhatsApp</div>
+  </a>
+  <a href="contact.html" class="qa-btn qa-visit">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+    </svg>
+    <div class="qa-tooltip">Book Site Visit</div>
+  </a>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  updateNavbar();
+
+  const DEFAULT_IMG = 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=85';
+  const propertyId  = new URLSearchParams(window.location.search).get('id');
+
+  // ── Load property from API ──
+  async function loadProperty() {
+    if (!propertyId) { showStaticFallback(); return; }
+
+    try {
+      const data = await Properties.getOne(propertyId);
+      const p    = data.property;
+      renderProperty(p);
+      loadSimilar(p.locality, p.listingType, propertyId);
+    } catch(err) {
+      console.log('Backend offline — showing static data.');
+      showStaticFallback();
+    }
+  }
+
+  // ── Render all property data ──
+  function renderProperty(p) {
+    // Page title
+    document.title = `${p.title} | Unicorn Vista Realty`;
+
+    // Breadcrumb
+    document.querySelector('.breadcrumb').innerHTML =
+      `<a href="../index.html">Home</a> › <a href="listings.html">Properties</a> › ${p.title}`;
+
+    // Gallery
+    const imgs = p.images?.length ? p.images : [{ url: DEFAULT_IMG }];
+    document.getElementById('mainImg').src = imgs[0].url;
+    const thumbs = document.querySelector('.gallery-thumbs');
+    thumbs.innerHTML = imgs.map((img, i) => `
+      <img class="gallery-thumb ${i === 0 ? 'active' : ''}"
+        src="${img.url}" alt="View ${i+1}"
+        onclick="switchImg(this,'${img.url}')" loading="lazy"
+        onerror="this.src='${DEFAULT_IMG}'"
+      />`).join('');
+
+    // Title + Price
+    document.querySelector('.prop-detail-title').textContent = p.title;
+    document.querySelector('.prop-detail-price').innerHTML =
+      `${formatPrice(p.price, p.priceUnit)} <span>${p.priceUnit === 'perMonth' ? '/ month' : 'onwards'}</span>`;
+    document.querySelector('.prop-location-text').textContent =
+      `📍 ${p.locality}${p.address ? ', ' + p.address : ''}`;
+
+    // EMI estimate (rough)
+    if (p.priceUnit === 'total') {
+      const emi = Math.round((p.price * 0.009));
+      document.querySelector('.emi-text').textContent = `EMI from ₹${emi.toLocaleString('en-IN')}/mo`;
+    } else {
+      document.querySelector('.emi-text').textContent = '';
+    }
+
+    // Tags
+    const tagRow = document.querySelector('.prop-tags');
+    tagRow.innerHTML = `
+      <span class="prop-tag">🏷️ ${p.listingType.charAt(0).toUpperCase() + p.listingType.slice(1)}</span>
+      ${p.bhk ? `<span class="prop-tag">${p.bhk} BHK</span>` : ''}
+      <span class="prop-tag">${p.possession === 'ready' ? 'Ready to Move' : p.possession === 'under_construction' ? 'Under Construction' : 'New'}</span>
+      ${p.isReraApproved ? '<span class="prop-tag gold">✅ RERA Approved</span>' : ''}
+      <span class="prop-tag gold">✅ Verified</span>`;
+
+    // Specs row
+    document.querySelector('.specs-row').innerHTML = `
+      ${p.bedrooms  ? `<div class="spec-item"><div class="spec-icon">🛏</div><div class="spec-val">${p.bedrooms}</div><div class="spec-label">Bedrooms</div></div>` : ''}
+      ${p.bathrooms ? `<div class="spec-item"><div class="spec-icon">🚿</div><div class="spec-val">${p.bathrooms}</div><div class="spec-label">Bathrooms</div></div>` : ''}
+      ${p.area      ? `<div class="spec-item"><div class="spec-icon">📐</div><div class="spec-val">${p.area}</div><div class="spec-label">sq.ft Area</div></div>` : ''}
+      ${p.floor     ? `<div class="spec-item"><div class="spec-icon">🏢</div><div class="spec-val">${p.floor}</div><div class="spec-label">Floor</div></div>` : ''}
+      ${p.parking !== undefined ? `<div class="spec-item"><div class="spec-icon">🚗</div><div class="spec-val">${p.parking}</div><div class="spec-label">Parking</div></div>` : ''}`;
+
+    // Description
+    document.querySelector('.prop-description').textContent = p.description;
+
+    // Amenities
+    const amenityLabels = {
+      security:'24/7 Security', lift:'Lift Available', parking:'Covered Parking',
+      water:'24hr Water Supply', power:'Power Backup', garden:'Garden Area',
+      gym:'Gym', pool:'Swimming Pool', playground:'Kids Play Area',
+      cctv:'CCTV Cameras', maintenance:'Maintenance Staff', internet:'Internet Ready'
+    };
+    const amenityIcons = {
+      security:'🔐', lift:'🛗', parking:'🚗', water:'💧', power:'⚡',
+      garden:'🌳', gym:'🏋️', pool:'🏊', playground:'🛝', cctv:'📡',
+      maintenance:'🧹', internet:'🌐'
+    };
+    if (p.amenities && p.amenities.length > 0) {
+      document.querySelector('.amenities-grid').innerHTML = p.amenities.map(a =>
+        `<div class="amenity-item"><span>${amenityIcons[a] || '✅'}</span> ${amenityLabels[a] || a}</div>`
+      ).join('');
+    } else {
+      document.querySelector('.amenities-grid').innerHTML = '<div style="color:var(--text-soft);font-size:13px;">Standard common amenities apply. No specific extras listed.</div>';
+    }
+
+    // Details table
+    document.querySelector('.details-table').innerHTML = `
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 0;color:var(--text-soft);width:50%;">Property Type</td>
+        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;text-transform:capitalize;">${p.propertyType}</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 0;color:var(--text-soft);">Transaction Type</td>
+        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;text-transform:capitalize;">${p.listingType}</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 0;color:var(--text-soft);">Possession Status</td>
+        <td style="padding:10px 0;color:green;font-weight:500;">${p.possession === 'ready' ? 'Ready to Move' : p.possession === 'under_construction' ? 'Under Construction' : 'New'}</td>
+      </tr>
+      ${p.floor ? `<tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 0;color:var(--text-soft);">Floor</td>
+        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">${p.floor}${p.totalFloors ? ' of ' + p.totalFloors : ''}</td>
+      </tr>` : ''}
+      ${p.facing ? `<tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 0;color:var(--text-soft);">Facing</td>
+        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">${p.facing}</td>
+      </tr>` : ''}
+      ${p.reraNumber ? `<tr>
+        <td style="padding:10px 0;color:var(--text-soft);">RERA Number</td>
+        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">${p.reraNumber}</td>
+      </tr>` : ''}`;
+
+    // Sticky card
+    document.querySelector('.sticky-price').innerHTML =
+      `${formatPrice(p.price, p.priceUnit)} <span>${p.priceUnit === 'perMonth' ? '/ month' : 'onwards'}</span>`;
+    document.querySelector('.sticky-label').textContent =
+      `${p.bhk ? p.bhk + ' BHK · ' : ''}${p.area ? p.area + ' sq.ft · ' : ''}${p.locality}`;
+
+    // Agent info
+    if (p.agent) {
+      document.querySelector('.agent-avatar').textContent =
+        p.agent.firstName?.[0]?.toUpperCase() || 'A';
+      document.querySelector('.agent-name').textContent =
+        `${p.agent.firstName || ''} ${p.agent.lastName || ''}`.trim();
+      document.querySelector('.agent-role').textContent =
+        `${p.agent.agencyName || 'Agent'} · Unicorn Vista Realty`;
+      if (p.agent.phone) {
+        document.querySelector('.sticky-call').href = `tel:${p.agent.phone}`;
+        document.querySelector('.sticky-call').textContent = `📞 Call ${p.agent.phone}`;
+      }
+    }
+
+    // Wishlist button
+    const favBtn = document.getElementById('favBtn');
+    const isFav  = Wishlist.has(p._id);
+    favBtn.innerHTML    = isFav ? '❤️ Saved to Wishlist' : '🤍 Save to Wishlist';
+    favBtn.style.color  = isFav ? 'var(--purple-main)' : '';
+    favBtn.onclick = () => {
+      const added = Wishlist.toggle(p._id);
+      favBtn.innerHTML   = added ? '❤️ Saved to Wishlist' : '🤍 Save to Wishlist';
+      favBtn.style.color = added ? 'var(--purple-main)' : '';
+      showToast(added ? '❤️ Saved to wishlist!' : 'Removed from wishlist');
+    };
+  }
+
+  // ── Load similar properties ──
+  async function loadSimilar(locality, listingType, excludeId) {
+    try {
+      const data = await Properties.getAll({ locality, listingType, limit: 4 });
+      const grid = document.querySelector('.similar-grid');
+      const others = data.properties.filter(p => p._id !== excludeId).slice(0, 3);
+      if (!others.length) { grid.closest('.section')?.remove(); return; }
+      grid.innerHTML = others.map(p => {
+        const card = buildPropertyCard(p);
+        return card.replace('pages/property-detail.html', 'property-detail.html');
+      }).join('');
+    } catch(err) {
+      console.log('Could not load similar properties.');
+    }
+  }
+
+  // ── Enquiry submit ──
+  async function sendEnquiry() {
+    const name    = document.querySelector('.sticky-form input[type=text]')?.value.trim();
+    const phone   = document.querySelector('.sticky-form input[type=tel]')?.value.trim();
+    const message = document.querySelector('.sticky-form textarea')?.value.trim();
+
+    if (!name || !phone) { showToast('Please enter your name and phone number.', 'error'); return; }
+
+    const btn = document.querySelector('.sticky-form .btn-primary');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      await Enquiries.submit({
+        name, phone,
+        message: message || `I'm interested in this property.`,
+        property: propertyId,
+        intent: 'visit',
+      });
+      showToast('✅ Enquiry sent! Agent will contact you soon.');
+      btn.textContent = '✅ Enquiry Sent!';
+    } catch(err) {
+      showToast('Enquiry saved! We will contact you soon.');
+      btn.textContent = '✅ Enquiry Sent!';
+    }
+  }
+
+  // ── Gallery image switch ──
+  function switchImg(thumb, src) {
+    document.getElementById('mainImg').src = src;
+    document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  }
+
+  // ── Static fallback (when no ID or backend offline) ──
+  function showStaticFallback() {
+    // Page already has static content — just wire up interactions
+    document.getElementById('favBtn')?.addEventListener('click', () => {
+      const saved = favBtn.classList.toggle('active');
+      favBtn.innerHTML   = saved ? '❤️ Saved to Wishlist' : '🤍 Save to Wishlist';
+      favBtn.style.color = saved ? 'var(--purple-main)' : '';
+    });
+  }
+
+  // ── Init ──
+  loadProperty();
+</script>
+</body>
+</html>

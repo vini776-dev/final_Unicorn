@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Unicorn Vista Realty – Find your dream property in Vasai-Virar. Buy, sell, or rent with trusted agents." />
+  <title>Unicorn Vista Realty | Premium Properties in Vasai-Virar</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#5B2D8E" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.png" alt="Unicorn Vista Realty Logo" />
+    <div class="nav-logo-text">
+      <span class="brand">Unicorn Vista Realty</span>
+      <span class="tagline">Vasai · Virar · Beyond</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="pages/listings.html">Properties</a></li>
+    <li><a href="pages/listings.html?type=buy">Buy</a></li>
+    <li><a href="pages/listings.html?type=rent">Rent</a></li>
+    <li><a href="pages/about.html">About</a></li>
+    <li><a href="pages/contact.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a href="pages/login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
+    <a href="pages/signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
+  </div>
+
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a>
+  <a href="pages/listings.html">🏢 Properties</a>
+  <a href="pages/listings.html?type=buy">💰 Buy</a>
+  <a href="pages/listings.html?type=rent">🔑 Rent</a>
+  <a href="pages/about.html">👥 About</a>
+  <a href="pages/contact.html">📞 Contact</a>
+  <a href="pages/login.html">🔐 Login</a>
+  <a href="pages/signup.html" style="color:#5B2D8E;font-weight:600;">✨ Sign Up Free</a>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+
+    <div class="hero-left">
+      <div class="hero-badge">Vasai · Virar · Nalasopara</div>
+      <h1 class="hero-title">
+        Find Your<br/>
+        Dream <span class="gold">Property</span><br/>
+        in Vasai-Virar
+      </h1>
+      <p class="hero-subtitle">
+        Unicorn Vista Realty connects you with the finest homes, apartments, and plots across Vasai, Virar, Nalasopara and surrounding areas.
+      </p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="pages/listings.html" class="btn-gold">Browse Properties</a>
+        <a href="pages/contact.html" class="btn-outline" style="border-color:rgba(255,255,255,0.5);color:#fff;">Talk to Agent</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Properties Listed</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">200+</div>
+          <div class="hero-stat-label">Happy Families</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">10+</div>
+          <div class="hero-stat-label">Years Trusted</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH CARD -->
+    <div class="hero-right">
+      <div class="search-card">
+        <div class="search-card-title">Search Properties</div>
+        <div class="search-card-sub">Find the perfect home in Vasai-Virar</div>
+
+        <div class="search-tabs">
+          <button class="search-tab active">Buy</button>
+          <button class="search-tab">Rent</button>
+          <button class="search-tab">Sell</button>
+        </div>
+
+        <div class="search-field">
+          <label>Location / Area</label>
+          <select>
+            <option value="">All Vasai-Virar Areas</option>
+            <option>Vasai East</option>
+            <option>Vasai West</option>
+            <option>Virar East</option>
+            <option>Virar West</option>
+            <option>Nalasopara East</option>
+            <option>Nalasopara West</option>
+            <option>Nallasopara</option>
+            <option>Arnala</option>
+            <option>Agashi</option>
+            <option>Pelhar</option>
+          </select>
+        </div>
+
+        <div class="search-row">
+          <div class="search-field">
+            <label>Property Type</label>
+            <select>
+              <option>Any Type</option>
+              <option>Flat / Apartment</option>
+              <option>Independent House</option>
+              <option>Plot / Land</option>
+              <option>Shop / Office</option>
+              <option>Villa</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label>Budget (₹)</label>
+            <select>
+              <option>Any Budget</option>
+              <option>Under ₹20 Lakh</option>
+              <option>₹20–40 Lakh</option>
+              <option>₹40–70 Lakh</option>
+              <option>₹70L–1 Cr</option>
+              <option>Above ₹1 Cr</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-field">
+          <label>BHK Configuration</label>
+          <select>
+            <option>Any BHK</option>
+            <option>1 BHK</option>
+            <option>2 BHK</option>
+            <option>3 BHK</option>
+            <option>4+ BHK</option>
+          </select>
+        </div>
+
+        <button class="search-btn" onclick="window.location.href='pages/listings.html'">
+          🔍 Search Properties
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FEATURED PROPERTIES
+══════════════════════════════════════ -->
+<div class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">✦ Hand Picked</div>
+    <h2 class="section-title">Featured Properties</h2>
+    <p class="section-desc">Explore our top listings across Vasai-Virar, verified and ready for you.</p>
+  </div>
+
+  <div class="properties-grid">
+
+    <!-- Card 1 -->
+    <div class="property-card" onclick="window.location.href='pages/property-detail.html'">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="2 BHK Flat Vasai West" loading="lazy" />
+        <span class="prop-badge">Buy</span>
+        <button class="prop-fav">🤍</button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹42 Lakh <span>onwards</span></div>
+        <div class="prop-name">Spacious 2 BHK Flat</div>
+        <div class="prop-location">📍 Vasai West, Near Station</div>
+        <div class="prop-specs">
+          <div class="prop-spec">🛏 <strong>2</strong> Beds</div>
+          <div class="prop-spec">🚿 <strong>2</strong> Baths</div>
+          <div class="prop-spec">📐 <strong>850</strong> sq.ft</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="property-card" onclick="window.location.href='pages/property-detail.html'">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="3 BHK Virar East" loading="lazy" />
+        <span class="prop-badge rent">Rent</span>
+        <button class="prop-fav">🤍</button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹14,000 <span>/ month</span></div>
+        <div class="prop-name">Modern 3 BHK Apartment</div>
+        <div class="prop-location">📍 Virar East, Yashwant Nagar</div>
+        <div class="prop-specs">
+          <div class="prop-spec">🛏 <strong>3</strong> Beds</div>
+          <div class="prop-spec">🚿 <strong>2</strong> Baths</div>
+          <div class="prop-spec">📐 <strong>1100</strong> sq.ft</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="property-card" onclick="window.location.href='pages/property-detail.html'">
+      <div class="prop-img-wrap">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Plot Nalasopara" loading="lazy" />
+        <span class="prop-badge sell">Sell</span>
+        <button class="prop-fav">🤍</button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹28 Lakh <span>onwards</span></div>
+        <div class="prop-name">Residential Plot – KDMC Approved</div>
+        <div class="prop-location">📍 Nalasopara East, Main Road</div>
+        <div class="prop-specs">
+          <div class="prop-spec">📐 <strong>1200</strong> sq.ft</div>
+          <div class="prop-spec">✅ <strong>RERA</strong> Approved</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:40px;">
+    <a href="pages/listings.html" class="btn-primary">View All Properties →</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LUCKY DRAW
+══════════════════════════════════════ -->
+<section class="lucky-draw-section fade-in">
+  <div class="lucky-draw-container">
+    <div class="lucky-draw-content">
+      <div class="section-tag" style="color:var(--gold-light);">✦ Try Your Luck</div>
+      <h2 class="section-title" style="color:#fff; margin-bottom: 10px;">Lucky Draw! 🎲</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,0.8); margin-bottom: 20px; margin-left: 0;">
+        Spin to reveal your dream property match!
+      </p>
+      <button class="btn-gold" id="btn-lucky-draw" style="font-size: 16px; padding: 14px 32px;">Click to Try Your Luck</button>
+      <div class="lucky-draw-disclaimer">
+        * Please note: This lucky draw is purely for fun and engagement. It has no relation to actual property pricing, discounts, or real-world rewards.
+      </div>
+    </div>
+    <div class="lucky-draw-icon">
+      🎁
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     LOCALITIES
+══════════════════════════════════════ -->
+<div style="background:var(--purple-pale);padding:60px 0;">
+  <div class="section fade-in" style="padding-top:0;padding-bottom:0;">
+    <div class="section-header">
+      <div class="section-tag">✦ Explore Areas</div>
+      <h2 class="section-title">Top Localities in Vasai-Virar</h2>
+      <p class="section-desc">Browse properties by your preferred neighbourhood.</p>
+    </div>
+    <div class="localities-grid">
+      <div class="locality-pill"><div class="locality-name">Vasai East</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Vasai West</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Virar East</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Virar West</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Nalasopara East</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Nalasopara West</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Arnala</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Agashi</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Pelhar</div><div class="locality-count">0 Properties</div></div>
+      <div class="locality-pill"><div class="locality-name">Nallasopara</div><div class="locality-count">0 Properties</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     WHY UNICORN VISTA
+══════════════════════════════════════ -->
+<section class="why-section fade-in">
+  <div style="text-align:center;padding:60px 40px 0;max-width:1200px;margin:0 auto;">
+    <div class="section-tag" style="color:var(--gold-light);">✦ Why Choose Us</div>
+    <h2 class="section-title" style="color:#fff;">Why Unicorn Vista Realty?</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.6);">We are Vasai-Virar's most trusted real estate partner.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🏆</span>
+      <div class="why-title">10+ Years Experience</div>
+      <div class="why-desc">Deep local knowledge of Vasai-Virar's real estate market since over a decade.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">✅</span>
+      <div class="why-title">Verified Listings</div>
+      <div class="why-desc">Every property is personally verified by our agents. No fraud, no fake listings.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">Trusted Agents</div>
+      <div class="why-desc">Our licensed agents guide you at every step — from search to registration.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Best Price Guarantee</div>
+      <div class="why-desc">We negotiate the best deal for you — buyers and sellers both win.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CONTACT STRIP
+══════════════════════════════════════ -->
+<div class="contact-strip fade-in">
+  <div class="contact-item">
+    <span class="contact-icon">📞</span>
+    <div>
+      <div class="contact-label">Call Us Anytime</div>
+      <a href="tel:+919321484558" class="contact-value">+91 93214 84558</a>
+    </div>
+  </div>
+  <div style="width:1px;height:40px;background:rgba(201,168,76,0.25);"></div>
+  <div class="contact-item">
+    <span class="contact-icon">👤</span>
+    <div>
+      <div class="contact-label">Owner</div>
+      <div class="contact-value">Vinit Singh</div>
+    </div>
+  </div>
+  <div style="width:1px;height:40px;background:rgba(201,168,76,0.25);"></div>
+  <div class="contact-item">
+    <span class="contact-icon">📍</span>
+    <div>
+      <div class="contact-label">Location</div>
+      <div class="contact-value">Vasai-Nalasopara East, Maharashtra</div>
+    </div>
+  </div>
+  <div style="width:1px;height:40px;background:rgba(201,168,76,0.25);"></div>
+  <div class="contact-item">
+    <a href="pages/contact.html" class="btn-gold" style="padding:10px 22px;font-size:13px;">Book Free Consultation</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Unicorn Vista Realty" />
+      <div class="footer-brand-name">Unicorn Vista Realty</div>
+      <div class="footer-brand-tag">Vasai · Virar · Beyond</div>
+      <p>Your most trusted real estate partner in Vasai-Virar. We make finding your dream home simple, transparent, and joyful.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Properties</h4>
+      <a href="pages/listings.html?type=buy">Buy Property</a>
+      <a href="pages/listings.html?type=rent">Rent Property</a>
+      <a href="pages/listings.html?type=sell">Sell Property</a>
+      <a href="pages/listings.html">All Listings</a>
+    </div>
+    <div class="footer-col">
+      <h4>Areas</h4>
+      <a href="#">Vasai East / West</a>
+      <a href="#">Virar East / West</a>
+      <a href="#">Nalasopara</a>
+      <a href="#">Arnala & Agashi</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="pages/about.html">About Us</a>
+      <a href="pages/contact.html">Contact</a>
+      <a href="pages/login.html?role=agent">Agent Login</a>
+      <a href="pages/login.html?role=admin">Admin</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Unicorn Vista Realty. All rights reserved.</span>
+    <span>Owner: Vinit Singh &nbsp;|&nbsp; <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     SIGNUP REMINDER BANNER (Visitor)
+══════════════════════════════════════ -->
+<div class="signup-banner" id="signupBanner">
+  <button class="signup-banner-close" onclick="document.getElementById('signupBanner').classList.remove('show')">×</button>
+  <div class="signup-banner-title">✨ Save Your Favourite Properties!</div>
+  <div class="signup-banner-text">Create a free account to save listings, get price alerts, and connect directly with agents.</div>
+  <div class="signup-banner-actions">
+    <a href="pages/signup.html" class="btn-primary" style="padding:9px 18px;font-size:13px;">Sign Up Free</a>
+    <a href="pages/login.html" class="btn-outline" style="padding:9px 18px;font-size:13px;">Login</a>
+  </div>
+</div>
+
+<!-- LUCKY DRAW MODAL -->
+<div class="lucky-draw-modal" id="luckyDrawModal">
+  <div class="lucky-draw-modal-content">
+    <button class="lucky-draw-close" id="luckyDrawClose">×</button>
+    <h3 class="lucky-draw-modal-title">Checking Your Luck...</h3>
+    <div class="lucky-draw-spinner" id="luckyDrawSpinner">🎲</div>
+    <div class="lucky-draw-result" id="luckyDrawResult" style="display: none;">
+      <h4 id="luckyResultTitle"></h4>
+      <p id="luckyResultDesc"></p>
+      <button class="btn-primary" style="margin-top:20px;" onclick="document.getElementById('luckyDrawModal').classList.remove('show')">Awesome!</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK ACTIONS FLOAT -->
+<div class="quick-actions-float">
+  <a href="https://wa.me/919321484558" target="_blank" class="qa-btn qa-whatsapp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+      <path d="M16 2a13.9 13.9 0 0 0-11.9 21.1L2 30l7-2.1A13.9 13.9 0 1 0 16 2zm0 25.4c-2.3 0-4.4-.6-6.3-1.6l-.4-.3-4.7 1.4 1.4-4.5-.3-.5A11.7 11.7 0 1 1 16 27.4zm6.5-9c-.3-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.4-.2.2-.4.3-.8.1a9.6 9.6 0 0 1-2.8-1.7c-1-.9-1.6-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.7c.2-.2.3-.4.4-.7s.1-.5 0-.7c-.1-.2-.8-2-1.2-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .4-.4.4-1.4 1.4-1.4 3.4 0 2 1.4 3.9 1.6 4.2.2.3 2.9 4.4 7 6.1 1 .4 1.8.6 2.4.8.9.3 1.8.2 2.5.1.8-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.7-.5z"/>
+    </svg>
+    <div class="qa-tooltip">Chat on WhatsApp</div>
+  </a>
+  <a href="pages/contact.html" class="qa-btn qa-visit">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+    </svg>
+    <div class="qa-tooltip">Book Site Visit</div>
+  </a>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Update navbar on load
+  updateNavbar();
+
+  // Load featured properties from API
+  async function loadFeatured() {
+    const grid = document.querySelector('.properties-grid');
+    if (!grid) return;
+
+    try {
+      const data = await Properties.getFeatured();
+      if (data.properties && data.properties.length > 0) {
+        grid.innerHTML = data.properties.map(buildPropertyCard).join('');
+      }
+    } catch (err) {
+      // Backend not running — keep static cards (already in HTML)
+      console.log('Using static property cards (backend offline).');
+    }
+  }
+
+  loadFeatured();
+
+  // Load actual locality counts from API
+  async function loadLocalityCounts() {
+    const pills = document.querySelectorAll('.locality-pill');
+    if (pills.length === 0) return;
+    
+    pills.forEach(pill => {
+      pill.querySelector('.locality-count').textContent = 'Loading...';
+    });
+
+    try {
+      const data = await Properties.getAll();
+      const allProps = data.properties || data || [];
+      
+      const counts = {};
+      allProps.forEach(p => {
+        if(p.locality) {
+          counts[p.locality] = (counts[p.locality] || 0) + 1;
+        }
+      });
+
+      pills.forEach(pill => {
+        const locName = pill.querySelector('.locality-name').textContent;
+        const count = counts[locName] || 0;
+        pill.querySelector('.locality-count').textContent = count + (count === 1 ? ' Property' : ' Properties');
+      });
+    } catch (err) {
+      console.log('Backend offline, using 0 properties');
+      pills.forEach(pill => {
+        pill.querySelector('.locality-count').textContent = '0 Properties';
+      });
+    }
+  }
+
+  loadLocalityCounts();
+
+  // Signup banner
+  if (!isLoggedIn()) {
+    setTimeout(() => {
+      const banner = document.querySelector('.signup-banner');
+      if (banner) banner.classList.add('show');
+    }, 25000);
+  }
+</script>
+</body>
+</html>

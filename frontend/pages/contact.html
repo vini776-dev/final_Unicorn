@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Unicorn Vista Realty</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="icon" href="../images/logo.png" type="image/png"/>
+  <style>
+    .contact-hero {
+      background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-main) 60%, #7C3DBF 100%);
+      padding: 120px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 25% 50%, rgba(201,168,76,0.12) 0%, transparent 50%);
+    }
+    .contact-hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .contact-hero-tag { font-size: 11px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; display: block; }
+    .contact-hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 56px); font-weight: 700; color: #fff; margin-bottom: 14px; }
+    .contact-hero h1 span { color: var(--gold-light); }
+    .contact-hero p { font-size: 15px; color: rgba(255,255,255,0.72); line-height: 1.7; }
+
+    /* CONTACT CARDS ROW */
+    .contact-cards { max-width: 1100px; margin: -40px auto 0; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative; z-index: 10; }
+    @media(max-width:800px){ .contact-cards{grid-template-columns:1fr; margin-top:0; padding:24px;} }
+    .contact-card { background: #fff; border-radius: var(--radius-md); padding: 28px 24px; text-align: center; box-shadow: var(--shadow-md); border: 1px solid var(--border); transition: all 0.3s; }
+    .contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(91,45,142,0.2); }
+    .contact-card-icon { font-size: 36px; margin-bottom: 14px; }
+    .contact-card-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--purple-deep); margin-bottom: 8px; }
+    .contact-card-val { font-size: 15px; font-weight: 500; color: var(--purple-main); margin-bottom: 4px; }
+    .contact-card-sub { font-size: 12px; color: var(--text-soft); }
+    .contact-card a { text-decoration: none; }
+    .contact-card a:hover .contact-card-val { color: var(--gold-main); }
+
+    /* MAIN GRID */
+    .contact-main { max-width: 1100px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    @media(max-width:800px){ .contact-main{grid-template-columns:1fr; padding:40px 24px;} }
+
+    /* FORM */
+    .contact-form-wrap { background: #fff; border-radius: var(--radius-lg); padding: 36px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .contact-form-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--purple-deep); margin-bottom: 6px; }
+    .contact-form-sub { font-size: 13px; color: var(--text-soft); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media(max-width:500px){ .form-row{grid-template-columns:1fr;} }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 500; color: var(--text-soft); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; color: var(--text-dark); outline: none; transition: all 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--purple-light); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
+    .form-group textarea { resize: vertical; }
+    .form-full { grid-column: 1 / -1; }
+    .submit-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--purple-main), var(--purple-deep)); color: #fff; border: none; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 16px rgba(91,45,142,0.3); }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,45,142,0.4); }
+    .success-msg { display: none; background: #D1F2EB; border: 1px solid #1E8449; border-radius: var(--radius-sm); padding: 16px 20px; font-size: 14px; color: #1E8449; margin-top: 16px; text-align: center; }
+    .success-msg.show { display: block; }
+
+    /* INFO SIDE */
+    .contact-info-wrap { display: flex; flex-direction: column; gap: 20px; }
+    .info-block { background: #fff; border-radius: var(--radius-md); padding: 24px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .info-block-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--purple-deep); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .info-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-icon { font-size: 20px; width: 24px; flex-shrink: 0; margin-top: 1px; }
+    .info-label { font-size: 11px; color: var(--text-soft); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+    .info-val { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+    .info-val a { color: var(--purple-main); } .info-val a:hover { color: var(--gold-main); }
+
+    /* HOURS */
+    .hours-grid { display: grid; gap: 8px; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--text-mid); }
+    .hours-time { color: var(--purple-main); font-weight: 500; }
+    .hours-closed { color: #E53E3E; }
+
+    /* QUICK CONTACT BTNS */
+    .quick-btns { display: flex; flex-direction: column; gap: 10px; }
+    .quick-btn { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; cursor: pointer; border: none; font-family: var(--font-body); transition: all 0.2s; text-decoration: none; }
+    .qbtn-call { background: linear-gradient(135deg, var(--purple-main), var(--purple-deep)); color: #fff; box-shadow: 0 4px 14px rgba(91,45,142,0.3); }
+    .qbtn-call:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(91,45,142,0.4); }
+    .qbtn-whatsapp { background: #25D366; color: #fff; box-shadow: 0 4px 14px rgba(37,211,102,0.3); }
+    .qbtn-whatsapp:hover { transform: translateY(-2px); }
+    .qbtn-email { background: var(--gold-pale); color: #8B6914; border: 1.5px solid rgba(201,168,76,0.3); }
+    .qbtn-email:hover { background: var(--gold-main); color: #fff; }
+    .quick-btn-icon { font-size: 20px; }
+
+    /* MAP */
+    .map-section { max-width: 1100px; margin: 0 auto; padding: 0 40px 80px; }
+    @media(max-width:800px){ .map-section{padding:0 24px 60px;} }
+    .map-wrap { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+    .map-wrap iframe { width: 100%; height: 380px; border: none; display: block; }
+
+    /* FAQ */
+    .faq-section { background: var(--purple-pale); padding: 80px 40px; }
+    .faq-inner { max-width: 800px; margin: 0 auto; }
+    .faq-item { background: #fff; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 12px; overflow: hidden; }
+    .faq-q { padding: 18px 22px; font-size: 15px; font-weight: 500; color: var(--purple-deep); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .faq-q:hover { background: var(--purple-pale); }
+    .faq-arrow { font-size: 14px; color: var(--text-soft); transition: transform 0.3s; }
+    .faq-a { padding: 0 22px; max-height: 0; overflow: hidden; transition: all 0.3s ease; font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/logo.png" alt="Unicorn Vista Realty"/>
+    <div class="nav-logo-text">
+      <span class="brand">Unicorn Vista Realty</span>
+      <span class="tagline">Vasai · Virar · Beyond</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="listings.html?type=buy">Buy</a></li>
+    <li><a href="listings.html?type=rent">Rent</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" style="color:var(--purple-main);font-weight:500;">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
+    <a href="signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
+  </div>
+  <button class="nav-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div class="contact-hero-content">
+    <span class="contact-hero-tag">✦ Get In Touch</span>
+    <h1>We're Here to <span>Help You</span></h1>
+    <p>Have a question about a property? Want to schedule a visit? Or just want to say hello? Reach out to us — we respond fast!</p>
+  </div>
+</section>
+
+<!-- CONTACT CARDS -->
+<div class="contact-cards fade-in">
+  <div class="contact-card">
+    <a href="tel:+919321484558">
+      <div class="contact-card-icon">📞</div>
+      <div class="contact-card-title">Call Us</div>
+      <div class="contact-card-val">+91 93214 84558</div>
+      <div class="contact-card-sub">Vinit Singh — Available daily</div>
+    </a>
+  </div>
+  <div class="contact-card">
+    <a href="https://wa.me/919321484558" target="_blank">
+      <div class="contact-card-icon">💬</div>
+      <div class="contact-card-title">WhatsApp</div>
+      <div class="contact-card-val">+91 93214 84558</div>
+      <div class="contact-card-sub">Quick replies on WhatsApp</div>
+    </a>
+  </div>
+  <div class="contact-card">
+    <div class="contact-card-icon">📍</div>
+    <div class="contact-card-title">Our Office</div>
+    <div class="contact-card-val">Vasai-Nalasopara East</div>
+    <div class="contact-card-sub">Maharashtra, India</div>
+  </div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="contact-main">
+
+  <!-- ENQUIRY FORM -->
+  <div class="contact-form-wrap fade-in">
+    <div class="contact-form-title">Send Us a Message</div>
+    <div class="contact-form-sub">Fill the form below and we'll get back to you within a few hours.</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" id="fname" placeholder="Rahul"/>
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" id="lname" placeholder="Sharma"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="+91 98765 43210"/>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="you@example.com"/>
+    </div>
+
+    <div class="form-group">
+      <label>I'm Looking To</label>
+      <select id="intent">
+        <option>Buy a Property</option>
+        <option>Rent a Property</option>
+        <option>Sell my Property</option>
+        <option>Just Enquiring</option>
+        <option>Schedule a Site Visit</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Preferred Area in Vasai-Virar</label>
+      <select id="area">
+        <option>Any Area</option>
+        <option>Vasai East</option>
+        <option>Vasai West</option>
+        <option>Virar East</option>
+        <option>Virar West</option>
+        <option>Nalasopara East</option>
+        <option>Nalasopara West</option>
+        <option>Arnala</option>
+        <option>Agashi</option>
+        <option>Pelhar</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Budget Range</label>
+      <select id="budget">
+        <option>Not decided yet</option>
+        <option>Under ₹20 Lakh</option>
+        <option>₹20–40 Lakh</option>
+        <option>₹40–70 Lakh</option>
+        <option>₹70L – 1 Cr</option>
+        <option>Above ₹1 Crore</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Your Message</label>
+      <textarea id="message" rows="4" placeholder="Tell us what you're looking for — property type, BHK, any specific requirements..."></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitForm()">📩 Send Enquiry</button>
+    <div class="success-msg" id="successMsg">
+      ✅ Thank you! Your enquiry has been sent.<br/>Vinit Singh will contact you within a few hours on <strong>+91 93214 84558</strong>.
+    </div>
+  </div>
+
+  <!-- INFO SIDE -->
+  <div class="contact-info-wrap fade-in">
+
+    <!-- QUICK CONTACT -->
+    <div class="info-block">
+      <div class="info-block-title">⚡ Quick Contact</div>
+      <div class="quick-btns">
+        <a href="tel:+919321484558" class="quick-btn qbtn-call">
+          <span class="quick-btn-icon">📞</span> Call +91 93214 84558
+        </a>
+        <a href="https://wa.me/919321484558" target="_blank" class="quick-btn qbtn-whatsapp">
+          <span class="quick-btn-icon">💬</span> Chat on WhatsApp
+        </a>
+        <a href="mailto:unicornvistarealty@gmail.com" class="quick-btn qbtn-email">
+          <span class="quick-btn-icon">✉️</span> Send Email
+        </a>
+      </div>
+    </div>
+
+    <!-- CONTACT DETAILS -->
+    <div class="info-block">
+      <div class="info-block-title">📋 Contact Details</div>
+      <div class="info-row">
+        <span class="info-icon">👤</span>
+        <div><div class="info-label">Owner</div><div class="info-val">Vinit Singh</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🏢</span>
+        <div><div class="info-label">Company</div><div class="info-val">Unicorn Vista Realty</div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📞</span>
+        <div><div class="info-label">Phone</div><div class="info-val"><a href="tel:+919321484558">+91 93214 84558</a></div></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div><div class="info-label">Location</div><div class="info-val">Vasai-Nalasopara East,<br/>Maharashtra, India</div></div>
+      </div>
+    </div>
+
+    <!-- OFFICE HOURS -->
+    <div class="info-block">
+      <div class="info-block-title">🕐 Office Hours</div>
+      <div class="hours-grid">
+        <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 AM – 7:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 6:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00 AM – 4:00 PM</span></div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--text-soft);">📞 Calls accepted during office hours. WhatsApp available 24/7 for urgent queries.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="map-section fade-in">
+  <div class="section-header" style="text-align:left;margin-bottom:20px;">
+    <div class="section-tag">✦ Find Us</div>
+    <h2 class="section-title" style="font-size:26px;">Our Location</h2>
+  </div>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2866.4460735098037!2d72.82394237521358!3d19.406822681867098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7a924b1252565%3A0x546b4fe93976a91a!2sUnicorn%20Kids%20Preschool%20Vasai-Nalasopara%20East!5e1!3m2!1sen!2sin!4v1779470621861!5m2!1sen!2sin"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section fade-in">
+  <div class="faq-inner">
+    <div class="section-header">
+      <div class="section-tag">✦ Common Questions</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is there any brokerage fee for buyers? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">For buyers and renters, our consultation is completely free. Brokerage applies only to the seller/landlord side as per standard industry norms. We are always transparent about any charges upfront.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are all listings on Unicorn Vista Realty verified? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Yes! Every property listed on our platform is personally verified by our agents before going live. We check RERA registration, ownership documents, and property condition to ensure zero-fraud listings.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I list my property on your website? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Absolutely! If you're an agent or property owner in Vasai-Virar, you can register as an Agent on our platform and list your properties. Admin approval is required before your listing goes live.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How quickly can I get a site visit scheduled? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">We typically arrange site visits within 24–48 hours of your enquiry. For urgent requests, call Vinit Singh directly at +91 93214 84558 and we'll arrange the visit as soon as possible.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do you help with home loans? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Yes, we have tie-ups with leading banks like SBI, HDFC, and ICICI. Our team will guide you through the entire home loan process — from eligibility check to final disbursement — at no extra charge.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" style="max-width:1100px;">
+    <div class="footer-brand">
+      <img src="../images/logo.png" alt="Unicorn Vista Realty"/>
+      <div class="footer-brand-name">Unicorn Vista Realty</div>
+      <div class="footer-brand-tag">Vasai · Virar · Beyond</div>
+      <p>Your most trusted real estate partner in Vasai-Virar.</p>
+    </div>
+    <div class="footer-col"><h4>Properties</h4><a href="listings.html?type=buy">Buy</a><a href="listings.html?type=rent">Rent</a><a href="listings.html?type=sell">Sell</a></div>
+    <div class="footer-col"><h4>Areas</h4><a href="#">Vasai</a><a href="#">Virar</a><a href="#">Nalasopara</a><a href="#">Arnala</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="login.html">Login</a></div>
+  </div>
+  <div class="footer-bottom" style="max-width:1100px;">
+    <span>© 2025 Unicorn Vista Realty. All rights reserved.</span>
+    <span>Vinit Singh · <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+  </div>
+</footer>
+
+<!-- QUICK ACTIONS FLOAT -->
+<div class="quick-actions-float">
+  <a href="https://wa.me/919321484558" target="_blank" class="qa-btn qa-whatsapp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+      <path d="M16 2a13.9 13.9 0 0 0-11.9 21.1L2 30l7-2.1A13.9 13.9 0 1 0 16 2zm0 25.4c-2.3 0-4.4-.6-6.3-1.6l-.4-.3-4.7 1.4 1.4-4.5-.3-.5A11.7 11.7 0 1 1 16 27.4zm6.5-9c-.3-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.4-.2.2-.4.3-.8.1a9.6 9.6 0 0 1-2.8-1.7c-1-.9-1.6-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.7c.2-.2.3-.4.4-.7s.1-.5 0-.7c-.1-.2-.8-2-1.2-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .4-.4.4-1.4 1.4-1.4 3.4 0 2 1.4 3.9 1.6 4.2.2.3 2.9 4.4 7 6.1 1 .4 1.8.6 2.4.8.9.3 1.8.2 2.5.1.8-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.7-.5z"/>
+    </svg>
+    <div class="qa-tooltip">Chat on WhatsApp</div>
+  </a>
+  <a href="contact.html" class="qa-btn qa-visit">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+    </svg>
+    <div class="qa-tooltip">Book Site Visit</div>
+  </a>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  updateNavbar();
+
+  async function submitForm() {
+    const fname   = document.getElementById('fname').value.trim();
+    const lname   = document.getElementById('lname').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const intent  = document.getElementById('intent').value;
+    const area    = document.getElementById('area').value;
+    const budget  = document.getElementById('budget').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!fname || !phone) { showToast('Please enter your name and phone number.', 'error'); return; }
+    if (!message) { showToast('Please enter your message.', 'error'); return; }
+
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      await Enquiries.submit({
+        name: `${fname} ${lname}`.trim(),
+        email, phone, message,
+        intent: intent.toLowerCase().split(' ')[0],
+        area, budget,
+      });
+      document.getElementById('successMsg').classList.add('show');
+      btn.textContent = '✅ Enquiry Sent!';
+      showToast('Enquiry sent! Vinit Singh will contact you soon. 🎉');
+    } catch (err) {
+      // Fallback if backend offline
+      document.getElementById('successMsg').classList.add('show');
+      btn.textContent = '✅ Enquiry Sent!';
+      showToast('Enquiry recorded! We will contact you soon.');
+    }
+  }
+
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | Unicorn Vista Realty</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="icon" href="../images/logo.png" type="image/png"/>
+  <style>
+    /* ── HERO ── */
+    .about-hero {
+      background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-main) 60%, #7C3DBF 100%);
+      padding: 120px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 30%, rgba(139,92,246,0.2) 0%, transparent 40%);
+    }
+    .about-hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .about-hero-tag { display: inline-block; font-size: 11px; font-weight: 500; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+    .about-hero h1 { font-family: var(--font-display); font-size: clamp(36px, 5vw, 60px); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+    .about-hero h1 span { color: var(--gold-light); }
+    .about-hero p { font-size: 16px; color: rgba(255,255,255,0.72); line-height: 1.7; }
+
+    /* ── STORY ── */
+    .story-section { max-width: 1100px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    @media(max-width:800px){ .story-section{grid-template-columns:1fr; padding:60px 24px;} }
+    .story-img-wrap { position: relative; }
+    .story-img { width: 100%; border-radius: var(--radius-lg); object-fit: cover; height: 420px; box-shadow: var(--shadow-lg); }
+    .story-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: linear-gradient(135deg, var(--gold-main), #B8923A);
+      color: #fff; border-radius: var(--radius-md);
+      padding: 20px 24px; text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .story-badge-num { font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1; }
+    .story-badge-label { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+    .story-tag { font-size: 11px; font-weight: 500; color: var(--gold-main); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .story-title { font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--purple-deep); line-height: 1.2; margin-bottom: 18px; }
+    .story-body p { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 14px; }
+    .story-highlight { background: var(--purple-pale); border-left: 4px solid var(--purple-main); padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 20px 0; font-size: 15px; font-style: italic; color: var(--purple-deep); font-family: var(--font-display); }
+
+    /* ── VALUES ── */
+    .values-section { background: var(--purple-pale); padding: 80px 40px; }
+    .values-inner { max-width: 1100px; margin: 0 auto; }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-top: 48px; }
+    .value-card { background: #fff; border-radius: var(--radius-md); padding: 28px 24px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.3s; }
+    .value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgba(91,45,142,0.2); }
+    .value-icon { font-size: 36px; margin-bottom: 14px; }
+    .value-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--purple-deep); margin-bottom: 8px; }
+    .value-desc { font-size: 13px; color: var(--text-soft); line-height: 1.7; }
+
+    /* ── OWNER ── */
+    .owner-section { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+    .owner-card { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); border-radius: var(--radius-xl); padding: 48px; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+    @media(max-width:700px){ .owner-card{grid-template-columns:1fr; text-align:center; padding:32px 24px;} }
+    .owner-avatar { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-main), #B8923A); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 56px; font-weight: 700; color: #fff; border: 5px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+    .owner-name { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .owner-title { font-size: 13px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+    .owner-bio { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 24px; }
+    .owner-contacts { display: flex; gap: 14px; flex-wrap: wrap; }
+    .owner-contact-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; cursor: pointer; border: none; font-family: var(--font-body); transition: all 0.2s; text-decoration: none; }
+    .owner-call { background: var(--gold-main); color: #fff; }
+    .owner-call:hover { background: var(--gold-light); }
+    .owner-whatsapp { background: #25D366; color: #fff; }
+    .owner-whatsapp:hover { background: #1EB85A; }
+
+    /* ── STATS ── */
+    .stats-strip { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 48px 40px; }
+    .stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    @media(max-width:700px){ .stats-inner{grid-template-columns:repeat(2,1fr);} }
+    .stat-num { font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--purple-main); line-height: 1; }
+    .stat-label { font-size: 13px; color: var(--text-soft); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── AREAS ── */
+    .areas-section { background: var(--gold-pale); padding: 80px 40px; border-top: 1px solid rgba(201,168,76,0.15); }
+    .areas-inner { max-width: 1100px; margin: 0 auto; }
+    .areas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-top: 40px; }
+    .area-tag { background: #fff; border: 1.5px solid rgba(201,168,76,0.3); border-radius: var(--radius-sm); padding: 14px 18px; text-align: center; }
+    .area-tag-name { font-size: 14px; font-weight: 500; color: var(--purple-deep); }
+    .area-tag-sub { font-size: 11px; color: var(--text-soft); margin-top: 3px; }
+
+    /* ── CTA ── */
+    .cta-section { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); padding: 80px 40px; text-align: center; }
+    .cta-inner { max-width: 600px; margin: 0 auto; }
+    .cta-title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); font-weight: 700; color: #fff; margin-bottom: 14px; }
+    .cta-title span { color: var(--gold-light); }
+    .cta-sub { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 32px; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/logo.png" alt="Unicorn Vista Realty"/>
+    <div class="nav-logo-text">
+      <span class="brand">Unicorn Vista Realty</span>
+      <span class="tagline">Vasai · Virar · Beyond</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="listings.html?type=buy">Buy</a></li>
+    <li><a href="listings.html?type=rent">Rent</a></li>
+    <li><a href="about.html" style="color:var(--purple-main);font-weight:500;">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
+    <a href="signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
+  </div>
+  <button class="nav-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero-content">
+    <div class="about-hero-tag">✦ Our Story</div>
+    <h1>Vasai-Virar's Most <span>Trusted</span> Real Estate Partner</h1>
+    <p>Unicorn Vista Realty was built on one simple belief — finding your dream home should be exciting, not stressful. We've been making that happen for over 10 years.</p>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip fade-in">
+  <div class="stats-inner">
+    <div><div class="stat-num">500+</div><div class="stat-label">Properties Listed</div></div>
+    <div><div class="stat-num">200+</div><div class="stat-label">Happy Families</div></div>
+    <div><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+    <div><div class="stat-num">8</div><div class="stat-label">Trusted Agents</div></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="story-section fade-in">
+  <div class="story-img-wrap">
+    <img class="story-img" src="https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?w=800&q=80" alt="Unicorn Vista Realty office Vasai"/>
+    <div class="story-badge">
+      <div class="story-badge-num">10+</div>
+      <div class="story-badge-label">Years of Trust</div>
+    </div>
+  </div>
+  <div class="story-body">
+    <div class="story-tag">✦ Who We Are</div>
+    <h2 class="story-title">Born in Vasai-Virar, Built for You</h2>
+    <p>Unicorn Vista Realty was founded by <strong>Vinit Singh</strong> with a vision to bring transparency, honesty, and professionalism to Vasai-Virar's real estate market.</p>
+    <p>Having grown up in this region, Vinit understood the challenges families face when buying or renting a home — confusing paperwork, hidden costs, unreliable brokers. Unicorn Vista Realty was the answer.</p>
+    <div class="story-highlight">"Every family deserves a home they love — and we make that happen, one property at a time."<br/><small style="font-size:13px;font-style:normal;color:var(--text-soft);">— Vinit Singh, Founder</small></div>
+    <p>Today, we are Vasai-Virar's most trusted real estate brand — with verified listings, expert agents, and a commitment to zero-fraud transactions.</p>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="values-section fade-in">
+  <div class="values-inner">
+    <div class="section-header">
+      <div class="section-tag">✦ What We Stand For</div>
+      <h2 class="section-title">Our Core Values</h2>
+      <p class="section-desc">Everything we do is guided by these four principles.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🔍</div>
+        <div class="value-title">Transparency</div>
+        <div class="value-desc">No hidden charges. No fake listings. Every property is verified before it goes live on our platform.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Trust</div>
+        <div class="value-desc">We have built our reputation over 10+ years by putting our clients' interests first — always.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <div class="value-title">Speed</div>
+        <div class="value-desc">From enquiry to possession, our agents move fast so you don't miss your dream property.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💛</div>
+        <div class="value-title">Care</div>
+        <div class="value-desc">We treat every client like family. Your comfort and satisfaction matter more than any commission.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER -->
+<section class="owner-section fade-in">
+  <div class="section-header">
+    <div class="section-tag">✦ Leadership</div>
+    <h2 class="section-title">Meet Our Founder</h2>
+  </div>
+  <div class="owner-card">
+    <div class="owner-avatar">V</div>
+    <div>
+      <div class="owner-name">Vinit Singh</div>
+      <div class="owner-title">Founder & Owner — Unicorn Vista Realty</div>
+      <p class="owner-bio">With over 10 years of deep expertise in Vasai-Virar's real estate market, Vinit Singh has helped hundreds of families find their dream homes. His hands-on approach, local knowledge, and commitment to honest dealing have made Unicorn Vista Realty the most trusted name in the region.<br/><br/>Whether you are buying your first home, investing in a plot, or looking to rent — Vinit personally ensures every client gets the best deal possible.</p>
+      <div class="owner-contacts">
+        <a href="tel:+919321484558" class="owner-contact-btn owner-call">📞 +91 93214 84558</a>
+        <a href="https://wa.me/919321484558" target="_blank" class="owner-contact-btn owner-whatsapp">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS WE COVER -->
+<section class="areas-section fade-in">
+  <div class="areas-inner">
+    <div class="section-header">
+      <div class="section-tag">✦ Our Coverage</div>
+      <h2 class="section-title">Areas We Serve</h2>
+      <p class="section-desc">We have properties and agents covering all major localities in Vasai-Virar.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-tag"><div class="area-tag-name">Vasai East</div><div class="area-tag-sub">48+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Vasai West</div><div class="area-tag-sub">62+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Virar East</div><div class="area-tag-sub">54+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Virar West</div><div class="area-tag-sub">39+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Nalasopara East</div><div class="area-tag-sub">71+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Nalasopara West</div><div class="area-tag-sub">44+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Arnala</div><div class="area-tag-sub">18+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Agashi</div><div class="area-tag-sub">22+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Pelhar</div><div class="area-tag-sub">15+ Properties</div></div>
+      <div class="area-tag"><div class="area-tag-name">Nallasopara</div><div class="area-tag-sub">33+ Properties</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-in">
+  <div class="cta-inner">
+    <div class="cta-title">Ready to Find Your <span>Dream Home?</span></div>
+    <p class="cta-sub">Let Unicorn Vista Realty guide you to the perfect property in Vasai-Virar. Call us or browse listings now.</p>
+    <div class="cta-btns">
+      <a href="listings.html" class="btn-gold">Browse Properties →</a>
+      <a href="contact.html" class="btn-outline" style="border-color:rgba(255,255,255,0.4);color:#fff;">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid" style="max-width:1100px;">
+    <div class="footer-brand">
+      <img src="../images/logo.png" alt="Unicorn Vista Realty"/>
+      <div class="footer-brand-name">Unicorn Vista Realty</div>
+      <div class="footer-brand-tag">Vasai · Virar · Beyond</div>
+      <p>Your most trusted real estate partner in Vasai-Virar.</p>
+    </div>
+    <div class="footer-col"><h4>Properties</h4><a href="listings.html?type=buy">Buy</a><a href="listings.html?type=rent">Rent</a><a href="listings.html?type=sell">Sell</a></div>
+    <div class="footer-col"><h4>Areas</h4><a href="#">Vasai</a><a href="#">Virar</a><a href="#">Nalasopara</a><a href="#">Arnala</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="login.html">Login</a></div>
+  </div>
+  <div class="footer-bottom" style="max-width:1100px;">
+    <span>© 2025 Unicorn Vista Realty. All rights reserved.</span>
+    <span>Vinit Singh · <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+  </div>
+</footer>
+
+<!-- QUICK ACTIONS FLOAT -->
+<div class="quick-actions-float">
+  <a href="https://wa.me/919321484558" target="_blank" class="qa-btn qa-whatsapp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+      <path d="M16 2a13.9 13.9 0 0 0-11.9 21.1L2 30l7-2.1A13.9 13.9 0 1 0 16 2zm0 25.4c-2.3 0-4.4-.6-6.3-1.6l-.4-.3-4.7 1.4 1.4-4.5-.3-.5A11.7 11.7 0 1 1 16 27.4zm6.5-9c-.3-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.4-.2.2-.4.3-.8.1a9.6 9.6 0 0 1-2.8-1.7c-1-.9-1.6-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.7c.2-.2.3-.4.4-.7s.1-.5 0-.7c-.1-.2-.8-2-1.2-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .4-.4.4-1.4 1.4-1.4 3.4 0 2 1.4 3.9 1.6 4.2.2.3 2.9 4.4 7 6.1 1 .4 1.8.6 2.4.8.9.3 1.8.2 2.5.1.8-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.7-.5z"/>
+    </svg>
+    <div class="qa-tooltip">Chat on WhatsApp</div>
+  </a>
+  <a href="contact.html" class="qa-btn qa-visit">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+    </svg>
+    <div class="qa-tooltip">Book Site Visit</div>
+  </a>
+</div>
+
+<script src="../js/api.js"></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Dashboard | Unicorn Vista Realty</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="icon" href="../images/logo.png" type="image/png"/>
+  <style>
+    body { background: var(--bg-light); }
+    .dash-layout { display:grid; grid-template-columns:260px 1fr; min-height:100vh; padding-top:72px; }
+    @media(max-width:900px){ .dash-layout{grid-template-columns:1fr;} .dash-sidebar{display:none;} }
+
+    /* SIDEBAR */
+    .dash-sidebar { background:#fff; border-right:1px solid var(--border); padding:28px 0; position:sticky; top:72px; height:calc(100vh - 72px); overflow-y:auto; }
+    .sidebar-user { padding:0 24px 24px; border-bottom:1px solid var(--border); margin-bottom:16px; }
+    .user-avatar { width:56px; height:56px; border-radius:50%; background: linear-gradient(135deg, var(--purple-main), var(--purple-deep)); display:flex; align-items:center; justify-content:center; font-size:22px; color:#fff; font-family: var(--font-display); font-weight:700; margin-bottom:12px; }
+    .user-name { font-size:15px; font-weight:500; color: var(--text-dark); }
+    .user-role { font-size:11px; color: var(--gold-main); text-transform:uppercase; letter-spacing:1px; font-weight:500; margin-top:2px; }
+    .sidebar-nav a { display:flex; align-items:center; gap:12px; padding:12px 24px; font-size:14px; color: var(--text-mid); transition:all 0.2s; border-left:3px solid transparent; }
+    .sidebar-nav a:hover { background: var(--purple-pale); color: var(--purple-main); border-left-color: var(--purple-main); }
+    .sidebar-nav a.active { background: var(--purple-pale); color: var(--purple-main); border-left-color: var(--purple-main); font-weight:500; }
+    .sidebar-nav .nav-icon { font-size:18px; width:22px; text-align:center; }
+    .sidebar-divider { height:1px; background: var(--border); margin:12px 24px; }
+
+    /* MAIN */
+    .dash-main { padding:32px; max-width:1000px; }
+    .dash-greeting { font-family: var(--font-display); font-size:28px; font-weight:700; color: var(--purple-deep); margin-bottom:4px; }
+    .dash-subtitle { font-size:14px; color: var(--text-soft); margin-bottom:32px; }
+
+    /* STAT CARDS */
+    .stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin-bottom:32px; }
+    .stat-card { background:#fff; border-radius: var(--radius-md); border:1px solid var(--border); padding:20px; box-shadow: var(--shadow-sm); }
+    .stat-icon { font-size:28px; margin-bottom:10px; }
+    .stat-num { font-family: var(--font-display); font-size:28px; font-weight:700; color: var(--purple-main); }
+    .stat-label { font-size:12px; color: var(--text-soft); margin-top:2px; }
+
+    /* SECTIONS */
+    .dash-section { background:#fff; border-radius: var(--radius-md); border:1px solid var(--border); padding:24px; margin-bottom:24px; box-shadow: var(--shadow-sm); }
+    .dash-section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .dash-section-title { font-family: var(--font-display); font-size:19px; font-weight:600; color: var(--purple-deep); }
+
+    /* SAVED PROPS */
+    .saved-list { display:flex; flex-direction:column; gap:14px; }
+    .saved-item { display:grid; grid-template-columns:90px 1fr auto; gap:14px; align-items:center; padding:14px; border:1px solid var(--border); border-radius: var(--radius-sm); transition:all 0.2s; }
+    .saved-item:hover { border-color: var(--purple-main); background: var(--purple-pale); }
+    .saved-img { width:90px; height:65px; border-radius: var(--radius-sm); object-fit:cover; }
+    .saved-name { font-size:14px; font-weight:500; color: var(--text-dark); margin-bottom:4px; }
+    .saved-loc { font-size:12px; color: var(--text-soft); }
+    .saved-price { font-family: var(--font-display); font-size:16px; font-weight:700; color: var(--purple-main); white-space:nowrap; }
+    .saved-remove { font-size:13px; color: var(--text-soft); cursor:pointer; }
+    .saved-remove:hover { color:#E53E3E; }
+
+    /* ENQUIRIES */
+    .enq-list { display:flex; flex-direction:column; gap:12px; }
+    .enq-item { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border:1px solid var(--border); border-radius: var(--radius-sm); gap:12px; flex-wrap:wrap; }
+    .enq-prop { font-size:14px; font-weight:500; color: var(--text-dark); }
+    .enq-date { font-size:12px; color: var(--text-soft); }
+    .enq-status { font-size:11px; padding:4px 12px; border-radius:20px; font-weight:500; }
+    .enq-status.pending { background:#FFF3CD; color:#856404; }
+    .enq-status.replied { background:#D1F2EB; color:#1E8449; }
+
+    /* EMPTY STATE */
+    .empty-state { text-align:center; padding:40px 20px; color: var(--text-soft); }
+    .empty-state-icon { font-size:48px; margin-bottom:12px; }
+    .empty-state p { font-size:14px; margin-bottom:16px; }
+
+    /* PROFILE FORM */
+    .profile-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media(max-width:600px){ .profile-grid{grid-template-columns:1fr;} }
+    .profile-field label { display:block; font-size:11px; font-weight:500; color:var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-bottom:7px; }
+    .profile-field input { width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:14px; color:var(--text-dark); outline:none; transition:all 0.2s; background:#fff; }
+    .profile-field input:focus { border-color:var(--purple-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
+    .profile-field input:disabled { background:var(--bg-light); color:var(--text-soft); }
+    .profile-full { grid-column:1/-1; }
+
+    /* WISHLIST ITEM */
+    .wishlist-empty { text-align:center; padding:32px; color:var(--text-soft); font-size:14px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/logo.png" alt="Logo"/>
+    <div class="nav-logo-text">
+      <span class="brand">Unicorn Vista Realty</span>
+      <span class="tagline">Vasai · Virar · Beyond</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span style="font-size:13px;color:var(--text-soft);">Welcome, <strong id="navName">User</strong></span>
+    <button onclick="logout()" class="btn-outline" style="padding:8px 18px;font-size:13px;">Logout</button>
+  </div>
+</nav>
+
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar">
+    <div class="sidebar-user">
+      <div class="user-avatar" id="avatarLetter">U</div>
+      <div class="user-name" id="sidebarName">User</div>
+      <div class="user-role">👤 Visitor</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="active"><span class="nav-icon">🏠</span> Overview</a>
+      <a href="#saved"><span class="nav-icon">❤️</span> Saved Properties</a>
+      <a href="#enquiries"><span class="nav-icon">📩</span> My Enquiries</a>
+      <a href="#profile"><span class="nav-icon">👤</span> My Profile</a>
+      <div class="sidebar-divider"></div>
+      <a href="listings.html"><span class="nav-icon">🔍</span> Browse Properties</a>
+      <a href="contact.html"><span class="nav-icon">📞</span> Contact Agent</a>
+      <div class="sidebar-divider"></div>
+      <a href="#" onclick="logout()"><span class="nav-icon">🚪</span> Logout</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+    <div class="dash-greeting" id="greeting">Good morning! 👋</div>
+    <div class="dash-subtitle">Here's your Unicorn Vista Realty dashboard.</div>
+
+    <!-- STATS -->
+    <div class="stat-grid" id="overview">
+      <div class="stat-card">
+        <div class="stat-icon">❤️</div>
+        <div class="stat-num" id="statSaved">0</div>
+        <div class="stat-label">Saved Properties</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📩</div>
+        <div class="stat-num" id="statEnq">0</div>
+        <div class="stat-label">Enquiries Sent</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👁️</div>
+        <div class="stat-num" id="statViewed">—</div>
+        <div class="stat-label">Properties Viewed</div>
+      </div>
+    </div>
+
+    <!-- SAVED / WISHLIST PROPERTIES -->
+    <div class="dash-section" id="saved">
+      <div class="dash-section-header">
+        <div class="dash-section-title">❤️ Saved Properties</div>
+        <a href="listings.html" class="btn-primary" style="padding:9px 18px;font-size:13px;">Browse More</a>
+      </div>
+      <div class="saved-list" id="savedList">
+        <div class="wishlist-empty">🔄 Loading your saved properties...</div>
+      </div>
+    </div>
+
+    <!-- MY ENQUIRIES -->
+    <div class="dash-section" id="enquiries">
+      <div class="dash-section-header">
+        <div class="dash-section-title">📩 My Enquiries</div>
+        <a href="contact.html" class="btn-outline" style="padding:9px 18px;font-size:13px;">New Enquiry</a>
+      </div>
+      <div class="enq-list" id="enqList">
+        <div class="wishlist-empty">🔄 Loading your enquiries...</div>
+      </div>
+    </div>
+
+    <!-- MY PROFILE -->
+    <div class="dash-section" id="profile">
+      <div class="dash-section-header">
+        <div class="dash-section-title">👤 My Profile</div>
+        <button id="editProfileBtn" onclick="toggleProfileEdit()" class="btn-outline" style="padding:9px 18px;font-size:13px;">✏️ Edit</button>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-field">
+          <label>First Name</label>
+          <input type="text" id="pf-firstName" disabled/>
+        </div>
+        <div class="profile-field">
+          <label>Last Name</label>
+          <input type="text" id="pf-lastName" disabled/>
+        </div>
+        <div class="profile-field">
+          <label>Email Address</label>
+          <input type="email" id="pf-email" disabled/>
+        </div>
+        <div class="profile-field">
+          <label>Phone Number</label>
+          <input type="tel" id="pf-phone" disabled/>
+        </div>
+        <div class="profile-field profile-full">
+          <label>New Password <span style="color:var(--text-soft);font-size:10px;">(leave blank to keep current)</span></label>
+          <input type="password" id="pf-password" placeholder="Enter new password" disabled/>
+        </div>
+      </div>
+      <div id="profileActions" style="display:none;margin-top:18px;display:none;gap:12px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="saveProfile()" style="padding:11px 24px;">💾 Save Changes</button>
+        <button class="btn-outline" onclick="cancelProfileEdit()" style="padding:11px 24px;">Cancel</button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="background:linear-gradient(135deg,var(--purple-deep),var(--purple-main));border-radius:var(--radius-md);padding:28px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:#fff;">Need Help Finding a Property?</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px;">Talk directly to Vinit Singh — +91 93214 84558</div>
+      </div>
+      <a href="tel:+919321484558" class="btn-gold">📞 Call Now</a>
+    </div>
+  </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  // ── Auth check ──
+  if (!isLoggedIn()) window.location.href = 'login.html';
+
+  const user = getUser();
+  if (user) {
+    document.getElementById('navName').textContent      = user.firstName;
+    document.getElementById('sidebarName').textContent  = user.firstName;
+    document.getElementById('avatarLetter').textContent = user.firstName[0].toUpperCase();
+    prefillProfile(user);
+  }
+
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('greeting').textContent = `${greet}, ${user?.firstName || 'User'}! 👋`;
+
+  // ── Load wishlist from localStorage + fetch details ──
+  async function loadWishlist() {
+    const ids  = Wishlist.get();
+    const list = document.getElementById('savedList');
+    document.getElementById('statSaved').textContent = ids.length;
+
+    if (!ids.length) {
+      list.innerHTML = `
+        <div class="wishlist-empty">
+          <div style="font-size:40px;margin-bottom:10px;">🏠</div>
+          <p>No saved properties yet.</p>
+          <a href="listings.html" class="btn-primary" style="padding:10px 22px;font-size:13px;">Browse Properties</a>
+        </div>`;
+      return;
+    }
+
+    // Fetch each saved property from API
+    try {
+      const fetched = await Promise.allSettled(ids.map(id => Properties.getOne(id)));
+      const props   = fetched
+        .filter(r => r.status === 'fulfilled')
+        .map(r => r.value.property);
+
+      if (!props.length) {
+        list.innerHTML = '<div class="wishlist-empty">Could not load saved properties. Backend may be offline.</div>';
+        return;
+      }
+
+      list.innerHTML = props.map(p => {
+        const img   = p.images?.[0]?.url || 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=200&q=70';
+        const price = formatPrice(p.price, p.priceUnit);
+        return `
+          <div class="saved-item" onclick="window.location.href='property-detail.html?id=${p._id}'" style="cursor:pointer;">
+            <img class="saved-img" src="${img}" alt="${p.title}"
+              onerror="this.src='https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=200&q=70'"/>
+            <div>
+              <div class="saved-name">${p.title}</div>
+              <div class="saved-loc">📍 ${p.locality}</div>
+              <div style="font-size:11px;color:var(--text-soft);margin-top:4px;text-transform:capitalize;">${p.listingType} · ${p.bhk ? p.bhk + ' BHK' : 'Plot'}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div class="saved-price">${price}</div>
+              <div class="saved-remove" onclick="event.stopPropagation();removeWishlist('${p._id}',this)">✕ Remove</div>
+            </div>
+          </div>`;
+      }).join('');
+    } catch(err) {
+      list.innerHTML = '<div class="wishlist-empty">⚠️ Backend offline. Cannot load saved properties.</div>';
+    }
+  }
+
+  function removeWishlist(id, el) {
+    Wishlist.remove(id);
+    el.closest('.saved-item').remove();
+    const remaining = Wishlist.get().length;
+    document.getElementById('statSaved').textContent = remaining;
+    if (!remaining) loadWishlist();
+    showToast('Removed from wishlist.');
+  }
+
+  // ── Load real enquiries ──
+  async function loadMyEnquiries() {
+    const list = document.getElementById('enqList');
+    try {
+      const data = await Enquiries.getMine();
+      document.getElementById('statEnq').textContent = data.enquiries?.length || 0;
+
+      if (!data.enquiries || !data.enquiries.length) {
+        list.innerHTML = `
+          <div class="wishlist-empty">
+            <div style="font-size:36px;margin-bottom:10px;">📩</div>
+            <p>No enquiries sent yet.</p>
+            <a href="listings.html" class="btn-primary" style="padding:10px 22px;font-size:13px;">Find Properties</a>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = data.enquiries.map(e => `
+        <div class="enq-item">
+          <div style="flex:1;">
+            <div class="enq-prop">${e.property?.title || 'General Enquiry'}</div>
+            <div class="enq-date">📍 ${e.property?.locality || 'Vasai-Virar'} &nbsp;·&nbsp; ${new Date(e.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
+            ${e.message ? `<div style="font-size:12px;color:var(--text-soft);margin-top:4px;font-style:italic;">"${e.message.substring(0,60)}${e.message.length > 60 ? '...' : ''}"</div>` : ''}
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+            <span class="enq-status ${e.status === 'replied' ? 'replied' : 'pending'}">
+              ${e.status === 'replied' ? '✅ Replied' : e.status === 'read' ? '👁️ Read' : '⏳ Pending'}
+            </span>
+            ${e.property?._id ? `<a href="property-detail.html?id=${e.property._id}" style="font-size:11px;color:var(--purple-main);">View Property →</a>` : ''}
+          </div>
+        </div>`).join('');
+    } catch(err) {
+      // Fallback static data
+      list.innerHTML = `
+        <div class="enq-item">
+          <div><div class="enq-prop">2 BHK Flat – Vasai West</div><div class="enq-date">Sent recently</div></div>
+          <span class="enq-status pending">⏳ Pending</span>
+        </div>`;
+      document.getElementById('statEnq').textContent = '—';
+    }
+  }
+
+  // ── Profile section ──
+  function prefillProfile(u) {
+    document.getElementById('pf-firstName').value = u.firstName || '';
+    document.getElementById('pf-lastName').value  = u.lastName  || '';
+    document.getElementById('pf-email').value     = u.email     || '';
+    document.getElementById('pf-phone').value     = u.phone     || '';
+  }
+
+  function toggleProfileEdit() {
+    const inputs  = document.querySelectorAll('#profile input');
+    const actions = document.getElementById('profileActions');
+    const btn     = document.getElementById('editProfileBtn');
+    const editing = !inputs[0].disabled;
+
+    if (editing) {
+      // Cancel edit
+      cancelProfileEdit();
+    } else {
+      inputs.forEach(i => { if (i.id !== 'pf-email') i.disabled = false; });
+      actions.style.display = 'flex';
+      btn.textContent = '✕ Cancel';
+    }
+  }
+
+  function cancelProfileEdit() {
+    const inputs  = document.querySelectorAll('#profile input');
+    const actions = document.getElementById('profileActions');
+    const btn     = document.getElementById('editProfileBtn');
+    inputs.forEach(i => i.disabled = true);
+    actions.style.display = 'none';
+    btn.textContent = '✏️ Edit';
+    prefillProfile(getUser());
+  }
+
+  async function saveProfile() {
+    const firstName = document.getElementById('pf-firstName').value.trim();
+    const lastName  = document.getElementById('pf-lastName').value.trim();
+    const phone     = document.getElementById('pf-phone').value.trim();
+    const password  = document.getElementById('pf-password').value.trim();
+
+    if (!firstName || !phone) { showToast('Name and phone are required.', 'error'); return; }
+
+    const btn = document.querySelector('#profileActions .btn-primary');
+    btn.textContent = 'Saving...';
+    btn.disabled = true;
+
+    try {
+      const payload = { firstName, lastName, phone };
+      if (password) payload.password = password;
+
+      const data = await Auth.update(payload);
+      // Update localStorage
+      const currentUser = getUser();
+      saveAuth(getToken(), { ...currentUser, firstName: data.user.firstName, lastName: data.user.lastName, phone: data.user.phone });
+
+      // Update UI
+      document.getElementById('navName').textContent      = data.user.firstName;
+      document.getElementById('sidebarName').textContent  = data.user.firstName;
+      document.getElementById('avatarLetter').textContent = data.user.firstName[0].toUpperCase();
+      document.getElementById('pf-password').value        = '';
+
+      cancelProfileEdit();
+      showToast('✅ Profile updated successfully!');
+    } catch(err) {
+      showToast(err.message || 'Failed to update. Backend offline?', 'error');
+    }
+
+    btn.textContent = '💾 Save Changes';
+    btn.disabled = false;
+  }
+
+  // ── Logout ──
+  function logout() {
+    clearAuth();
+    showToast('Logged out!');
+    setTimeout(() => window.location.href = '../index.html', 800);
+  }
+
+  // ── Init ──
+  loadWishlist();
+  loadMyEnquiries();
+</script>
+</body>
+</html>

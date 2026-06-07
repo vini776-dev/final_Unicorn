@@ -1,0 +1,17 @@
+{
+  "name": "Unicorn Vista Realty",
+  "short_name": "Unicorn Vista",
+  "description": "Find your dream property in Vasai-Virar.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAFAFE",
+  "theme_color": "#5B2D8E",
+  "icons": [
+    {
+      "src": "./images/logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
