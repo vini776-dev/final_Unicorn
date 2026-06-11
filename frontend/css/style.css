@@ -867,3 +867,158 @@ footer {
     border-radius: var(--radius-lg);
   }
 }
+
+/* ==========================================================================
+   PREMIUM DARK & GOLD THEME OVERRIDE
+   ========================================================================== */
+:root {
+  --purple-deep:   #0d1117; /* Deep Navy/Charcoal */
+  --purple-main:   #1a1e24; /* Primary cards/boxes */
+  --purple-light:  #252b36; /* Hover states/borders */
+  --purple-pale:   #111418; /* Background */
+  
+  --gold-main:     #D4AF37; /* Primary Gold / Buttons */
+  --gold-light:    #F3E5AB; /* Light Gold / Text */
+  --gold-pale:     rgba(212, 175, 55, 0.1); /* Gold tint */
+  
+  --white:         #FFFFFF; /* Keep white for actual white text */
+  
+  --text-dark:     #E6EDF3; /* Light text replacing dark text */
+  --text-mid:      #8B949E; /* Muted text */
+  --text-soft:     #6E7681; /* Very muted text */
+  
+  --bg-light:      #0d1117; /* Main background replacing light bg */
+  
+  --border:        rgba(255, 255, 255, 0.1); /* Subtle borders */
+  
+  --shadow-sm:     0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md:     0 8px 32px rgba(0,0,0,0.6);
+  --shadow-lg:     0 20px 60px rgba(0,0,0,0.8);
+}
+
+/* Base Overrides */
+.navbar { background: rgba(13, 17, 23, 0.92); border-bottom: 1px solid var(--border); }
+.nav-logo-text .brand { color: var(--white); }
+.nav-links a { color: var(--text-dark); }
+.nav-links a:hover, .nav-links a.active { color: var(--gold-main); }
+.nav-links a::after { background: var(--gold-main); }
+.mobile-menu { background: rgba(13, 17, 23, 0.98); }
+
+/* Buttons */
+.btn-primary { background: linear-gradient(135deg, var(--gold-main), #B8923A); color: #000; box-shadow: 0 4px 16px rgba(212,175,55,0.3); font-weight: 600; }
+.btn-primary:hover { box-shadow: 0 8px 24px rgba(212,175,55,0.5); }
+.btn-outline { color: var(--gold-main); border-color: var(--gold-main); }
+.btn-outline:hover { background: var(--gold-pale); }
+
+/* Hero & Search */
+.hero { background: linear-gradient(145deg, rgba(13,17,23,0.85) 0%, rgba(26,30,36,0.80) 100%), url('../images/hero-bg.png') center/cover no-repeat; }
+.search-card { background: rgba(26, 30, 36, 0.85); border: 1px solid var(--border); }
+.search-card-title { color: var(--gold-main); }
+.search-card-sub { color: var(--text-mid); }
+.search-tabs { background: var(--purple-pale); }
+.search-tab.active { background: var(--gold-main); color: #000; font-weight: 600; }
+.search-field label { color: var(--gold-main); }
+.search-field input, .search-field select { background: var(--purple-light); color: var(--text-dark); border-color: var(--border); }
+.search-field input:focus, .search-field select:focus { border-color: var(--gold-main); box-shadow: 0 0 0 3px rgba(212,175,55,0.1); }
+.search-btn { background: linear-gradient(135deg, var(--gold-main), #B8923A); color: #000; font-weight: 600; }
+
+/* Sections & Cards */
+.section-title { color: var(--white); }
+.section-desc { color: var(--text-mid); }
+.section-tag { color: var(--gold-main); border-color: var(--gold-pale); background: var(--gold-pale); }
+.property-card { background: var(--purple-main); border: 1px solid var(--border); }
+.prop-price { color: var(--gold-main); }
+.prop-badge { background: var(--gold-main); color: #000; }
+.prop-fav { background: rgba(13,17,23,0.8); color: var(--white); border: 1px solid var(--border); }
+.prop-fav:hover { background: var(--gold-main); color: #000; }
+
+/* Why Choose Us & Other Sections */
+.why-section { background: var(--purple-pale); border-top: 1px solid var(--border); }
+.why-card { background: var(--purple-main); border: 1px solid var(--border); }
+.why-icon { color: var(--gold-main); }
+.why-title { color: var(--gold-main); }
+.locality-pill { background: var(--purple-main); border: 1.5px solid var(--border); }
+.locality-pill:hover { border-color: var(--gold-main); background: var(--gold-pale); color: var(--gold-main); }
+.locality-name { color: var(--white); }
+.locality-price { color: var(--gold-main); }
+
+/* Banner & Footer */
+.contact-strip { background: var(--purple-main); border-top: 1px solid var(--border); }
+.contact-value { color: var(--gold-main); }
+.signup-banner { background: var(--purple-main); border-left: 4px solid var(--gold-main); box-shadow: var(--shadow-lg); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.signup-banner-title { color: var(--white); }
+footer { background: #0a0d13; border-top: 1px solid var(--border); }
+.footer-brand-name { color: var(--gold-main); }
+.footer-text, .footer-links a { color: var(--text-mid); }
+.footer-links a:hover { color: var(--gold-main); }
+
+/* Lucky Draw */
+.lucky-draw-section { background: linear-gradient(135deg, var(--purple-pale), var(--purple-main)); border: 1px solid var(--border); }
+.lucky-draw-modal { background: rgba(13, 17, 23, 0.95); }
+.lucky-draw-modal-content { background: var(--purple-main); border: 2px solid var(--gold-main); }
+.lucky-draw-modal-title { color: var(--gold-main); }
+.lucky-draw-result h4 { color: var(--gold-main); }
+
+/* ==========================================================================
+   PREMIUM DARK & GOLD THEME OVERRIDE
+   ========================================================================== */
+:root {
+  --purple-deep:   #0d1117; /* Deep Navy/Charcoal */
+  --purple-main:   #1a1e24; /* Primary cards/boxes */
+  --purple-light:  #252b36; /* Hover states/borders */
+  --purple-pale:   #111418; /* Background */
+  
+  --gold-main:     #D4AF37; /* Primary Gold / Buttons */
+  --gold-light:    #F3E5AB; /* Light Gold / Text */
+  --gold-pale:     rgba(212, 175, 55, 0.1); /* Gold tint */
+  
+  --white:         #FFFFFF; /* Keep white for actual white text */
+  
+  --text-dark:     #E6EDF3; /* Light text replacing dark text */
+  --text-mid:      #8B949E; /* Muted text */
+  --text-soft:     #6E7681; /* Very muted text */
+  
+  --bg-light:      #0d1117; /* Main background replacing light bg */
+  
+  --border:        rgba(255, 255, 255, 0.1); /* Subtle borders */
+  
+  --shadow-sm:     0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md:     0 8px 32px rgba(0,0,0,0.6);
+  --shadow-lg:     0 20px 60px rgba(0,0,0,0.8);
+}
+
+/* ==========================================================================
+   PAGES DARK THEME INLINE OVERRIDES (Listings, Dashboards, Auth, etc.)
+   ========================================================================== */
+body { background: var(--bg-light) !important; color: var(--text-dark) !important; }
+
+/* Listings Page */
+.filter-sidebar, .listings-layout .filter-sidebar.open { background: var(--purple-main) !important; border-color: var(--border) !important; }
+.filter-chip { background: var(--purple-pale) !important; border-color: var(--border) !important; color: var(--text-mid) !important; }
+.filter-chip:hover, .filter-chip.active { background: var(--gold-main) !important; color: #000 !important; border-color: var(--gold-main) !important; }
+.view-btn, .page-btn { background: var(--purple-main) !important; border-color: var(--border) !important; color: var(--text-mid) !important; }
+.view-btn.active, .page-btn.active, .page-btn:hover, .view-btn:hover { background: var(--gold-main) !important; color: #000 !important; border-color: var(--gold-main) !important; }
+.filter-group select, .filter-group input, .price-row input, .sort-select { background: var(--purple-light) !important; color: var(--text-dark) !important; border-color: var(--border) !important; }
+
+/* About Page */
+.value-card, .stats-strip, .area-tag { background: var(--purple-main) !important; border-color: var(--border) !important; }
+
+/* Contact Page */
+.contact-card, .contact-form-wrap, .info-block, .faq-item { background: var(--purple-main) !important; border-color: var(--border) !important; }
+.contact-form-wrap input, .contact-form-wrap select, .contact-form-wrap textarea { background: var(--purple-light) !important; color: var(--text-dark) !important; border-color: var(--border) !important; }
+
+/* Dashboard Pages */
+.dash-sidebar, .stat-card, .dash-section, .quick-action { background: var(--purple-main) !important; border-color: var(--border) !important; }
+.profile-field input, .dash-section input, .dash-section select, .dash-section textarea { background: var(--purple-light) !important; color: var(--text-dark) !important; border-color: var(--border) !important; }
+
+/* Auth Pages (Login/Signup) */
+.auth-card { background: var(--purple-main) !important; }
+.role-tab.active { background: var(--purple-light) !important; color: var(--gold-main) !important; }
+.role-tab-label { color: var(--text-mid) !important; }
+.role-tab.active .role-tab-label { color: var(--gold-main) !important; }
+.form-group input, .form-group select { background: var(--purple-light) !important; color: var(--text-dark) !important; border-color: var(--border) !important; }
+.auth-top { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)) !important; }
+
+/* Text color fixes for inline white text */
+.contact-hero h1, .about-hero h1, .no-results h3, .filter-sidebar h3 { color: var(--gold-main) !important; }
+.property-card { background: var(--purple-main) !important; }

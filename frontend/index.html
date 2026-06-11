@@ -453,6 +453,8 @@
       const data = await Properties.getFeatured();
       if (data.properties && data.properties.length > 0) {
         grid.innerHTML = data.properties.map(buildPropertyCard).join('');
+      } else {
+        grid.innerHTML = `<p style="text-align:center; color:var(--text-soft); grid-column:1/-1;">No properties added yet. Add a property from the Dashboard!</p>`;
       }
     } catch (err) {
       // Backend not running — keep static cards (already in HTML)

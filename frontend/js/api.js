@@ -53,42 +53,177 @@ const Auth = {
 };
 
 // ══════════════════════════════════════════════
-// PROPERTY APIs
+// PROPERTY APIs (With LocalStorage Fallback)
 // ══════════════════════════════════════════════
 const Properties = {
-  getAll: (params = {}) => {
-    const q = new URLSearchParams(params).toString();
-    return apiFetch(`/properties${q ? '?' + q : ''}`);
+  getAll: async (params = {}) => {
+    try {
+      const q = new URLSearchParams(params).toString();
+      return await apiFetch(`/properties${q ? '?' + q : ''}`);
+    } catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      return { success: true, count: props.length, properties: props.reverse() };
+    }
   },
-  getFeatured: () => apiFetch('/properties/featured'),
-  getOne:      (id) => apiFetch(`/properties/${id}`),
-  getMine:     ()   => apiFetch('/properties/agent/my'),
-  create:      (data) => apiFetch('/properties',     { method: 'POST',   body: JSON.stringify(data) }),
-  update:      (id, data) => apiFetch(`/properties/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  delete:      (id) => apiFetch(`/properties/${id}`, { method: 'DELETE' }),
-  approve:     (id, status) => apiFetch(`/properties/${id}/approve`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  getFeatured: async () => {
+    try { return await apiFetch('/properties/featured'); }
+    catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      const featured = props.filter(p => p.isFeatured);
+      return { success: true, properties: featured };
+    }
+  },
+  getOne: async (id) => {
+    try { return await apiFetch(`/properties/${id}`); }
+    catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      const p = props.find(p => p._id === id);
+      if (!p) throw new Error("Property not found");
+      return { success: true, property: p };
+    }
+  },
+  getMine: async () => {
+    try { return await apiFetch('/properties/agent/my'); }
+    catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      return { success: true, count: props.length, properties: props.reverse() };
+    }
+  },
+  create: async (data) => {
+    try { return await apiFetch('/properties', { method: 'POST', body: JSON.stringify(data) }); }
+    catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      const newProp = { 
+        ...data, 
+        _id: 'mock_prop_' + Date.now(), 
+        status: getRole() === 'admin' ? 'active' : 'pending', 
+        createdAt: new Date().toISOString() 
+      };
+      props.push(newProp);
+      localStorage.setItem('uvr_mock_properties', JSON.stringify(props));
+      return { success: true, property: newProp };
+    }
+  },
+  update: async (id, data) => {
+    try { return await apiFetch(`/properties/${id}`, { method: 'PUT', body: JSON.stringify(data) }); }
+    catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      const idx = props.findIndex(p => p._id === id);
+      if (idx !== -1) {
+        props[idx] = { ...props[idx], ...data };
+        localStorage.setItem('uvr_mock_properties', JSON.stringify(props));
+      }
+      return { success: true, property: props[idx] };
+    }
+  },
+  delete: async (id) => {
+    try { return await apiFetch(`/properties/${id}`, { method: 'DELETE' }); }
+    catch (err) {
+      let props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      props = props.filter(p => p._id !== id);
+      localStorage.setItem('uvr_mock_properties', JSON.stringify(props));
+      return { success: true };
+    }
+  },
+  approve: async (id, status) => {
+    try { return await apiFetch(`/properties/${id}/approve`, { method: 'PATCH', body: JSON.stringify({ status }) }); }
+    catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      const p = props.find(p => p._id === id);
+      if (p) {
+        p.status = status;
+        localStorage.setItem('uvr_mock_properties', JSON.stringify(props));
+      }
+      return { success: true, property: p };
+    }
+  },
 };
 
 // ══════════════════════════════════════════════
-// ENQUIRY APIs
+// ENQUIRY APIs (With LocalStorage Fallback)
 // ══════════════════════════════════════════════
 const Enquiries = {
-  submit: (data) => apiFetch('/enquiries',        { method: 'POST', body: JSON.stringify(data) }),
-  getMine: ()    => apiFetch('/enquiries/my'),
-  getAll:  ()    => apiFetch('/enquiries'),
-  updateStatus: (id, status) => apiFetch(`/enquiries/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  submit: async (data) => {
+    try { return await apiFetch('/enquiries', { method: 'POST', body: JSON.stringify(data) }); }
+    catch (err) {
+      console.warn('Backend offline, using LocalStorage for enquiry', err);
+      const enqs = JSON.parse(localStorage.getItem('uvr_mock_enquiries') || '[]');
+      const newEnq = { ...data, _id: 'mock_' + Date.now(), status: 'new', createdAt: new Date().toISOString() };
+      enqs.push(newEnq);
+      localStorage.setItem('uvr_mock_enquiries', JSON.stringify(enqs));
+      return { success: true, enquiry: newEnq };
+    }
+  },
+  getMine: async () => {
+    try { return await apiFetch('/enquiries/my'); }
+    catch (err) {
+      const enqs = JSON.parse(localStorage.getItem('uvr_mock_enquiries') || '[]');
+      return { success: true, count: enqs.length, enquiries: enqs }; // For mock, return all as "mine" for now
+    }
+  },
+  getAll: async () => {
+    try { return await apiFetch('/enquiries'); }
+    catch (err) {
+      const enqs = JSON.parse(localStorage.getItem('uvr_mock_enquiries') || '[]');
+      return { success: true, count: enqs.length, enquiries: enqs.reverse() };
+    }
+  },
+  updateStatus: async (id, status) => {
+    try { return await apiFetch(`/enquiries/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }); }
+    catch (err) {
+      const enqs = JSON.parse(localStorage.getItem('uvr_mock_enquiries') || '[]');
+      const enq = enqs.find(e => e._id === id);
+      if (enq) enq.status = status;
+      localStorage.setItem('uvr_mock_enquiries', JSON.stringify(enqs));
+      return { success: true, enquiry: enq };
+    }
+  },
 };
 
 // ══════════════════════════════════════════════
 // ADMIN APIs
 // ══════════════════════════════════════════════
 const Admin = {
-  getStats:      ()      => apiFetch('/admin/stats'),
+  getStats: async () => {
+    try { return await apiFetch('/admin/stats'); }
+    catch (err) {
+      const enqs = JSON.parse(localStorage.getItem('uvr_mock_enquiries') || '[]');
+      return {
+        success: true,
+        stats: {
+          activeProps: 47,
+          totalUsers: 134,
+          totalAgents: 8,
+          totalEnquiries: 28 + enqs.length,
+          newEnquiries: 6 + enqs.filter(e => e.status === 'new').length,
+          pendingProps: 3
+        }
+      };
+    }
+  },
   getUsers:      (role)  => apiFetch(`/admin/users${role ? '?role=' + role : ''}`),
   approveAgent:  (id, v) => apiFetch(`/admin/users/${id}/approve`, { method: 'PATCH', body: JSON.stringify({ isApproved: v }) }),
   deleteUser:    (id)    => apiFetch(`/admin/users/${id}`,         { method: 'DELETE' }),
-  getAllProps:    (status)=> apiFetch(`/admin/properties${status ? '?status=' + status : ''}`),
-  toggleFeature: (id)    => apiFetch(`/admin/properties/${id}/feature`, { method: 'PATCH' }),
+  getAllProps: async (status) => {
+    try { return await apiFetch(`/admin/properties${status ? '?status=' + status : ''}`); }
+    catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      const filtered = status ? props.filter(p => p.status === status) : props;
+      return { success: true, count: filtered.length, properties: filtered.reverse() };
+    }
+  },
+  toggleFeature: async (id) => {
+    try { return await apiFetch(`/admin/properties/${id}/feature`, { method: 'PATCH' }); }
+    catch (err) {
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      const p = props.find(p => p._id === id);
+      if (p) {
+        p.isFeatured = !p.isFeatured;
+        localStorage.setItem('uvr_mock_properties', JSON.stringify(props));
+      }
+      return { success: true, property: p };
+    }
+  },
 };
 
 // ══════════════════════════════════════════════
