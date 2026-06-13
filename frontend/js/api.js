@@ -349,12 +349,15 @@ const updateNavbar = () => {
   const actions = document.querySelector('.nav-actions');
   if (!actions) return;
 
+  const isSubpage = window.location.pathname.includes('/pages/');
+  const basePath = isSubpage ? '' : 'pages/';
+
   if (user) {
     const dashUrl = user.role === 'admin'
-      ? 'pages/dashboard-admin.html'
+      ? basePath + 'dashboard-admin.html'
       : user.role === 'agent'
-      ? 'pages/dashboard-agent.html'
-      : 'pages/dashboard-visitor.html';
+      ? basePath + 'dashboard-agent.html'
+      : basePath + 'dashboard-visitor.html';
 
     actions.innerHTML = `
       <a href="${dashUrl}" style="font-size:13px;color:var(--text-mid);font-weight:500;">👤 ${user.firstName}</a>
@@ -362,8 +365,8 @@ const updateNavbar = () => {
     `;
   } else {
     actions.innerHTML = `
-      <a href="pages/login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
-      <a href="pages/signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
+      <a href="${basePath}login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
+      <a href="${basePath}signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
     `;
   }
 };
