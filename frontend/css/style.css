@@ -1234,10 +1234,46 @@ footer {
 @media (max-width: 768px) {
   .sc-inputs { flex-direction: column; }
   .sc-select, .sc-input-wrapper, .sc-btn { width: 100%; }
-  .sc-tabs { overflow-x: auto; white-space: nowrap; padding-bottom: 5px; }
-  .post-prop-tab { border-left: none; padding-left: 10px; }
+  .sc-tabs { 
+    display: flex; 
+    flex-wrap: wrap; 
+    overflow-x: visible; 
+    white-space: normal; 
+    padding-bottom: 5px; 
+    justify-content: space-between;
+  }
+  .sc-tab {
+    flex: 1 1 30%;
+    text-align: center;
+    padding: 12px 5px;
+    font-size: 13px;
+    border-bottom: 2px solid transparent;
+  }
+  .sc-tab.active {
+    border-bottom: 2px solid var(--color-primary-dark);
+  }
+  .post-prop-tab { 
+    flex: 1 1 100%;
+    margin-left: 0; 
+    border-left: none; 
+    padding-left: 0; 
+    justify-content: center;
+    border-top: 1px solid #eaeaea;
+    padding-top: 12px;
+    margin-top: 5px;
+  }
   .hero-arrow { display: none; /* hide arrows on mobile */ }
-  .search-card-complex { bottom: 0; transform: translate(-50%, 20%); }
+  .search-card-complex { bottom: 0; transform: translate(-50%, 20%); width: 95%; padding: 20px; }
+  
+  /* Fix banner clipping on mobile */
+  .hero {
+    min-height: 65vh !important;
+  }
+  .hero-bg-layer {
+    background-size: contain !important;
+    background-position: top center !important;
+    background-repeat: no-repeat !important;
+  }
 }
 
 /* Completely remove the dark gradient overlay from slider images */
