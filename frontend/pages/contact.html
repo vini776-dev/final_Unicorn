@@ -8,7 +8,7 @@
   <link rel="icon" href="../images/logo.png" type="image/png"/>
   <style>
     .contact-hero {
-      background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-main) 60%, #7C3DBF 100%);
+      background: var(--color-bg-alt);
       padding: 120px 40px 80px;
       text-align: center;
       position: relative;
@@ -17,13 +17,13 @@
     .contact-hero::before {
       content: '';
       position: absolute; inset: 0;
-      background: radial-gradient(circle at 25% 50%, rgba(201,168,76,0.12) 0%, transparent 50%);
+      
     }
     .contact-hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
-    .contact-hero-tag { font-size: 11px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; display: block; }
-    .contact-hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 56px); font-weight: 700; color: #fff; margin-bottom: 14px; }
-    .contact-hero h1 span { color: var(--gold-light); }
-    .contact-hero p { font-size: 15px; color: rgba(255,255,255,0.72); line-height: 1.7; }
+    .contact-hero-tag { font-size: 11px; color: var(--color-primary-dark); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; display: block; }
+    .contact-hero h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 56px); font-weight: 700; color: var(--text-dark); margin-bottom: 14px; }
+    .contact-hero h1 span { color: var(--color-primary-dark); }
+    .contact-hero p { font-size: 15px; color: var(--text-mid); line-height: 1.7; }
 
     /* CONTACT CARDS ROW */
     .contact-cards { max-width: 1100px; margin: -40px auto 0; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative; z-index: 10; }
@@ -31,11 +31,11 @@
     .contact-card { background: #fff; border-radius: var(--radius-md); padding: 28px 24px; text-align: center; box-shadow: var(--shadow-md); border: 1px solid var(--border); transition: all 0.3s; }
     .contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(91,45,142,0.2); }
     .contact-card-icon { font-size: 36px; margin-bottom: 14px; }
-    .contact-card-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--gold-main); margin-bottom: 8px; }
+    .contact-card-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 8px; }
     .contact-card-val { font-size: 15px; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; }
     .contact-card-sub { font-size: 12px; color: var(--text-soft); }
     .contact-card a { text-decoration: none; }
-    .contact-card a:hover .contact-card-val { color: var(--gold-main); }
+    .contact-card a:hover .contact-card-val { color: var(--color-primary-dark); }
 
     /* MAIN GRID */
     .contact-main { max-width: 1100px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -43,17 +43,17 @@
 
     /* FORM */
     .contact-form-wrap { background: #fff; border-radius: var(--radius-lg); padding: 36px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-    .contact-form-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--gold-main); margin-bottom: 6px; }
+    .contact-form-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 6px; }
     .contact-form-sub { font-size: 13px; color: var(--text-soft); margin-bottom: 28px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media(max-width:500px){ .form-row{grid-template-columns:1fr;} }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 11px; font-weight: 500; color: var(--text-soft); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; color: var(--text-dark); outline: none; transition: all 0.2s; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--purple-light); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--color-primary-light); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
     .form-group textarea { resize: vertical; }
     .form-full { grid-column: 1 / -1; }
-    .submit-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--purple-main), var(--purple-deep)); color: #fff; border: none; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 16px rgba(91,45,142,0.3); }
+    .submit-btn { width: 100%; padding: 14px; background: var(--color-bg-alt)); color: var(--text-dark); border: none; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 16px rgba(91,45,142,0.3); }
     .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,45,142,0.4); }
     .success-msg { display: none; background: #D1F2EB; border: 1px solid #1E8449; border-radius: var(--radius-sm); padding: 16px 20px; font-size: 14px; color: #1E8449; margin-top: 16px; text-align: center; }
     .success-msg.show { display: block; }
@@ -61,13 +61,13 @@
     /* INFO SIDE */
     .contact-info-wrap { display: flex; flex-direction: column; gap: 20px; }
     .info-block { background: #fff; border-radius: var(--radius-md); padding: 24px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-    .info-block-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--gold-main); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .info-block-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
     .info-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
     .info-row:last-child { margin-bottom: 0; }
     .info-icon { font-size: 20px; width: 24px; flex-shrink: 0; margin-top: 1px; }
     .info-label { font-size: 11px; color: var(--text-soft); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
     .info-val { font-size: 14px; font-weight: 500; color: var(--text-dark); }
-    .info-val a { color: var(--text-dark); } .info-val a:hover { color: var(--gold-main); }
+    .info-val a { color: var(--text-dark); } .info-val a:hover { color: var(--color-primary-dark); }
 
     /* HOURS */
     .hours-grid { display: grid; gap: 8px; }
@@ -80,12 +80,12 @@
     /* QUICK CONTACT BTNS */
     .quick-btns { display: flex; flex-direction: column; gap: 10px; }
     .quick-btn { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; cursor: pointer; border: none; font-family: var(--font-body); transition: all 0.2s; text-decoration: none; }
-    .qbtn-call { background: linear-gradient(135deg, var(--purple-main), var(--purple-deep)); color: #fff; box-shadow: 0 4px 14px rgba(91,45,142,0.3); }
+    .qbtn-call { background: var(--color-bg-alt)); color: var(--text-dark); box-shadow: 0 4px 14px rgba(91,45,142,0.3); }
     .qbtn-call:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(91,45,142,0.4); }
-    .qbtn-whatsapp { background: #25D366; color: #fff; box-shadow: 0 4px 14px rgba(37,211,102,0.3); }
+    .qbtn-whatsapp { background: #25D366; color: var(--text-dark); box-shadow: 0 4px 14px rgba(37,211,102,0.3); }
     .qbtn-whatsapp:hover { transform: translateY(-2px); }
-    .qbtn-email { background: var(--gold-pale); color: #8B6914; border: 1.5px solid rgba(201,168,76,0.3); }
-    .qbtn-email:hover { background: var(--gold-main); color: #fff; }
+    .qbtn-email { background: var(--color-accent-pale); color: #8B6914; border: 1.5px solid rgba(201,168,76,0.3); }
+    .qbtn-email:hover { background: var(--color-accent); color: var(--text-dark); }
     .quick-btn-icon { font-size: 20px; }
 
     /* MAP */
@@ -95,11 +95,11 @@
     .map-wrap iframe { width: 100%; height: 380px; border: none; display: block; }
 
     /* FAQ */
-    .faq-section { background: var(--purple-pale); padding: 80px 40px; }
+    .faq-section { background: var(--color-primary-pale); padding: 80px 40px; }
     .faq-inner { max-width: 800px; margin: 0 auto; }
     .faq-item { background: #fff; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 12px; overflow: hidden; }
-    .faq-q { padding: 18px 22px; font-size: 15px; font-weight: 500; color: var(--gold-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
-    .faq-q:hover { background: var(--purple-pale); }
+    .faq-q { padding: 18px 22px; font-size: 15px; font-weight: 500; color: var(--color-primary-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .faq-q:hover { background: var(--color-primary-pale); }
     .faq-arrow { font-size: 14px; color: var(--text-soft); transition: transform 0.3s; }
     .faq-a { padding: 0 22px; max-height: 0; overflow: hidden; transition: all 0.3s ease; font-size: 14px; color: var(--text-mid); line-height: 1.7; }
     .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
@@ -120,10 +120,8 @@
   <ul class="nav-links">
     <li><a href="../index.html">Home</a></li>
     <li><a href="listings.html">Properties</a></li>
-    <li><a href="listings.html?type=buy">Buy</a></li>
-    <li><a href="listings.html?type=rent">Rent</a></li>
     <li><a href="about.html">About</a></li>
-    <li><a href="contact.html" style="color:var(--gold-main);font-weight:500;">Contact</a></li>
+    <li><a href="contact.html" style="color: var(--color-primary-dark);font-weight:500;">Contact</a></li>
   </ul>
   <div class="nav-actions">
     <a href="login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
@@ -136,8 +134,6 @@
 <div class="mobile-menu">
   <a href="../index.html">🏠 Home</a>
   <a href="listings.html">🏢 Properties</a>
-  <a href="listings.html?type=buy">💰 Buy</a>
-  <a href="listings.html?type=rent">🔑 Rent</a>
   <a href="about.html">👥 About</a>
   <a href="contact.html">📞 Contact</a>
   <a href="login.html">🔐 Login</a>
@@ -366,13 +362,12 @@
       <div class="footer-brand-tag">Vasai · Virar · Beyond</div>
       <p>Your most trusted real estate partner in Vasai-Virar.</p>
     </div>
-    <div class="footer-col"><h4>Properties</h4><a href="listings.html?type=buy">Buy</a><a href="listings.html?type=rent">Rent</a><a href="listings.html?type=sell">Sell</a></div>
     <div class="footer-col"><h4>Areas</h4><a href="#">Vasai</a><a href="#">Virar</a><a href="#">Nalasopara</a><a href="#">Arnala</a></div>
     <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="login.html">Login</a></div>
   </div>
   <div class="footer-bottom" style="max-width:1100px;">
     <span>© 2025 Unicorn Vista Realty. All rights reserved.</span>
-    <span>Vinit Singh · <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+    <span>Vinit Singh · <a href="tel:+919321484558" style="color: var(--color-primary-dark);">+91 93214 84558</a></span>
   </div>
 </footer>
 

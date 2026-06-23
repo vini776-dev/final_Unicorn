@@ -15,29 +15,29 @@
     .gallery-main { width:100%; height:420px; object-fit:cover; display:block; }
     .gallery-thumbs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:8px; }
     .gallery-thumb { height:90px; object-fit:cover; border-radius: var(--radius-sm); cursor:pointer; opacity:0.75; transition:opacity 0.2s; border:2px solid transparent; }
-    .gallery-thumb:hover, .gallery-thumb.active { opacity:1; border-color: var(--purple-main); }
+    .gallery-thumb:hover, .gallery-thumb.active { opacity:1; border-color: var(--color-primary); }
     @media(max-width:600px){ .gallery-main{height:260px;} .gallery-thumbs{grid-template-columns:repeat(3,1fr);} }
 
     /* DETAIL LEFT */
     .prop-title-row { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
-    .prop-detail-title { font-family: var(--font-display); font-size:clamp(22px,3vw,32px); font-weight:700; color: var(--gold-main); }
-    .prop-detail-price { font-family: var(--font-display); font-size:28px; font-weight:700; color: var(--gold-main); }
+    .prop-detail-title { font-family: var(--font-display); font-size:clamp(22px,3vw,32px); font-weight:700; color: var(--color-primary-dark); }
+    .prop-detail-price { font-family: var(--font-display); font-size:28px; font-weight:700; color: var(--color-primary-dark); }
     .prop-detail-price span { font-size:14px; font-weight:400; color: var(--text-soft); font-family: var(--font-body); }
     .prop-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
-    .prop-tag { padding:5px 14px; background: var(--purple-pale); color: var(--text-dark); border-radius:20px; font-size:12px; font-weight:500; }
-    .prop-tag.gold { background: var(--gold-pale); color:#8B6914; }
+    .prop-tag { padding:5px 14px; background: var(--color-primary-pale); color: var(--text-dark); border-radius:20px; font-size:12px; font-weight:500; }
+    .prop-tag.gold { background: var(--color-accent-pale); color:#8B6914; }
 
     /* SPECS ROW */
     .specs-row { display:flex; flex-wrap:wrap; gap:0; background:#fff; border-radius: var(--radius-md); border:1px solid var(--border); overflow:hidden; margin-bottom:28px; }
     .spec-item { flex:1; min-width:120px; padding:18px 16px; text-align:center; border-right:1px solid var(--border); }
     .spec-item:last-child { border-right:none; }
     .spec-icon { font-size:22px; margin-bottom:6px; }
-    .spec-val { font-family: var(--font-display); font-size:18px; font-weight:700; color: var(--gold-main); }
+    .spec-val { font-family: var(--font-display); font-size:18px; font-weight:700; color: var(--color-primary-dark); }
     .spec-label { font-size:11px; color: var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
 
     /* DESCRIPTION */
     .section-block { background:#fff; border-radius: var(--radius-md); border:1px solid var(--border); padding:24px; margin-bottom:20px; }
-    .section-block h3 { font-family: var(--font-display); font-size:20px; font-weight:600; color: var(--gold-main); margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+    .section-block h3 { font-family: var(--font-display); font-size:20px; font-weight:600; color: var(--color-primary-dark); margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
     .section-block p { font-size:14px; color: var(--text-mid); line-height:1.8; }
 
     /* AMENITIES */
@@ -50,27 +50,27 @@
 
     /* STICKY CARD */
     .sticky-card { position:sticky; top:90px; background:#fff; border-radius: var(--radius-lg); border:1px solid var(--border); box-shadow: var(--shadow-md); padding:28px; height:fit-content; }
-    .sticky-price { font-family: var(--font-display); font-size:28px; font-weight:700; color: var(--gold-main); margin-bottom:4px; }
+    .sticky-price { font-family: var(--font-display); font-size:28px; font-weight:700; color: var(--color-primary-dark); margin-bottom:4px; }
     .sticky-price span { font-size:13px; color: var(--text-soft); font-family: var(--font-body); font-weight:400; }
     .sticky-label { font-size:12px; color: var(--text-soft); margin-bottom:20px; }
-    .sticky-agent { display:flex; align-items:center; gap:12px; padding:16px; background: var(--purple-pale); border-radius: var(--radius-md); margin-bottom:20px; }
-    .agent-avatar { width:48px; height:48px; border-radius:50%; background: var(--purple-main); display:flex; align-items:center; justify-content:center; font-size:20px; color:#fff; font-family: var(--font-display); font-weight:700; flex-shrink:0; }
-    .agent-name { font-size:14px; font-weight:500; color: var(--gold-main); }
+    .sticky-agent { display:flex; align-items:center; gap:12px; padding:16px; background: var(--color-primary-pale); border-radius: var(--radius-md); margin-bottom:20px; }
+    .agent-avatar { width:48px; height:48px; border-radius:50%; background: var(--color-primary); display:flex; align-items:center; justify-content:center; font-size:20px; color: var(--text-dark); font-family: var(--font-display); font-weight:700; flex-shrink:0; }
+    .agent-name { font-size:14px; font-weight:500; color: var(--color-primary-dark); }
     .agent-role { font-size:11px; color: var(--text-soft); text-transform:uppercase; letter-spacing:1px; }
     .sticky-form input, .sticky-form textarea { width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; color: var(--text-dark); outline:none; margin-bottom:10px; transition:border-color 0.2s; resize:none; }
-    .sticky-form input:focus, .sticky-form textarea:focus { border-color: var(--purple-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
+    .sticky-form input:focus, .sticky-form textarea:focus { border-color: var(--color-primary-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
     .sticky-form .btn-primary { width:100%; justify-content:center; margin-bottom:10px; }
-    .sticky-call { width:100%; padding:12px; background: var(--gold-pale); border:1.5px solid var(--gold-main); color:#8B6914; border-radius: var(--radius-sm); font-family: var(--font-body); font-size:14px; font-weight:500; cursor:pointer; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.2s; text-decoration:none; }
-    .sticky-call:hover { background: var(--gold-main); color:#fff; }
+    .sticky-call { width:100%; padding:12px; background: var(--color-accent-pale); border:1.5px solid var(--color-accent); color:#8B6914; border-radius: var(--radius-sm); font-family: var(--font-body); font-size:14px; font-weight:500; cursor:pointer; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.2s; text-decoration:none; }
+    .sticky-call:hover { background: var(--color-accent); color: var(--text-dark); }
 
     /* SIMILAR */
     .similar-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
 
     /* BREADCRUMB */
-    .detail-header { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); padding:32px 24px 28px; margin-top:72px; }
+    .detail-header { background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary)); padding:32px 24px 28px; margin-top:72px; }
     .detail-header-inner { max-width:1200px; margin:0 auto; }
-    .breadcrumb { font-size:13px; color:rgba(255,255,255,0.55); margin-bottom:8px; }
-    .breadcrumb a { color:rgba(255,255,255,0.7); }
+    .breadcrumb { font-size:13px; color: var(--text-mid); margin-bottom:8px; }
+    .breadcrumb a { color: var(--text-mid); }
   </style>
 </head>
 <body>
@@ -87,8 +87,6 @@
   <ul class="nav-links">
     <li><a href="../index.html">Home</a></li>
     <li><a href="listings.html">Properties</a></li>
-    <li><a href="listings.html?type=buy">Buy</a></li>
-    <li><a href="listings.html?type=rent">Rent</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
@@ -103,8 +101,6 @@
 <div class="mobile-menu">
   <a href="../index.html">🏠 Home</a>
   <a href="listings.html">🏢 Properties</a>
-  <a href="listings.html?type=buy">💰 Buy</a>
-  <a href="listings.html?type=rent">🔑 Rent</a>
   <a href="about.html">👥 About</a>
   <a href="contact.html">📞 Contact</a>
   <a href="login.html">🔐 Login</a>
@@ -300,13 +296,12 @@
       <div class="footer-brand-tag">Vasai · Virar · Beyond</div>
       <p>Trusted real estate partner in Vasai-Virar region.</p>
     </div>
-    <div class="footer-col"><h4>Properties</h4><a href="listings.html?type=buy">Buy</a><a href="listings.html?type=rent">Rent</a><a href="listings.html?type=sell">Sell</a></div>
     <div class="footer-col"><h4>Areas</h4><a href="#">Vasai</a><a href="#">Virar</a><a href="#">Nalasopara</a><a href="#">Arnala</a></div>
     <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a></div>
   </div>
   <div class="footer-bottom" style="max-width:1200px;">
     <span>© 2025 Unicorn Vista Realty</span>
-    <span>Vinit Singh · <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+    <span>Vinit Singh · <a href="tel:+919321484558" style="color: var(--color-primary-dark);">+91 93214 84558</a></span>
   </div>
 </footer>
 
@@ -475,11 +470,11 @@
     const favBtn = document.getElementById('favBtn');
     const isFav  = Wishlist.has(p._id);
     favBtn.innerHTML    = isFav ? '❤️ Saved to Wishlist' : '🤍 Save to Wishlist';
-    favBtn.style.color  = isFav ? 'var(--purple-main)' : '';
+    favBtn.style.color  = isFav ? 'var(--color-primary)' : '';
     favBtn.onclick = () => {
       const added = Wishlist.toggle(p._id);
       favBtn.innerHTML   = added ? '❤️ Saved to Wishlist' : '🤍 Save to Wishlist';
-      favBtn.style.color = added ? 'var(--purple-main)' : '';
+      favBtn.style.color = added ? 'var(--color-primary)' : '';
       showToast(added ? '❤️ Saved to wishlist!' : 'Removed from wishlist');
     };
   }
@@ -540,7 +535,7 @@
     document.getElementById('favBtn')?.addEventListener('click', () => {
       const saved = favBtn.classList.toggle('active');
       favBtn.innerHTML   = saved ? '❤️ Saved to Wishlist' : '🤍 Save to Wishlist';
-      favBtn.style.color = saved ? 'var(--purple-main)' : '';
+      favBtn.style.color = saved ? 'var(--color-primary)' : '';
     });
   }
 

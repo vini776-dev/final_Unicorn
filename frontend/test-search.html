@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Bar Mockup</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80') center/cover no-repeat;
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .search-card-complex {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 950px;
+      overflow: hidden;
+      margin-top: 200px; /* Simulate being pushed down */
+    }
+
+    /* Tabs Row */
+    .sc-tabs {
+      display: flex;
+      border-bottom: 1px solid #eaeaea;
+      padding: 0 20px;
+      align-items: center;
+    }
+    .sc-tab {
+      padding: 16px 20px;
+      font-size: 14px;
+      color: #4a4a4a;
+      cursor: pointer;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .sc-tab:hover {
+      color: #0078DB;
+    }
+    .sc-tab.active {
+      color: #0078DB;
+      border-bottom-color: #0078DB;
+    }
+    .post-prop-tab {
+      margin-left: auto;
+      border-left: 1px solid #eaeaea;
+      padding-left: 20px;
+      color: #4a4a4a;
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .post-prop-tab:hover {
+      color: #1b8932;
+    }
+    .badge-free {
+      background: #1b8932;
+      color: white;
+      font-size: 10px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Inputs Row */
+    .sc-inputs {
+      display: flex;
+      padding: 20px;
+      gap: 12px;
+      align-items: center;
+    }
+    .sc-select {
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #333;
+      outline: none;
+      background: #fff;
+      min-width: 180px;
+    }
+    .sc-input-wrapper {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .sc-input-wrapper i {
+      position: absolute;
+      left: 16px;
+      color: #888;
+    }
+    .sc-input-wrapper input {
+      width: 100%;
+      padding: 14px 14px 14px 44px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+    .sc-input-wrapper input:focus, .sc-select:focus {
+      border-color: #0078DB;
+    }
+    .sc-btn {
+      background: #0078DB;
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .sc-btn:hover {
+      background: #0060b0;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .sc-inputs { flex-direction: column; }
+      .sc-select, .sc-input-wrapper, .sc-btn { width: 100%; }
+      .sc-tabs { overflow-x: auto; white-space: nowrap; }
+      .post-prop-tab { display: none; /* Hide on small screens or move elsewhere */ }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="search-card-complex">
+    <!-- Top Row: Tabs -->
+    <div class="sc-tabs">
+      <div class="sc-tab active">Buy</div>
+      <div class="sc-tab">Rent</div>
+      <div class="sc-tab">Commercial</div>
+      <div class="sc-tab">Plots/Land</div>
+      <div class="sc-tab">Projects</div>
+      <div class="post-prop-tab">
+        Post Property <span class="badge-free">FREE</span>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Inputs -->
+    <div class="sc-inputs">
+      <select class="sc-select">
+        <option>All Residential</option>
+        <option>Flats / Apartments</option>
+        <option>Villas</option>
+      </select>
+      
+      <div class="sc-input-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search Location, Project, or Area (e.g. Vasai East)">
+      </div>
+
+      <button class="sc-btn">Search</button>
+    </div>
+  </div>
+
+</body>
+</html>

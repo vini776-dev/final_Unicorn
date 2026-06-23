@@ -80,4 +80,19 @@ router.patch('/properties/:id/feature', asyncHandler(async (req, res) => {
   res.json({ success: true, message: `Property ${prop.isFeatured ? 'featured' : 'unfeatured'}.` });
 }));
 
+// ── @route  PUT /api/admin/settings
+// ── @desc   Update global settings
+router.put('/settings', asyncHandler(async (req, res) => {
+  const SiteSettings = require('../models/SiteSettings');
+  let settings = await SiteSettings.findOne({ singleton: 'config' });
+  if (!settings) {
+    settings = await SiteSettings.create({ singleton: 'config' });
+  }
+  if (req.body.heroImages) {
+    settings.heroImages = req.body.heroImages;
+  }
+  await settings.save();
+  res.json({ success: true, settings });
+}));
+
 module.exports = router;

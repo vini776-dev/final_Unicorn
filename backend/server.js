@@ -43,6 +43,7 @@ app.use('/api/properties', require('./routes/properties'));
 app.use('/api/enquiries',  require('./routes/enquiries'));
 app.use('/api/admin',      require('./routes/admin'));
 app.use('/api/upload',     require('./routes/upload'));
+app.use('/api/settings',   require('./routes/settings'));
 
 // ── Serve Frontend Statically ──
 app.use(express.static(path.join(__dirname, '../frontend')));

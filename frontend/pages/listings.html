@@ -7,57 +7,41 @@
   <link rel="stylesheet" href="../css/style.css?v=2"/>
   <link rel="icon" href="../images/logo.png" type="image/png"/>
   <style>
-    :root {
-      --purple-deep:   #0d1117;
-      --purple-main:   #1a1e24;
-      --purple-light:  #252b36;
-      --purple-pale:   #111418;
-      --gold-main:     #D4AF37;
-      --gold-light:    #F3E5AB;
-      --gold-pale:     rgba(212, 175, 55, 0.1);
-      --white:         #FFFFFF;
-      --text-dark:     #E6EDF3;
-      --text-mid:      #8B949E;
-      --text-soft:     #6E7681;
-      --bg-light:      #0d1117;
-      --border:        rgba(255, 255, 255, 0.1);
-    }
-    body { background: var(--bg-light); color: var(--text-dark); }
-    .filter-sidebar { background: var(--purple-main) !important; border-color: var(--border) !important; }
+
     .listings-layout { display: grid; grid-template-columns: 300px 1fr; gap: 28px; max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
     @media(max-width:900px){ 
       .listings-layout{grid-template-columns:1fr;} 
       .filter-sidebar{display:none;} 
-      .filter-sidebar.open{display:block;position:fixed;inset:0;z-index:998;overflow-y:auto;padding:24px;padding-bottom:140px !important;background:var(--purple-main) !important;height:100vh !important;max-width:100vw;margin:0;} 
-      #filterActions { position:fixed; bottom:0; left:0; right:0; background:var(--purple-main); padding:16px 24px 24px; border-top:1px solid var(--border); z-index:999; margin-top:0 !important; }
+      .filter-sidebar.open{display:block;position:fixed;inset:0;z-index:998;overflow-y:auto;padding:24px;padding-bottom:140px !important;background:#fff !important;height:100vh !important;max-width:100vw;margin:0;} 
+      #filterActions { position:fixed; bottom:0; left:0; right:0; background:#fff; padding:16px 24px 24px; border-top:1px solid var(--border); z-index:999; margin-top:0 !important; }
     }
 
     /* SIDEBAR */
     .filter-sidebar { background:#fff; border-radius: var(--radius-md); border:1px solid var(--border); padding:24px; height:fit-content; position:sticky; top:90px; box-shadow: var(--shadow-sm); }
-    .filter-sidebar h3 { font-family: var(--font-display); font-size:20px; color: var(--gold-main); margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; }
+    .filter-sidebar h3 { font-family: var(--font-display); font-size:20px; color: var(--color-primary-dark); margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; }
     .filter-group { margin-bottom:22px; }
     .filter-group label { display:block; font-size:11px; font-weight:500; color: var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
     .filter-group select, .filter-group input { width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; color: var(--text-dark); outline:none; transition:border-color 0.2s; }
-    .filter-group select:focus, .filter-group input:focus { border-color: var(--purple-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
+    .filter-group select:focus, .filter-group input:focus { border-color: var(--color-primary-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
     .filter-divider { height:1px; background: var(--border); margin:18px 0; }
     .filter-chips { display:flex; flex-wrap:wrap; gap:8px; }
     .filter-chip { padding:7px 14px; border-radius:20px; border:1.5px solid var(--border); font-size:12px; font-weight:500; color: var(--text-mid); cursor:pointer; transition:all 0.2s; background:#fff; }
-    .filter-chip.active, .filter-chip:hover { background: var(--purple-main); color:#fff; border-color: var(--purple-main); }
+    .filter-chip.active, .filter-chip:hover { background: var(--color-primary); color: var(--text-dark); border-color: var(--color-primary); }
     .price-row { display:flex; gap:10px; }
     .price-row input { width:50%; }
-    .filter-clear { width:100%; padding:10px; background: var(--purple-pale); color: var(--text-dark); border:none; border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; font-weight:500; cursor:pointer; margin-top:4px; transition:all 0.2s; }
-    .filter-clear:hover { background: var(--purple-main); color:#fff; }
+    .filter-clear { width:100%; padding:10px; background: var(--color-primary-pale); color: var(--text-dark); border:none; border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; font-weight:500; cursor:pointer; margin-top:4px; transition:all 0.2s; }
+    .filter-clear:hover { background: var(--color-primary); color: var(--text-dark); }
 
     /* LISTINGS MAIN */
     .listings-main {}
     .listings-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
     .listings-count { font-size:14px; color: var(--text-soft); }
-    .listings-count strong { color: var(--gold-main); }
+    .listings-count strong { color: var(--color-primary-dark); }
     .toolbar-right { display:flex; align-items:center; gap:12px; }
     .sort-select { padding:9px 14px; border:1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size:13px; color: var(--text-dark); outline:none; cursor:pointer; }
     .view-toggle { display:flex; gap:4px; }
     .view-btn { width:36px; height:36px; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--border); border-radius: var(--radius-sm); background:#fff; cursor:pointer; font-size:16px; transition:all 0.2s; }
-    .view-btn.active { background: var(--purple-main); border-color: var(--purple-main); color:#fff; }
+    .view-btn.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--text-dark); }
     .mobile-filter-btn { display:none; }
     @media(max-width:900px){ .mobile-filter-btn{display:flex;} }
 
@@ -71,19 +55,19 @@
     /* PAGINATION */
     .pagination { display:flex; justify-content:center; gap:8px; margin-top:40px; }
     .page-btn { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius: var(--radius-sm); border:1.5px solid var(--border); font-size:14px; font-weight:500; color: var(--text-mid); cursor:pointer; transition:all 0.2s; background:#fff; }
-    .page-btn:hover, .page-btn.active { background: var(--purple-main); color:#fff; border-color: var(--purple-main); }
+    .page-btn:hover, .page-btn.active { background: var(--color-primary); color: var(--text-dark); border-color: var(--color-primary); }
 
     /* PAGE HEADER */
-    .listings-header { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); color:#fff; padding:56px 24px 40px; margin-top:72px; }
+    .listings-header { background: var(--color-bg-alt); color: var(--text-dark); padding:56px 24px 40px; margin-top:72px; }
     .listings-header h1 { font-family: var(--font-display); font-size:clamp(28px,4vw,44px); font-weight:700; margin-bottom:8px; }
-    .listings-header p { color:rgba(255,255,255,0.7); font-size:15px; }
-    .breadcrumb { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:16px; }
-    .breadcrumb a { color:rgba(255,255,255,0.7); } .breadcrumb a:hover{color:#fff;}
+    .listings-header p { color: var(--text-mid); font-size:15px; }
+    .breadcrumb { font-size:13px; color: var(--text-mid); margin-bottom:16px; }
+    .breadcrumb a { color: var(--text-mid); } .breadcrumb a:hover{color: var(--text-dark);}
 
     /* NO RESULTS */
     .no-results { text-align:center; padding:60px 20px; }
     .no-results-icon { font-size:56px; margin-bottom:16px; }
-    .no-results h3 { font-family: var(--font-display); font-size:24px; color: var(--gold-main); margin-bottom:8px; }
+    .no-results h3 { font-family: var(--font-display); font-size:24px; color: var(--color-primary-dark); margin-bottom:8px; }
     .no-results p { color: var(--text-soft); font-size:14px; }
   </style>
 </head>
@@ -101,8 +85,6 @@
   <ul class="nav-links">
     <li><a href="../index.html">Home</a></li>
     <li><a href="listings.html" class="active">Properties</a></li>
-    <li><a href="listings.html?type=buy">Buy</a></li>
-    <li><a href="listings.html?type=rent">Rent</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
@@ -117,8 +99,6 @@
 <div class="mobile-menu">
   <a href="../index.html">🏠 Home</a>
   <a href="listings.html">🏢 Properties</a>
-  <a href="listings.html?type=buy">💰 Buy</a>
-  <a href="listings.html?type=rent">🔑 Rent</a>
   <a href="about.html">👥 About</a>
   <a href="contact.html">📞 Contact</a>
   <a href="login.html">🔐 Login</a>
@@ -434,13 +414,12 @@
       <div class="footer-brand-tag">Vasai · Virar · Beyond</div>
       <p>Trusted real estate partner in Vasai-Virar region.</p>
     </div>
-    <div class="footer-col"><h4>Properties</h4><a href="listings.html?type=buy">Buy</a><a href="listings.html?type=rent">Rent</a><a href="listings.html?type=sell">Sell</a></div>
     <div class="footer-col"><h4>Areas</h4><a href="#">Vasai</a><a href="#">Virar</a><a href="#">Nalasopara</a><a href="#">Arnala</a></div>
     <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a></div>
   </div>
   <div class="footer-bottom" style="max-width:1280px;">
     <span>© 2025 Unicorn Vista Realty</span>
-    <span>Vinit Singh &nbsp;|&nbsp; <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+    <span>Vinit Singh &nbsp;|&nbsp; <a href="tel:+919321484558" style="color: var(--color-primary-dark);">+91 93214 84558</a></span>
   </div>
 </footer>
 
@@ -502,7 +481,7 @@
           <div class="no-results" style="grid-column:1/-1;">
             <div class="no-results-icon">🏠</div>
             <h3>No properties found</h3>
-            <p>Try changing your filters or <a href="#" onclick="clearFilters()" style="color:var(--gold-main);">clear all filters</a>.</p>
+            <p>Try changing your filters or <a href="#" onclick="clearFilters()" style="color: var(--color-primary-dark);">clear all filters</a>.</p>
           </div>`;
         return;
       }

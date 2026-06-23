@@ -27,8 +27,6 @@
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="pages/listings.html">Properties</a></li>
-    <li><a href="pages/listings.html?type=buy">Buy</a></li>
-    <li><a href="pages/listings.html?type=rent">Rent</a></li>
     <li><a href="pages/about.html">About</a></li>
     <li><a href="pages/contact.html">Contact</a></li>
   </ul>
@@ -47,8 +45,6 @@
 <div class="mobile-menu">
   <a href="index.html">🏠 Home</a>
   <a href="pages/listings.html">🏢 Properties</a>
-  <a href="pages/listings.html?type=buy">💰 Buy</a>
-  <a href="pages/listings.html?type=rent">🔑 Rent</a>
   <a href="pages/about.html">👥 About</a>
   <a href="pages/contact.html">📞 Contact</a>
   <a href="pages/login.html">🔐 Login</a>
@@ -59,117 +55,141 @@
      HERO SECTION
 ══════════════════════════════════════ -->
 <section class="hero">
-  <div class="hero-pattern"></div>
-  <div class="hero-content">
+  
+  <!-- HERO SLIDER BACKGROUNDS -->
+  <div class="hero-bg-layer active" id="hero-bg-1" style="background-image: url('images/promo-banner.png');"></div>
+  <div class="hero-bg-layer" id="hero-bg-2" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80');"></div>
+  <div class="hero-bg-layer" id="hero-bg-3" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80');"></div>
 
-    <div class="hero-left">
-      <div class="hero-badge">Vasai · Virar · Nalasopara</div>
-      <h1 class="hero-title">
-        Find Your<br/>
-        Dream <span class="gold">Property</span><br/>
-        in Vasai-Virar
-      </h1>
-      <p class="hero-subtitle">
-        Unicorn Vista Realty connects you with the finest homes, apartments, and plots across Vasai, Virar, Nalasopara and surrounding areas.
-      </p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="pages/listings.html" class="btn-gold">Browse Properties</a>
-        <a href="pages/contact.html" class="btn-outline" style="border-color:rgba(255,255,255,0.5);color:#fff;">Talk to Agent</a>
-      </div>
+  
 
-      <div class="hero-stats">
-        <div>
-          <div class="hero-stat-num">500+</div>
-          <div class="hero-stat-label">Properties Listed</div>
-        </div>
-        <div>
-          <div class="hero-stat-num">200+</div>
-          <div class="hero-stat-label">Happy Families</div>
-        </div>
-        <div>
-          <div class="hero-stat-num">10+</div>
-          <div class="hero-stat-label">Years Trusted</div>
-        </div>
+  
+  <!-- HERO NAVIGATION ARROWS -->
+  <div class="hero-arrow hero-prev" onclick="prevSlide()">&#10094;</div>
+  <div class="hero-arrow hero-next" onclick="window.nextSlide()">&#10095;</div>
+
+  <!-- COMPLEX SEARCH CARD -->
+  <div class="search-card-complex">
+    <!-- Top Row: Tabs -->
+    <div class="sc-tabs">
+      <div class="sc-tab active" onclick="switchTab(this)">Buy</div>
+      <div class="sc-tab" onclick="switchTab(this)">Rent</div>
+      <div class="sc-tab" onclick="switchTab(this)">Commercial</div>
+      <div class="sc-tab" onclick="switchTab(this)">Plots/Land</div>
+      <div class="sc-tab" onclick="switchTab(this)">Projects</div>
+      <div class="post-prop-tab" onclick="window.location.href='pages/contact.html'">
+        Post Property <span class="badge-free">FREE</span>
       </div>
     </div>
 
-    <!-- SEARCH CARD -->
-    <div class="hero-right">
-      <div class="search-card">
-        <div class="search-card-title">Search Properties</div>
-        <div class="search-card-sub">Find the perfect home in Vasai-Virar</div>
-
-        <div class="search-tabs">
-          <button class="search-tab active">Buy</button>
-          <button class="search-tab">Rent</button>
-          <button class="search-tab">Sell</button>
-        </div>
-
-        <div class="search-field">
-          <label>Location / Area</label>
-          <select>
-            <option value="">All Vasai-Virar Areas</option>
-            <option>Vasai East</option>
-            <option>Vasai West</option>
-            <option>Virar East</option>
-            <option>Virar West</option>
-            <option>Nalasopara East</option>
-            <option>Nalasopara West</option>
-            <option>Nallasopara</option>
-            <option>Arnala</option>
-            <option>Agashi</option>
-            <option>Pelhar</option>
-          </select>
-        </div>
-
-        <div class="search-row">
-          <div class="search-field">
-            <label>Property Type</label>
-            <select>
-              <option>Any Type</option>
-              <option>Flat / Apartment</option>
-              <option>Independent House</option>
-              <option>Plot / Land</option>
-              <option>Shop / Office</option>
-              <option>Villa</option>
-            </select>
-          </div>
-          <div class="search-field">
-            <label>Budget (₹)</label>
-            <select>
-              <option>Any Budget</option>
-              <option>Under ₹20 Lakh</option>
-              <option>₹20–40 Lakh</option>
-              <option>₹40–70 Lakh</option>
-              <option>₹70L–1 Cr</option>
-              <option>Above ₹1 Cr</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="search-field">
-          <label>BHK Configuration</label>
-          <select>
-            <option>Any BHK</option>
-            <option>1 BHK</option>
-            <option>2 BHK</option>
-            <option>3 BHK</option>
-            <option>4+ BHK</option>
-          </select>
-        </div>
-
-        <button class="search-btn" onclick="window.location.href='pages/listings.html'">
-          🔍 Search Properties
-        </button>
+    <!-- Bottom Row: Inputs -->
+    <div class="sc-inputs">
+      <select class="sc-select">
+        <option>All Residential</option>
+        <option>Flats / Apartments</option>
+        <option>Villas</option>
+      </select>
+      
+      <div class="sc-input-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search Location, Project, or Area (e.g. Vasai East)">
       </div>
-    </div>
 
+      <button class="btn-primary sc-btn" onclick="window.location.href='pages/listings.html'">Search</button>
+    </div>
+  </div></div>
+
+  <!-- HERO DOTS NAVIGATION -->
+  <div class="hero-dots" id="hero-dots-container">
+    <div class="hero-dot active" onclick="setHeroSlide(0)"></div>
+    <div class="hero-dot" onclick="setHeroSlide(1)"></div>
+    <div class="hero-dot" onclick="setHeroSlide(2)"></div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     FEATURED PROPERTIES
-══════════════════════════════════════ -->
+<!-- "?"? QUICK TOOLS STRIP "?"? -->
+<div class="tools-strip">
+  <div class="tools-header">
+    <h2 class="tools-title">Advice & Tools</h2>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-box" onclick="window.location.href='pages/emi-calculator.html'">
+      <div class="tool-icon">
+        <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="5" y="3" width="14" height="18" rx="2" stroke="#333"/>
+          <rect x="8" y="6" width="8" height="4" rx="1" fill="#fdeaea" stroke="#e53935"/>
+          <circle cx="8" cy="14" r="1" fill="#333" stroke="none"/>
+          <circle cx="12" cy="14" r="1" fill="#333" stroke="none"/>
+          <circle cx="16" cy="14" r="1" fill="#333" stroke="none"/>
+          <circle cx="8" cy="17" r="1" fill="#333" stroke="none"/>
+          <circle cx="12" cy="17" r="1" fill="#333" stroke="none"/>
+          <circle cx="16" cy="17" r="1" fill="#333" stroke="none"/>
+        </svg>
+      </div>
+      <div class="tool-name">EMI Calculator</div>
+      <p class="tool-desc">Know how much you'll have to pay every month on your loan</p>
+      <div class="tool-link">View now <i class="fas fa-arrow-right"></i></div>
+    </div>
+    
+    <div class="tool-box" onclick="alert('Best Home Loan Offers page coming soon!')">
+      <div class="tool-icon">
+        <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 10l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#333"/>
+          <path d="M9 10h6m-6 3h6m-4-3l-2 6" stroke="#e53935" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="tool-name">Best Home Loan Offers</div>
+      <p class="tool-desc">Get the best bank offers curated just for your profile</p>
+      <div class="tool-link">View now <i class="fas fa-arrow-right"></i></div>
+    </div>
+
+    <div class="tool-box" onclick="alert('Interiors Budget Estimator coming soon!')">
+      <div class="tool-icon">
+        <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 12l8-6 8 6" stroke="#e53935" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="7" y="14" width="10" height="4" stroke="#333"/>
+          <path d="M7 18v3m10-3v3M10 14v-2m4 2v-2" stroke="#333"/>
+          <path d="M3 21h18" stroke="#333" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="tool-name">Interiors Budget Estimator</div>
+      <p class="tool-desc">Know the cost of getting your full/partial home interiors done</p>
+      <div class="tool-link">View now <i class="fas fa-arrow-right"></i></div>
+    </div>
+
+    <div class="tool-box" onclick="alert('Rates & Trends coming soon!')">
+      <div class="tool-icon">
+        <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="4" y="14" width="4" height="6" stroke="#333"/>
+          <rect x="10" y="10" width="4" height="10" stroke="#333"/>
+          <rect x="16" y="6" width="4" height="14" stroke="#333"/>
+          <path d="M4 10l6-4 5 2 6-6" stroke="#e53935" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 2h4v4" stroke="#e53935" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="tool-name">Rates & Trends</div>
+      <p class="tool-desc">Know all about Property Rates & Trends in your city</p>
+      <div class="tool-link">View now <i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="hero-stats-bottom">
+  <div>
+    <div class="hero-stat-num">500+</div>
+    <div class="hero-stat-label">Properties Listed</div>
+  </div>
+  <div>
+    <div class="hero-stat-num">200+</div>
+    <div class="hero-stat-label">Happy Families</div>
+  </div>
+  <div>
+    <div class="hero-stat-num">10+</div>
+    <div class="hero-stat-label">Years Trusted</div>
+  </div>
+</div>
+
+<!-- FEATURED PROPERTIES -->
 <div class="section fade-in">
   <div class="section-header">
     <div class="section-tag">✦ Hand Picked</div>
@@ -248,9 +268,9 @@
 <section class="lucky-draw-section fade-in">
   <div class="lucky-draw-container">
     <div class="lucky-draw-content">
-      <div class="section-tag" style="color:var(--gold-light);">✦ Try Your Luck</div>
-      <h2 class="section-title" style="color:#fff; margin-bottom: 10px;">Lucky Draw! 🎲</h2>
-      <p class="section-desc" style="color:rgba(255,255,255,0.8); margin-bottom: 20px; margin-left: 0;">
+      <div class="section-tag" style="color: var(--color-primary-dark);">✦ Try Your Luck</div>
+      <h2 class="section-title" style="color: var(--text-dark); margin-bottom: 10px;">Lucky Draw! 🎲</h2>
+      <p class="section-desc" style="color: var(--text-mid); margin-bottom: 20px; margin-left: 0;">
         Spin to reveal your dream property match!
       </p>
       <button class="btn-gold" id="btn-lucky-draw" style="font-size: 16px; padding: 14px 32px;">Click to Try Your Luck</button>
@@ -268,7 +288,7 @@
 <!-- ══════════════════════════════════════
      LOCALITIES
 ══════════════════════════════════════ -->
-<div style="background:var(--purple-pale);padding:60px 0;">
+<div style="background:var(--color-primary-pale);padding:60px 0;">
   <div class="section fade-in" style="padding-top:0;padding-bottom:0;">
     <div class="section-header">
       <div class="section-tag">✦ Explore Areas</div>
@@ -295,9 +315,9 @@
 ══════════════════════════════════════ -->
 <section class="why-section fade-in">
   <div style="text-align:center;padding:60px 40px 0;max-width:1200px;margin:0 auto;">
-    <div class="section-tag" style="color:var(--gold-light);">✦ Why Choose Us</div>
-    <h2 class="section-title" style="color:#fff;">Why Unicorn Vista Realty?</h2>
-    <p class="section-desc" style="color:rgba(255,255,255,0.6);">We are Vasai-Virar's most trusted real estate partner.</p>
+    <div class="section-tag" style="color: var(--color-primary-dark);">✦ Why Choose Us</div>
+    <h2 class="section-title" style="color: var(--text-dark);">Why Unicorn Vista Realty?</h2>
+    <p class="section-desc" style="color: var(--text-mid);">We are Vasai-Virar's most trusted real estate partner.</p>
   </div>
   <div class="why-grid">
     <div class="why-card">
@@ -369,8 +389,6 @@
     </div>
     <div class="footer-col">
       <h4>Properties</h4>
-      <a href="pages/listings.html?type=buy">Buy Property</a>
-      <a href="pages/listings.html?type=rent">Rent Property</a>
       <a href="pages/listings.html?type=sell">Sell Property</a>
       <a href="pages/listings.html">All Listings</a>
     </div>
@@ -391,7 +409,7 @@
   </div>
   <div class="footer-bottom">
     <span>© 2025 Unicorn Vista Realty. All rights reserved.</span>
-    <span>Owner: Vinit Singh &nbsp;|&nbsp; <a href="tel:+919321484558" style="color:var(--gold-main);">+91 93214 84558</a></span>
+    <span>Owner: Vinit Singh &nbsp;|&nbsp; <a href="tel:+919321484558" style="color: var(--color-primary-dark);">+91 93214 84558</a></span>
   </div>
 </footer>
 

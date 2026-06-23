@@ -66,7 +66,7 @@ const Properties = {
     }
   },
   getFeatured: async () => {
-    try { return await apiFetch('/properties/featured'); }
+    try { return await apiFetch('/properties?isFeatured=true'); }
     catch (err) {
       const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
       const featured = props.filter(p => p.isFeatured);
@@ -349,24 +349,27 @@ const updateNavbar = () => {
   const actions = document.querySelector('.nav-actions');
   if (!actions) return;
 
-  const isSubpage = window.location.pathname.includes('/pages/');
-  const basePath = isSubpage ? '' : 'pages/';
-
   if (user) {
+    const inPages = window.location.pathname.includes('/pages/');
+    const pfx = inPages ? '' : 'pages/';
+
     const dashUrl = user.role === 'admin'
-      ? basePath + 'dashboard-admin.html'
+      ? pfx + 'dashboard-admin.html'
       : user.role === 'agent'
-      ? basePath + 'dashboard-agent.html'
-      : basePath + 'dashboard-visitor.html';
+      ? pfx + 'dashboard-agent.html'
+      : pfx + 'dashboard-visitor.html';
 
     actions.innerHTML = `
       <a href="${dashUrl}" style="font-size:13px;color:var(--text-mid);font-weight:500;">👤 ${user.firstName}</a>
       <button onclick="logoutUser()" class="btn-outline" style="padding:9px 20px;font-size:13px;">Logout</button>
     `;
   } else {
+    const inPages = window.location.pathname.includes('/pages/');
+    const pfx = inPages ? '' : 'pages/';
+    
     actions.innerHTML = `
-      <a href="${basePath}login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
-      <a href="${basePath}signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
+      <a href="${pfx}login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
+      <a href="${pfx}signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
     `;
   }
 };

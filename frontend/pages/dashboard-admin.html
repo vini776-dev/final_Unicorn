@@ -9,43 +9,32 @@
   <style>
     body { background: var(--bg-light); }
     .dash-layout { display:grid; grid-template-columns:260px 1fr; min-height:100vh; padding-top:72px; }
-    .dash-sidebar { background: var(--purple-deep); padding:28px 0; position:sticky; top:72px; height:calc(100vh - 72px); overflow-y:auto; z-index: 1000; transition: transform 0.3s ease; }
-    
-    @media(max-width:900px){ 
-      .dash-layout{grid-template-columns:1fr;} 
-      .dash-sidebar{position:fixed; left:0; transform:translateX(-100%); width:260px;} 
-      .dash-sidebar.open{transform:translateX(0);}
-      .mobile-menu-btn{display:inline-flex !important; align-items:center; justify-content:center;}
-      .dash-main { padding: 16px; width: 100vw; overflow-x: hidden; }
-      .nav-actions { display: none !important; }
-      .nav-logo-text .tagline { display: none !important; }
-    }
-    .mobile-menu-btn { display:none; background:none; border:none; font-size:24px; cursor:pointer; color:var(--text-dark); margin-right:4px; padding:0; }
-    .sidebar-overlay { display:none; position:fixed; top:72px; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; }
-    .sidebar-overlay.open { display:block; }
+    @media(max-width:900px){ .dash-layout{grid-template-columns:1fr;} .dash-sidebar{display:none;} }
+
+    .dash-sidebar { background: var(--color-primary-dark); padding:28px 0; position:sticky; top:72px; height:calc(100vh - 72px); overflow-y:auto; }
     .sidebar-user { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:16px; }
-    .user-avatar { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(--gold-main),#B8923A); display:flex; align-items:center; justify-content:center; font-size:22px; color:#fff; font-family:var(--font-display); font-weight:700; margin-bottom:12px; }
-    .user-name { font-size:15px; font-weight:500; color:#fff; }
-    .user-role { font-size:11px; color:var(--gold-light); text-transform:uppercase; letter-spacing:1px; font-weight:500; margin-top:2px; }
-    .sidebar-nav a { display:flex; align-items:center; gap:12px; padding:12px 24px; font-size:14px; color:rgba(255,255,255,0.65); transition:all 0.2s; border-left:3px solid transparent; }
-    .sidebar-nav a:hover, .sidebar-nav a.active { background:rgba(255,255,255,0.08); color:#fff; border-left-color:var(--gold-main); }
+    .user-avatar { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(--color-accent),#B8923A); display:flex; align-items:center; justify-content:center; font-size:22px; color: #fff; font-family:var(--font-display); font-weight:700; margin-bottom:12px; }
+    .user-name { font-size:15px; font-weight:600; color: #fff; }
+    .user-role { font-size:11px; color: rgba(255,255,255,0.8); text-transform:uppercase; letter-spacing:1px; font-weight:600; margin-top:2px; }
+    .sidebar-nav a { display:flex; align-items:center; gap:12px; padding:12px 24px; font-size:14px; color: rgba(255,255,255,0.7); transition:all 0.2s; border-left:3px solid transparent; }
+    .sidebar-nav a:hover, .sidebar-nav a.active { background:rgba(255,255,255,0.15); color: #fff; border-left-color: #fff; }
     .sidebar-nav .nav-icon { font-size:17px; width:22px; text-align:center; }
     .sidebar-divider { height:1px; background:rgba(255,255,255,0.1); margin:10px 24px; }
-    .sidebar-section-label { font-size:10px; color:rgba(255,255,255,0.35); text-transform:uppercase; letter-spacing:2px; padding:10px 24px 4px; }
+    .sidebar-section-label { font-size:10px; color: rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:2px; padding:10px 24px 4px; }
 
     .dash-main { padding:32px; }
-    .dash-greeting { font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--gold-main); margin-bottom:4px; }
+    .dash-greeting { font-family:var(--font-display); font-size:28px; font-weight:700; color: var(--color-primary-dark); margin-bottom:4px; }
     .dash-subtitle { font-size:14px; color:var(--text-soft); margin-bottom:32px; }
 
     /* STATS */
     .stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-bottom:32px; }
     .stat-card { background:#fff; border-radius:var(--radius-md); border:1px solid var(--border); padding:22px; box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:16px; }
     .stat-icon-box { width:52px; height:52px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
-    .stat-icon-purple { background:var(--purple-pale); }
-    .stat-icon-gold { background:var(--gold-pale); }
+    .stat-icon-purple { background:var(--color-primary-pale); }
+    .stat-icon-gold { background:var(--color-accent-pale); }
     .stat-icon-green { background:#D1F2EB; }
     .stat-icon-red { background:#FDECEA; }
-    .stat-num { font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--gold-main); line-height:1; }
+    .stat-num { font-family:var(--font-display); font-size:28px; font-weight:700; color: var(--color-primary-dark); line-height:1; }
     .stat-label { font-size:12px; color:var(--text-soft); margin-top:3px; }
     .stat-change { font-size:11px; margin-top:4px; }
     .stat-up { color:#1E8449; } .stat-down { color:#C62828; }
@@ -53,7 +42,7 @@
     /* TABLES */
     .dash-section { background:#fff; border-radius:var(--radius-md); border:1px solid var(--border); padding:24px; margin-bottom:24px; box-shadow:var(--shadow-sm); }
     .dash-section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
-    .dash-section-title { font-family:var(--font-display); font-size:19px; font-weight:600; color:var(--gold-main); }
+    .dash-section-title { font-family:var(--font-display); font-size:19px; font-weight:600; color: var(--color-primary-dark); }
     .data-table { width:100%; border-collapse:collapse; }
     .data-table th { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-soft); font-weight:500; padding:10px 14px; text-align:left; border-bottom:1px solid var(--border); background:var(--bg-light); }
     .data-table td { padding:13px 14px; font-size:13px; color:var(--text-dark); border-bottom:1px solid var(--border); vertical-align:middle; }
@@ -66,20 +55,20 @@
     .badge-sold { background:#FDECEA; color:#C62828; }
     .badge-approved { background:#D1F2EB; color:#1E8449; }
     .badge-review { background:#FFF3CD; color:#856404; }
-    .badge-agent { background:var(--purple-pale); color:var(--text-dark); }
-    .badge-visitor { background:var(--gold-pale); color:#8B6914; }
+    .badge-agent { background:var(--color-primary-pale); color:var(--text-dark); }
+    .badge-visitor { background:var(--color-accent-pale); color:#8B6914; }
 
     .action-btns { display:flex; gap:6px; flex-wrap:wrap; }
     .action-btn { padding:5px 11px; border-radius:6px; font-size:12px; font-weight:500; cursor:pointer; border:none; font-family:var(--font-body); transition:all 0.2s; }
-    .btn-approve { background:#D1F2EB; color:#1E8449; } .btn-approve:hover { background:#1E8449; color:#fff; }
-    .btn-edit { background:var(--purple-pale); color:var(--text-dark); } .btn-edit:hover { background:var(--purple-main); color:#fff; }
-    .btn-del { background:#FDECEA; color:#C62828; } .btn-del:hover { background:#C62828; color:#fff; }
+    .btn-approve { background:#D1F2EB; color:#1E8449; } .btn-approve:hover { background:#1E8449; color: var(--text-dark); }
+    .btn-edit { background:var(--color-primary-pale); color:var(--text-dark); } .btn-edit:hover { background:var(--color-primary); color: var(--text-dark); }
+    .btn-del { background:#FDECEA; color:#C62828; } .btn-del:hover { background:#C62828; color: var(--text-dark); }
     .btn-view { background:var(--bg-light); color:var(--text-mid); } .btn-view:hover { background:var(--border); }
 
     /* TABS */
     .section-tabs { display:flex; gap:4px; background:var(--bg-light); border-radius:var(--radius-sm); padding:4px; width:fit-content; margin-bottom:20px; }
     .section-tab { padding:8px 18px; border-radius:6px; font-size:13px; font-weight:500; color:var(--text-soft); border:none; background:transparent; cursor:pointer; font-family:var(--font-body); transition:all 0.2s; }
-    .section-tab.active { background:var(--bg-light); color:var(--gold-main); box-shadow:var(--shadow-sm); }
+    .section-tab.active { background:var(--bg-light); color: var(--color-primary-dark); box-shadow:var(--shadow-sm); }
 
     /* ADD PROPERTY FORM */
     .add-form { display:none; }
@@ -89,21 +78,21 @@
     .form-group { margin-bottom:0; }
     .form-group label { display:block; font-size:11px; font-weight:500; color:var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-bottom:7px; }
     .form-group input, .form-group select, .form-group textarea { width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:14px; color:var(--text-dark); outline:none; transition:all 0.2s; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--purple-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--color-primary-light); box-shadow:0 0 0 3px rgba(139,92,246,0.1); }
     .form-full { grid-column:1/-1; }
     .img-upload { border:2px dashed var(--border); border-radius:var(--radius-md); padding:32px; text-align:center; cursor:pointer; transition:all 0.2s; }
-    .img-upload:hover { border-color:var(--purple-main); background:var(--purple-pale); }
+    .img-upload:hover { border-color:var(--color-primary); background:var(--color-primary-pale); }
     .img-upload-icon { font-size:36px; margin-bottom:8px; }
     .img-upload-text { font-size:13px; color:var(--text-soft); }
 
     /* SEARCH INPUT */
     .table-search { padding:9px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:13px; color:var(--text-dark); outline:none; width:220px; }
-    .table-search:focus { border-color:var(--purple-light); }
+    .table-search:focus { border-color:var(--color-primary-light); }
 
     /* QUICK ACTIONS */
     .quick-actions { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; margin-bottom:32px; }
     .quick-action { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:18px 16px; text-align:center; cursor:pointer; transition:all 0.2s; box-shadow:var(--shadow-sm); }
-    .quick-action:hover { border-color:var(--purple-main); background:var(--purple-pale); transform:translateY(-3px); box-shadow:var(--shadow-md); }
+    .quick-action:hover { border-color:var(--color-primary); background:var(--color-primary-pale); transform:translateY(-3px); box-shadow:var(--shadow-md); }
     .quick-action-icon { font-size:28px; margin-bottom:8px; }
     .quick-action-label { font-size:13px; font-weight:500; color:var(--text-dark); }
 
@@ -120,13 +109,12 @@
 <body>
 
 <!-- NAVBAR -->
-<nav class="navbar" id="navbar" style="border-bottom:2px solid var(--gold-main);">
-  <a href="../index.html" class="nav-logo" style="gap:8px;">
-    <button class="mobile-menu-btn" onclick="toggleDashboardSidebar(); event.preventDefault();">☰</button>
+<nav class="navbar" id="navbar" style="border-bottom:2px solid var(--color-accent);">
+  <a href="../index.html" class="nav-logo">
     <img src="../images/logo.png" alt="Logo"/>
     <div class="nav-logo-text">
       <span class="brand">Unicorn Vista Realty</span>
-      <span class="tagline" style="color:var(--gold-main);">⚙️ Admin Panel</span>
+      <span class="tagline" style="color: var(--color-primary-dark);">⚙️ Admin Panel</span>
     </div>
   </a>
   <div class="nav-actions">
@@ -136,7 +124,6 @@
 </nav>
 
 <div class="dash-layout">
-  <div class="sidebar-overlay" onclick="toggleDashboardSidebar()"></div>
 
   <!-- SIDEBAR -->
   <aside class="dash-sidebar">
@@ -150,12 +137,13 @@
       <a href="#overview" class="active"><span class="nav-icon">📊</span> Overview</a>
       <a href="#properties"><span class="nav-icon">🏠</span> All Properties</a>
       <a href="#add-property" onclick="toggleAddForm()"><span class="nav-icon">➕</span> Add Property</a>
-      <a href="#pending"><span class="nav-icon">⏳</span> Pending Approvals <span style="background:var(--gold-main);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;margin-left:auto;">3</span></a>
+      <a href="#pending"><span class="nav-icon">⏳</span> Pending Approvals <span style="background:var(--color-accent);color: var(--text-dark);font-size:10px;padding:2px 7px;border-radius:10px;margin-left:auto;">3</span></a>
       <div class="sidebar-section-label">Users</div>
       <a href="#users"><span class="nav-icon">👥</span> All Users</a>
       <a href="#agents"><span class="nav-icon">🏢</span> Agents</a>
       <div class="sidebar-section-label">Communication</div>
       <a href="#enquiries"><span class="nav-icon">📩</span> Enquiries</a>
+      <a href="#site-settings" onclick="document.getElementById(\'site-settings\').scrollIntoView({behavior:\'smooth\'})"><span class="nav-icon">🖼️</span> Site Settings</a>
       <div class="sidebar-divider"></div>
       <a href="../index.html"><span class="nav-icon">🌐</span> View Website</a>
       <a href="#" onclick="logout()"><span class="nav-icon">🚪</span> Logout</a>
@@ -216,7 +204,7 @@
         <div class="quick-action-icon">🖼️</div>
         <div class="quick-action-label">Image Manager</div>
       </div>
-      <div class="quick-action" onclick="alert('Settings coming soon!')">
+      <div class="quick-action" onclick="document.getElementById('site-settings').scrollIntoView({behavior:'smooth'})">
         <div class="quick-action-icon">⚙️</div>
         <div class="quick-action-label">Site Settings</div>
       </div>
@@ -297,6 +285,41 @@
           </tbody>
         </table>
       </div>
+    </div>
+
+    <!-- SITE SETTINGS SECTION -->
+    <div class="dash-section" id="site-settings">
+      <div class="dash-section-header">
+        <h2 class="dash-section-title">🖼️ Site Settings (Banner Images)</h2>
+      </div>
+      <p class="dash-subtitle">Update the 3 sliding banner images shown on the homepage.</p>
+      
+      <div class="form-group" style="margin-bottom:20px;">
+        <label>Slide 1 Image URL</label>
+        <div style="display:flex; gap:10px;">
+          <input type="text" id="hero-img-1" placeholder="e.g. https://example.com/banner1.jpg" style="flex:1;" />
+          <input type="file" id="hero-file-1" accept="image/*" style="display:none;" onchange="uploadHeroImage(1, this)" />
+          <button onclick="document.getElementById('hero-file-1').click()" class="btn-outline" style="padding:0 20px; font-size:13px; white-space:nowrap;">📁 Upload</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:20px;">
+        <label>Slide 2 Image URL</label>
+        <div style="display:flex; gap:10px;">
+          <input type="text" id="hero-img-2" placeholder="e.g. https://example.com/banner2.jpg" style="flex:1;" />
+          <input type="file" id="hero-file-2" accept="image/*" style="display:none;" onchange="uploadHeroImage(2, this)" />
+          <button onclick="document.getElementById('hero-file-2').click()" class="btn-outline" style="padding:0 20px; font-size:13px; white-space:nowrap;">📁 Upload</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:30px;">
+        <label>Slide 3 Image URL</label>
+        <div style="display:flex; gap:10px;">
+          <input type="text" id="hero-img-3" placeholder="e.g. https://example.com/banner3.jpg" style="flex:1;" />
+          <input type="file" id="hero-file-3" accept="image/*" style="display:none;" onchange="uploadHeroImage(3, this)" />
+          <button onclick="document.getElementById('hero-file-3').click()" class="btn-outline" style="padding:0 20px; font-size:13px; white-space:nowrap;">📁 Upload</button>
+        </div>
+      </div>
+      
+      <button onclick="saveSettings()" class="btn-primary" style="padding:10px 20px; font-size:14px;" id="saveSettingsBtn">💾 Save Banner Images</button>
     </div>
 
     <!-- ADD PROPERTY FORM -->
@@ -399,6 +422,29 @@
       </div>
     </div>
 
+  
+    <!-- SETTINGS SECTION -->
+    <div id="settings" class="dash-section content-section" style="display:none;">
+      <h2 class="section-title" style="margin-bottom:20px;">Hero Slider Settings</h2>
+      <p style="color:var(--text-soft);margin-bottom:24px;font-size:14px;">Add up to 3 image URLs for the homepage hero slider. They will automatically crossfade.</p>
+      
+      <div style="display:flex; flex-direction:column; gap:16px; max-width:600px;">
+        <div>
+          <label style="display:block;margin-bottom:6px;font-weight:500;font-size:13px;">Image 1 URL</label>
+          <input type="text" id="heroImage1" class="form-input" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;" placeholder="https://...">
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:6px;font-weight:500;font-size:13px;">Image 2 URL</label>
+          <input type="text" id="heroImage2" class="form-input" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;" placeholder="https://...">
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:6px;font-weight:500;font-size:13px;">Image 3 URL</label>
+          <input type="text" id="heroImage3" class="form-input" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;" placeholder="https://...">
+        </div>
+        <button class="btn-primary" onclick="saveSettings()" style="width:fit-content;margin-top:10px;">Save Settings</button>
+      </div>
+    </div>
+    
   </main>
 </div>
 
@@ -688,6 +734,74 @@
     });
   }
 
+  
+  // ── Site Settings Logic ──
+  document.addEventListener('DOMContentLoaded', loadSettings);
+
+  async function loadSettings() {
+    try {
+      const data = await apiFetch('/settings');
+      if (data.success && data.settings && data.settings.heroImages) {
+        document.getElementById('hero-img-1').value = data.settings.heroImages[0] || '';
+        document.getElementById('hero-img-2').value = data.settings.heroImages[1] || '';
+        document.getElementById('hero-img-3').value = data.settings.heroImages[2] || '';
+      }
+    } catch(err) {
+      console.error('Failed to load settings', err);
+    }
+  }
+
+  async function saveSettings() {
+    const btn = document.getElementById('saveSettingsBtn');
+    btn.textContent = 'Saving...';
+    btn.disabled = true;
+
+    const images = [
+      document.getElementById('hero-img-1').value.trim(),
+      document.getElementById('hero-img-2').value.trim(),
+      document.getElementById('hero-img-3').value.trim()
+    ];
+
+    try {
+      const data = await apiFetch('/settings', {
+        method: 'PUT',
+        body: JSON.stringify({ heroImages: images })
+      });
+      if (data.success) {
+        showToast('✅ Banner images updated successfully!');
+      } else {
+        showToast(data.message || 'Failed to update settings', 'error');
+      }
+    } catch(err) {
+      showToast(err.message || 'Error connecting to server', 'error');
+    }
+
+    btn.textContent = '💾 Save Banner Images';
+    btn.disabled = false;
+  }
+
+  async function uploadHeroImage(slideNum, inputElem) {
+    if (!inputElem.files || inputElem.files.length === 0) return;
+    const file = inputElem.files[0];
+    const textInput = document.getElementById('hero-img-' + slideNum);
+    
+    textInput.value = 'Uploading...';
+    try {
+      const uploadData = await Upload.images([file]);
+      if (uploadData && uploadData.images && uploadData.images.length > 0) {
+        textInput.value = uploadData.images[0].url;
+        showToast('✅ Image uploaded! Click Save to apply.');
+      } else {
+        textInput.value = '';
+        showToast('Upload failed', 'error');
+      }
+    } catch(err) {
+      textInput.value = '';
+      showToast('Error uploading image', 'error');
+    }
+  }
+
+
   // ── Logout ──
   function logout() {
     clearAuth();
@@ -715,7 +829,7 @@
     preview.innerHTML = selectedImages.map((f, i) => `
       <div style="position:relative;display:inline-block;">
         <img src="${URL.createObjectURL(f)}" style="width:90px;height:70px;object-fit:cover;border-radius:8px;border:2px solid var(--border);"/>
-        <button onclick="removeImg(${i})" style="position:absolute;top:-6px;right:-6px;background:#E53E3E;color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:12px;cursor:pointer;line-height:1;">✕</button>
+        <button onclick="removeImg(${i})" style="position:absolute;top:-6px;right:-6px;background:#E53E3E;color: var(--text-dark);border:none;border-radius:50%;width:20px;height:20px;font-size:12px;cursor:pointer;line-height:1;">✕</button>
       </div>`).join('');
   });
 
@@ -796,11 +910,6 @@
     selectedImages = [];
     const preview = document.getElementById('imgPreview');
     if (preview) preview.innerHTML = '';
-  }
-
-  function toggleDashboardSidebar() {
-    document.querySelector('.dash-sidebar').classList.toggle('open');
-    document.querySelector('.sidebar-overlay').classList.toggle('open');
   }
 
   // ── Init — load all data ──

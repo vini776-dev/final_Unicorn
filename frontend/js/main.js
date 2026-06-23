@@ -107,3 +107,87 @@ if ('serviceWorker' in navigator) {
       .catch(err => console.error('Service Worker registration failed', err));
   });
 }
+
+
+// ── HERO SLIDER LOGIC ──
+let currentSlide = 0;
+let slideInterval;
+const totalSlides = 3;
+
+async function initHeroSlider() {
+  const layers = [
+    document.getElementById('hero-bg-1'),
+    document.getElementById('hero-bg-2'),
+    document.getElementById('hero-bg-3')
+  ];
+  
+  if (!layers[0]) return; // Not on homepage
+
+  try {
+    const data = await apiFetch('/settings');
+    if (data && data.success && data.settings && data.settings.heroImages) {
+      const images = data.settings.heroImages;
+      if (images[0]) layers[0].style.backgroundImage = `url('${images[0]}')`;
+      if (images[1]) layers[1].style.backgroundImage = `url('${images[1]}')`;
+      if (images[2]) layers[2].style.backgroundImage = `url('${images[2]}')`;
+    }
+  } catch(err) {
+    console.error('Failed to fetch hero images', err);
+  }
+
+  // Start auto slide
+  slideInterval = setInterval(nextSlide, 5000);
+}
+
+function updateSlideClasses() {
+  for (let i = 1; i <= totalSlides; i++) {
+    const layer = document.getElementById('hero-bg-' + i);
+    const dot = document.querySelectorAll('.hero-dot')[i - 1];
+    
+    if (layer) {
+      if (i - 1 === currentSlide) {
+        layer.classList.add('active');
+        if(dot) dot.classList.add('active');
+      } else {
+        layer.classList.remove('active');
+        if(dot) dot.classList.remove('active');
+      }
+    }
+  }
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % totalSlides;
+  updateSlideClasses();
+}
+
+window.setHeroSlide = function(index) {
+  currentSlide = index;
+  updateSlideClasses();
+  // Reset timer when manually clicked
+  clearInterval(slideInterval);
+  slideInterval = setInterval(nextSlide, 5000);
+};
+
+// Start slider after DOM loads
+document.addEventListener('DOMContentLoaded', () => {
+  initHeroSlider();
+});
+
+
+
+// --- 99ACRES HERO JS ---
+window.prevSlide = function() {
+  currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+  updateSlideClasses();
+  clearInterval(slideInterval);
+  slideInterval = setInterval(nextSlide, 5000);
+};
+
+window.switchTab = function(el) {
+  // Remove active class from all sibling tabs
+  const tabs = el.parentElement.querySelectorAll('.sc-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  // Add active to clicked tab
+  el.classList.add('active');
+};

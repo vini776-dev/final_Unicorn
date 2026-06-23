@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EMI Calculator | Unicorn Vista Realty</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="icon" href="../images/logo.png" type="image/png"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <!-- Chart.js for Pie Chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo" onclick="window.location.href='../index.html'" style="cursor:pointer">
+      <img src="../images/logo.png" alt="Unicorn Vista Logo" style="height: 44px;">
+      <div style="display:flex; flex-direction:column; justify-content:center;">
+        <span style="font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--color-primary-dark); line-height: 1;">Unicorn Vista Realty</span>
+        <span style="font-size: 10px; color: var(--text-soft); letter-spacing: 1px; text-transform: uppercase;">Vasai · Virar · Beyond</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="listings.html">Properties</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="signup.html" class="btn-primary">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="header-content">
+      <h1 class="header-title">EMI Calculator</h1>
+      <p class="header-subtitle">Plan your property purchase by estimating your monthly home loan EMIs easily.</p>
+    </div>
+  </header>
+
+  <!-- CALCULATOR SECTION -->
+  <section class="calculator-section">
+    <div class="calculator-container">
+      
+      <!-- Left side: Inputs -->
+      <div class="calc-inputs">
+        <!-- Loan Amount -->
+        <div class="calc-group">
+          <div class="calc-label-row">
+            <label>Home Loan Amount</label>
+            <div class="calc-input-wrap">
+              <span>₹</span>
+              <input type="number" id="loanAmountInput" value="5000000" min="100000" max="100000000">
+            </div>
+          </div>
+          <input type="range" id="loanAmountSlider" min="100000" max="100000000" step="50000" value="5000000" class="calc-slider">
+        </div>
+
+        <!-- Interest Rate -->
+        <div class="calc-group">
+          <div class="calc-label-row">
+            <label>Interest Rate (p.a)</label>
+            <div class="calc-input-wrap">
+              <input type="number" id="interestRateInput" value="8.5" min="1" max="20" step="0.1">
+              <span>%</span>
+            </div>
+          </div>
+          <input type="range" id="interestRateSlider" min="1" max="20" step="0.1" value="8.5" class="calc-slider">
+        </div>
+
+        <!-- Loan Tenure -->
+        <div class="calc-group">
+          <div class="calc-label-row">
+            <label>Loan Tenure</label>
+            <div class="calc-input-wrap">
+              <input type="number" id="loanTenureInput" value="20" min="1" max="30">
+              <span>Yr</span>
+            </div>
+          </div>
+          <input type="range" id="loanTenureSlider" min="1" max="30" step="1" value="20" class="calc-slider">
+        </div>
+      </div>
+
+      <!-- Right side: Results & Chart -->
+      <div class="calc-results">
+        <div class="result-box">
+          <div class="result-label">Monthly Home Loan EMI</div>
+          <div class="result-value emi-value" id="emiResult">₹ 43,391</div>
+        </div>
+        
+        <div class="result-breakdown">
+          <div class="breakdown-item">
+            <div class="breakdown-label"><span class="dot principal"></span> Principal Amount</div>
+            <div class="breakdown-val" id="principalResult">₹ 50,00,000</div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-label"><span class="dot interest"></span> Total Interest</div>
+            <div class="breakdown-val" id="interestResult">₹ 54,13,879</div>
+          </div>
+          <div class="breakdown-item total">
+            <div class="breakdown-label">Total Amount Payable</div>
+            <div class="breakdown-val" id="totalResult">₹ 1,04,13,879</div>
+          </div>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="chart-container">
+          <canvas id="emiPieChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <img src="../images/logo.png" alt="Unicorn Vista Logo" style="height: 44px; filter: brightness(0) invert(1);">
+          <div style="display:flex; flex-direction:column; justify-content:center;">
+            <span style="font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #fff; line-height: 1;">Unicorn Vista Realty</span>
+            <span style="font-size: 10px; color: #aaa; letter-spacing: 1px; text-transform: uppercase;">Vasai · Virar · Beyond</span>
+          </div>
+        </div>
+        <p class="footer-desc">Your trusted real estate partner in Vasai-Virar and surrounding regions. We help you find properties that perfectly match your lifestyle and budget.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Unicorn Vista Realty. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/emi.js"></script>
+</body>
+</html>
