@@ -136,53 +136,61 @@ async function initHeroSlider() {
   }
 
   // Start auto slide
-  slideInterval = setInterval(nextSlide, 5000);
+  startProgress();
 }
 
 function updateSlideClasses() {
   for (let i = 1; i <= totalSlides; i++) {
     const layer = document.getElementById('hero-bg-' + i);
-    const dot = document.querySelectorAll('.hero-dot')[i - 1];
-    
     if (layer) {
       if (i - 1 === currentSlide) {
         layer.classList.add('active');
-        if(dot) dot.classList.add('active');
       } else {
         layer.classList.remove('active');
-        if(dot) dot.classList.remove('active');
       }
     }
   }
+  
+  // Update counter
+  const numSpan = document.getElementById('slider-current-num');
+  if (numSpan) {
+    numSpan.textContent = '0' + (currentSlide + 1);
+  }
 }
 
-function nextSlide() {
+function startProgress() {
+  clearInterval(slideInterval);
+  
+  // Reset and start CSS animation for progress bar
+  const fill = document.getElementById('slider-progress-fill');
+  if (fill) {
+    fill.style.transition = 'none';
+    fill.style.width = '0%';
+    // Force reflow
+    void fill.offsetWidth;
+    fill.style.transition = 'width 5s linear';
+    fill.style.width = '100%';
+  }
+  
+  slideInterval = setInterval(nextSlide, 5000);
+}
+
+window.nextSlide = function() {
   currentSlide = (currentSlide + 1) % totalSlides;
   updateSlideClasses();
-}
+  startProgress();
+};
 
-window.setHeroSlide = function(index) {
-  currentSlide = index;
+window.prevSlide = function() {
+  currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
   updateSlideClasses();
-  // Reset timer when manually clicked
-  clearInterval(slideInterval);
-  slideInterval = setInterval(nextSlide, 5000);
+  startProgress();
 };
 
 // Start slider after DOM loads
 document.addEventListener('DOMContentLoaded', () => {
   initHeroSlider();
 });
-
-
-
-// --- 99ACRES HERO JS ---
-window.prevSlide = function() {
-  currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-  updateSlideClasses();
-  clearInterval(slideInterval);
-  slideInterval = setInterval(nextSlide, 5000);
-};
 
 window.switchTab = function(el) {
   // Remove active class from all sibling tabs

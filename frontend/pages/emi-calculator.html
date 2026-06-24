@@ -12,29 +12,47 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
+  <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
   <nav class="navbar" id="navbar">
-    <div class="nav-logo" onclick="window.location.href='../index.html'" style="cursor:pointer">
-      <img src="../images/logo.png" alt="Unicorn Vista Logo" style="height: 44px;">
-      <div style="display:flex; flex-direction:column; justify-content:center;">
-        <span style="font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--color-primary-dark); line-height: 1;">Unicorn Vista Realty</span>
-        <span style="font-size: 10px; color: var(--text-soft); letter-spacing: 1px; text-transform: uppercase;">Vasai · Virar · Beyond</span>
+    <a href="../index.html" class="nav-logo">
+      <img src="../images/logo.png" alt="Unicorn Vista Realty Logo" />
+      <div class="nav-logo-text">
+        <span class="brand">Unicorn Vista Realty</span>
+        <span class="tagline">Vasai · Virar · Beyond</span>
       </div>
-    </div>
-    <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="listings.html">Properties</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="listings.html">Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
     <div class="nav-actions">
-      <a href="login.html" class="btn-outline">Login</a>
-      <a href="signup.html" class="btn-primary">Sign Up</a>
+      <a href="login.html" class="btn-outline" style="padding:9px 20px;font-size:13px;">Login</a>
+      <a href="signup.html" class="btn-primary" style="padding:9px 20px;font-size:13px;">Sign Up</a>
     </div>
+
+    <button class="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <a href="../index.html">🏠 Home</a>
+    <a href="listings.html">🏢 Properties</a>
+    <a href="about.html">👥 About</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="login.html">🔐 Login</a>
+    <a href="signup.html" style="color:#5B2D8E;font-weight:600;">✨ Sign Up Free</a>
+  </div>
+
   <!-- PAGE HEADER -->
-  <header class="page-header">
+  <header class="page-header" style="text-align: center;">
     <div class="header-content">
       <h1 class="header-title">EMI Calculator</h1>
       <p class="header-subtitle">Plan your property purchase by estimating your monthly home loan EMIs easily.</p>

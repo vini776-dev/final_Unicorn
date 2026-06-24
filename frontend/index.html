@@ -61,12 +61,11 @@
   <div class="hero-bg-layer" id="hero-bg-2" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80');"></div>
   <div class="hero-bg-layer" id="hero-bg-3" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80');"></div>
 
-  
-
-  
-  <!-- HERO NAVIGATION ARROWS -->
-  <div class="hero-arrow hero-prev" onclick="prevSlide()">&#10094;</div>
-  <div class="hero-arrow hero-next" onclick="window.nextSlide()">&#10095;</div>
+  <!-- PREMIUM HERO TEXT -->
+  <div class="hero-text-content">
+    <h1 class="hero-main-title">Find Your <span style="color:var(--color-primary-light);">Dream</span> Space.</h1>
+    <p class="hero-main-subtitle">Exclusive premium properties in Vasai, Virar & Beyond. Explore our curated selection of luxury homes and commercial spaces.</p>
+  </div>
 
   <!-- COMPLEX SEARCH CARD -->
   <div class="search-card-complex">
@@ -97,13 +96,23 @@
 
       <button class="btn-primary sc-btn" onclick="window.location.href='pages/listings.html'">Search</button>
     </div>
-  </div></div>
+  </div>
 
-  <!-- HERO DOTS NAVIGATION -->
-  <div class="hero-dots" id="hero-dots-container">
-    <div class="hero-dot active" onclick="setHeroSlide(0)"></div>
-    <div class="hero-dot" onclick="setHeroSlide(1)"></div>
-    <div class="hero-dot" onclick="setHeroSlide(2)"></div>
+  <!-- PREMIUM SLIDER UI -->
+  <div class="hero-slider-ui">
+    <div class="slider-nav-btn" onclick="prevSlide()">❮</div>
+    
+    <div class="slider-progress-wrapper">
+      <div class="slider-counter">
+        <span id="slider-current-num">01</span>
+        <span style="color:rgba(255,255,255,0.4)">/ 03</span>
+      </div>
+      <div class="slider-progress-track">
+        <div class="slider-progress-fill" id="slider-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="slider-nav-btn" onclick="window.nextSlide()">❯</div>
   </div>
 </section>
 
@@ -117,7 +126,7 @@
       <div class="tool-icon">
         <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5">
           <rect x="5" y="3" width="14" height="18" rx="2" stroke="#333"/>
-          <rect x="8" y="6" width="8" height="4" rx="1" fill="#fdeaea" stroke="#e53935"/>
+          <rect x="8" y="6" width="8" height="4" rx="1" fill="rgba(201,168,76,0.15)" stroke="var(--color-primary)"/>
           <circle cx="8" cy="14" r="1" fill="#333" stroke="none"/>
           <circle cx="12" cy="14" r="1" fill="#333" stroke="none"/>
           <circle cx="16" cy="14" r="1" fill="#333" stroke="none"/>
@@ -135,7 +144,7 @@
       <div class="tool-icon">
         <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M3 10l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#333"/>
-          <path d="M9 10h6m-6 3h6m-4-3l-2 6" stroke="#e53935" stroke-linecap="round"/>
+          <path d="M9 10h6m-6 3h6m-4-3l-2 6" stroke="var(--color-primary)" stroke-linecap="round"/>
         </svg>
       </div>
       <div class="tool-name">Best Home Loan Offers</div>
@@ -146,7 +155,7 @@
     <div class="tool-box" onclick="alert('Interiors Budget Estimator coming soon!')">
       <div class="tool-icon">
         <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M4 12l8-6 8 6" stroke="#e53935" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 12l8-6 8 6" stroke="var(--color-primary)" stroke-linecap="round" stroke-linejoin="round"/>
           <rect x="7" y="14" width="10" height="4" stroke="#333"/>
           <path d="M7 18v3m10-3v3M10 14v-2m4 2v-2" stroke="#333"/>
           <path d="M3 21h18" stroke="#333" stroke-linecap="round"/>
@@ -163,8 +172,8 @@
           <rect x="4" y="14" width="4" height="6" stroke="#333"/>
           <rect x="10" y="10" width="4" height="10" stroke="#333"/>
           <rect x="16" y="6" width="4" height="14" stroke="#333"/>
-          <path d="M4 10l6-4 5 2 6-6" stroke="#e53935" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M17 2h4v4" stroke="#e53935" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 10l6-4 5 2 6-6" stroke="var(--color-primary)" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 2h4v4" stroke="var(--color-primary)" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <div class="tool-name">Rates & Trends</div>
@@ -339,6 +348,55 @@
       <span class="why-icon">💰</span>
       <div class="why-title">Best Price Guarantee</div>
       <div class="why-desc">We negotiate the best deal for you — buyers and sellers both win.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<section class="testimonials-section fade-in">
+  <div style="text-align:center;padding:0 40px;max-width:1200px;margin:0 auto;">
+    <div class="section-tag" style="color: var(--color-primary-dark);">✦ Happy Clients</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-desc">Real stories from real people who found their dream spaces with us.</p>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Unicorn Vista Realty made buying our first home in Vasai so easy! The agent was super transparent and negotiated a great deal for us. Highly recommended."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div class="author-info">
+          <h4>Amit Sharma</h4>
+          <p>Bought a 2 BHK in Vasai</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"I wanted to rent out my commercial property in Virar. They found a reliable tenant within a week! Their network is really strong and professional."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">P</div>
+        <div class="author-info">
+          <h4>Priya Patil</h4>
+          <p>Rented Commercial Space</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"From documentation to loan processing, everything was handled perfectly. I didn't have to worry about a single thing. Best real estate agency in town!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div class="author-info">
+          <h4>Rakesh Verma</h4>
+          <p>Bought a Flat in Nalasopara</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>

@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
         labels: ['Principal Amount', 'Total Interest'],
         datasets: [{
           data: [1, 1], // Initial dummy data
-          backgroundColor: ['#5B2D8E', '#e53935'], // Primary Purple, Red
+          backgroundColor: ['#5B2D8E', '#C9A84C'], // Primary Purple, Gold
           borderWidth: 0,
           hoverOffset: 4
         }]
