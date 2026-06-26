@@ -59,10 +59,24 @@ const Properties = {
   getAll: async (params = {}) => {
     try {
       const q = new URLSearchParams(params).toString();
-      return await apiFetch(`/properties${q ? '?' + q : ''}`);
+      return await apiFetch(`/properties${q ? '?' + q : '}`);
     } catch (err) {
-      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
-      return { success: true, count: props.length, properties: props.reverse() };
+      let props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      if (params.listingType && params.listingType !== 'all') props = props.filter(p => p.listingType === params.listingType);
+      if (params.bhk && params.bhk !== 'all') props = props.filter(p => String(p.bhk) === String(params.bhk));
+      if (params.locality) props = props.filter(p => p.locality && p.locality.toLowerCase().includes(params.locality.toLowerCase()));
+      if (params.propertyType) props = props.filter(p => p.propertyType === params.propertyType);
+      if (params.minPrice) props = props.filter(p => Number(p.price) >= Number(params.minPrice));
+      if (params.maxPrice) props = props.filter(p => Number(p.price) <= Number(params.maxPrice));
+      if (params.sort === 'price_asc') props.sort((a,b) => Number(a.price) - Number(b.price));
+      else if (params.sort === 'price_desc') props.sort((a,b) => Number(b.price) - Number(a.price));
+      else props.reverse();
+      const page = params.page || 1;
+      const limit = params.limit || 9;
+      const total = props.length;
+      const pages = Math.ceil(total / limit) || 1;
+      const start = (page - 1) * limit;
+      return { success: true, total, page, pages, properties: props.slice(start, start + limit) };
     }
   },
   getFeatured: async () => {
@@ -155,10 +169,10 @@ const Enquiries = {
     }
   },
   getMine: async () => {
-    try { return await apiFetch('/enquiries/my'); }
+    try { return await apiFetch('/properties/agent/my'); }
     catch (err) {
-      const enqs = JSON.parse(localStorage.getItem('uvr_mock_enquiries') || '[]');
-      return { success: true, count: enqs.length, enquiries: enqs }; // For mock, return all as "mine" for now
+      const props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
+      return { success: true, count: props.length, properties: props.reverse() };
     }
   },
   getAll: async () => {
