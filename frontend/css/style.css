@@ -1271,12 +1271,7 @@ footer {
   .hero-slider-ui { display: none !important; }
   .hero-arrow { display: none !important; }
   
-  /* Fix banner height on mobile */
-  .hero {
-    min-height: 800px !important;
-  }
   .hero-bg-layer {
-    height: 100% !important; 
     background-size: cover !important;
     background-position: center !important;
   }
@@ -1889,3 +1884,232 @@ footer {
   -moz-appearance: textfield;
 }
 
+/* ══════════════════════════════════════
+   MOBILE REDESIGN STYLES (99acres style)
+══════════════════════════════════════ */
+/* Hide mobile components on desktop */
+.mobile-quick-links,
+.mobile-simple-search,
+.mobile-cities-section,
+.mobile-get-app,
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  
+  /* Hide desktop components on mobile */
+  .search-card-complex,
+  .nav-toggle {
+    display: none !important;
+  }
+  
+  /* Fix body padding for bottom nav */
+  body {
+    padding-bottom: 60px;
+  }
+
+  /* 1. MOBILE QUICK LINKS */
+  .mobile-quick-links {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 15px 20px;
+    background: #fff;
+    border-bottom: 5px solid #f2f2f2;
+    margin-top: 72px; /* to clear fixed navbar */
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-quick-links::-webkit-scrollbar {
+    display: none;
+  }
+  .mql-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 70px;
+  }
+  .mql-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #f5f8ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  /* 2. HERO ADJUSTMENTS */
+  .hero {
+    min-height: 0 !important;
+    height: 250px !important;
+    margin-top: 0 !important; /* cleared by quick links instead */
+    margin-bottom: 25px !important; /* Make room for the overlapping search bar */
+    position: relative;
+    width: 100%;
+    overflow: visible; /* so search bar doesn't get cut off */
+  }
+  .hero-bg-layer {
+    height: 250px !important;
+    width: 100% !important;
+  }
+  .hero-text-content {
+    display: none; /* Hide heavy text on mobile to match 99acres clean look */
+  }
+
+  /* 3. MOBILE SIMPLE SEARCH */
+  .mobile-simple-search {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 30px;
+    padding: 15px 20px;
+    position: absolute;
+    bottom: -25px; /* Overlap hero */
+    left: 20px;
+    width: calc(100% - 40px);
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 10;
+  }
+
+  /* 4. CITIES SECTION */
+  .mobile-cities-section {
+    display: block;
+    margin-top: 40px;
+    padding: 20px;
+    background: #fff;
+  }
+  .mc-title {
+    font-size: 20px;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+  }
+  .mc-subtitle {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-bottom: 15px;
+  }
+  .mc-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mc-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .mc-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 90px;
+  }
+  .mc-item img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  .mc-item span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  /* 5. GET APP PROMO */
+  .mobile-get-app {
+    display: block;
+    padding: 20px;
+    background: #f9f9f9;
+  }
+  .app-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .app-text {
+    flex: 1;
+    padding-right: 15px;
+  }
+  .app-text h3 {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .app-text p {
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .app-img {
+    width: 90px;
+  }
+  .mobile-footer-links {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .mobile-footer-links a {
+    color: var(--text-soft);
+    text-decoration: none;
+  }
+  
+  /* HIDE DESKTOP FOOTER */
+  footer {
+    display: none;
+  }
+
+  /* 6. BOTTOM NAV */
+  .mobile-bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    height: 60px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    z-index: 1000;
+  }
+  .mbn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 11px;
+    gap: 4px;
+    flex: 1;
+  }
+  .mbn-item i {
+    font-size: 20px;
+  }
+  .mbn-item.active {
+    color: var(--text-dark);
+    font-weight: 600;
+  }
+
+  /* 7. POPUPS AND BANNERS */
+  .signup-banner {
+    bottom: 80px !important; /* Above bottom nav */
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 90%;
+  }
+}

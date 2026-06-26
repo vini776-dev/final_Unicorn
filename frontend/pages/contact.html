@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Contact Us | Unicorn Vista Realty</title>
   <link rel="stylesheet" href="../css/style.css"/>
   <link rel="icon" href="../images/logo.png" type="image/png"/>
@@ -105,6 +105,7 @@
     .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
     .faq-item.open .faq-arrow { transform: rotate(180deg); }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
 
@@ -388,6 +389,33 @@
 </div>
 
 <script src="../js/api.js"></script>
+
+<!-- --------------------------------------
+     MOBILE BOTTOM NAV
+-------------------------------------- -->
+<nav class="mobile-bottom-nav">
+  <a href="../index.html" class="mbn-item ">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+  </a>
+  <a href="listings.html" class="mbn-item ">
+    <i class="fas fa-search"></i>
+    <span>Search</span>
+  </a>
+  <a href="contact.html" class="mbn-item active">
+    <i class="fas fa-plus-circle" style="color: #1b8932; font-size: 24px;"></i>
+    <span style="color: #1b8932; margin-top: -2px;">Sell/Rent</span>
+  </a>
+  <a href="#" class="mbn-item">
+    <i class="far fa-heart"></i>
+    <span>Activity</span>
+  </a>
+  <a href="#" class="mbn-item" onclick="document.querySelector('.mobile-menu').classList.toggle('open'); return false;">
+    <i class="fas fa-bars"></i>
+    <span>Menu</span>
+  </a>
+</nav>
+
 <script src="../js/main.js"></script>
 <script>
   updateNavbar();

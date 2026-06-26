@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="description" content="Unicorn Vista Realty – Find your dream property in Vasai-Virar. Buy, sell, or rent with trusted agents." />
   <title>Unicorn Vista Realty | Premium Properties in Vasai-Virar</title>
   <link rel="stylesheet" href="css/style.css?v=2" />
   <link rel="icon" href="images/logo.png" type="image/png" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <meta name="theme-color" content="#5B2D8E" />
 </head>
 <body>
@@ -40,6 +41,28 @@
     <span></span><span></span><span></span>
   </button>
 </nav>
+
+<!-- ══════════════════════════════════════
+     MOBILE QUICK LINKS (99acres style)
+══════════════════════════════════════ -->
+<div class="mobile-quick-links">
+  <a href="pages/listings.html?type=buy" class="mql-item">
+    <div class="mql-icon" style="color: #1f6ce6;"><i class="fas fa-home"></i></div>
+    <span>Buy</span>
+  </a>
+  <a href="pages/listings.html?type=rent" class="mql-item">
+    <div class="mql-icon" style="color: #1f6ce6;"><i class="fas fa-key"></i></div>
+    <span>Rent</span>
+  </a>
+  <a href="pages/listings.html?type=project" class="mql-item">
+    <div class="mql-icon" style="color: #1f6ce6;"><i class="fas fa-building"></i></div>
+    <span>New Projects</span>
+  </a>
+  <a href="#" class="mql-item">
+    <div class="mql-icon" style="color: #1f6ce6;"><i class="fas fa-lightbulb"></i></div>
+    <span>Insights</span>
+  </a>
+</div>
 
 <!-- Mobile Menu -->
 <div class="mobile-menu">
@@ -98,6 +121,13 @@
     </div>
   </div>
 
+  <!-- MOBILE SIMPLIFIED SEARCH -->
+  <div class="mobile-simple-search" onclick="window.location.href='pages/listings.html'">
+    <i class="fas fa-search" style="color: #999; margin-right: 12px; font-size: 18px;"></i>
+    <span style="color: #666; font-size: 15px;">Search city, locality, project...</span>
+    <i class="fas fa-microphone" style="margin-left: auto; color: #1f6ce6; font-size: 18px;"></i>
+  </div>
+
   <!-- PREMIUM SLIDER UI -->
   <div class="hero-slider-ui">
     <div class="slider-nav-btn" onclick="prevSlide()">❮</div>
@@ -113,6 +143,33 @@
     </div>
 
     <div class="slider-nav-btn" onclick="window.nextSlide()">❯</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MOBILE CITIES SECTION
+══════════════════════════════════════ -->
+<section class="mobile-cities-section">
+  <h2 class="mc-title">Explore popular localities</h2>
+  <p class="mc-subtitle">Buy or Rent properties in top areas</p>
+  
+  <div class="mc-scroll">
+    <div class="mc-item">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=300&h=300&fit=crop" alt="Vasai">
+      <span>Vasai</span>
+    </div>
+    <div class="mc-item">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=300&h=300&fit=crop" alt="Virar">
+      <span>Virar</span>
+    </div>
+    <div class="mc-item">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=300&h=300&fit=crop" alt="Nalasopara">
+      <span>Nalasopara</span>
+    </div>
+    <div class="mc-item">
+      <img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?w=300&h=300&fit=crop" alt="Naigaon">
+      <span>Naigaon</span>
+    </div>
   </div>
 </section>
 
@@ -435,6 +492,29 @@
 </div>
 
 <!-- ══════════════════════════════════════
+     GET APP PROMO (Mobile Only)
+══════════════════════════════════════ -->
+<section class="mobile-get-app">
+  <div class="app-card">
+    <div class="app-text">
+      <h3>Search and contact effectively</h3>
+      <p>Your search and activities are better managed with App</p>
+      <button class="btn-primary" style="padding: 8px 16px; border-radius: 6px; font-size: 14px; margin-top: 10px;">Get App <i class="fas fa-download"></i></button>
+    </div>
+    <div class="app-img">
+      <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&h=300&fit=crop" alt="App Preview" style="width:100%; border-radius: 10px;">
+    </div>
+  </div>
+  
+  <div class="mobile-footer-links">
+    <a href="#">Terms of use</a> • 
+    <a href="pages/contact.html">Contact Us</a> • 
+    <a href="#">Testimonials</a>
+    <p style="margin-top: 16px; font-size: 12px; color: #888;">© 2026 Unicorn Vista Realty. All rights reserved</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
      FOOTER
 ══════════════════════════════════════ -->
 <footer>
@@ -515,6 +595,32 @@
 </div>
 
 <script src="js/api.js"></script>
+<!-- ══════════════════════════════════════
+     MOBILE BOTTOM NAV
+══════════════════════════════════════ -->
+<nav class="mobile-bottom-nav">
+  <a href="index.html" class="mbn-item active">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+  </a>
+  <a href="pages/listings.html" class="mbn-item">
+    <i class="fas fa-search"></i>
+    <span>Search</span>
+  </a>
+  <a href="pages/contact.html" class="mbn-item">
+    <i class="fas fa-plus-circle" style="color: #1b8932; font-size: 24px;"></i>
+    <span style="color: #1b8932; margin-top: -2px;">Sell/Rent</span>
+  </a>
+  <a href="#" class="mbn-item">
+    <i class="far fa-heart"></i>
+    <span>Activity</span>
+  </a>
+  <a href="#" class="mbn-item" onclick="document.querySelector('.mobile-menu').classList.toggle('open'); return false;">
+    <i class="fas fa-bars"></i>
+    <span>Menu</span>
+  </a>
+</nav>
+
 <script src="js/main.js"></script>
 <script>
   // Update navbar on load
