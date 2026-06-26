@@ -199,3 +199,25 @@ window.switchTab = function(el) {
   // Add active to clicked tab
   el.classList.add('active');
 };
+
+// ── BFCache Fix: Force reload when navigating back ──
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
+
+// ── ACTIVITY LINK CLICK HANDLER ──
+document.addEventListener('click', (e) => {
+  const activityLink = e.target.closest('.activity-nav-link');
+  if (activityLink) {
+    e.preventDefault();
+    const token = localStorage.getItem('uvr_token');
+    const basePath = window.location.pathname.includes('/pages/') ? '' : 'pages/';
+    if (token) {
+      window.location.href = basePath + 'dashboard-visitor.html';
+    } else {
+      window.location.href = basePath + 'login.html';
+    }
+  }
+});

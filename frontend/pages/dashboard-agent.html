@@ -331,7 +331,7 @@
     <i class="fas fa-plus-circle" style="color: #1b8932; font-size: 24px;"></i>
     <span style="color: #1b8932; margin-top: -2px;">Sell/Rent</span>
   </a>
-  <a href="javascript:void(0)" onclick="if(localStorage.getItem('uvr_token')){ window.location.href='dashboard-visitor.html'; } else { window.location.href='login.html'; }" class="mbn-item">
+  <a href="#" class="mbn-item activity-nav-link">
     <i class="far fa-heart"></i>
     <span>Activity</span>
   </a>
@@ -565,6 +565,58 @@
     clearAuth();
     showToast('Logged out!');
     setTimeout(() => window.location.href = '../index.html', 800);
+  }
+
+  // ── Load Enquiries ──
+  async function loadEnquiries() {
+    try {
+      const data = await Enquiries.getMine();
+      const container = document.getElementById('enquiries');
+      if (!container) return;
+
+      if (!data.enquiries || data.enquiries.length === 0) {
+        container.innerHTML = `
+          <div class="dash-section-header">
+            <div class="dash-section-title">📩 Client Enquiries</div>
+          </div>
+          <div style="padding:16px;text-align:center;color:var(--text-soft);border:1px solid var(--border);border-radius:var(--radius-sm);">No enquiries yet.</div>
+        `;
+        return;
+      }
+      
+      const statCards = document.querySelectorAll('.stat-card');
+      if (statCards[1]) statCards[1].querySelector('.stat-num').textContent = data.enquiries.length;
+      
+      let html = `
+        <div class="dash-section-header">
+          <div class="dash-section-title">📩 Client Enquiries</div>
+          <span style="font-size:13px;color:var(--text-soft);">${data.enquiries.length} total</span>
+        </div>
+      `;
+      html += data.enquiries.map(e => `
+        <div class="enq-item">
+          <div>
+            <div class="enq-from">${e.name || 'Client'} &nbsp;·&nbsp; ${e.phone || 'No phone'}</div>
+            <div class="enq-prop-name">Property ID: ${e.propertyId || 'Unknown'}</div>
+            <div class="enq-msg">${e.message || ''}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+            <span class="enq-status ${e.status === 'new' ? 'enq-new' : 'enq-replied'}">${e.status === 'new' ? '🔔 New' : '✅ Replied'}</span>
+            <button class="reply-btn" onclick="alert('Calling ${e.phone || ''}...')">📞 Call</button>
+          </div>
+        </div>
+      `).join('');
+      container.innerHTML = html;
+    } catch(err) {
+      console.log('Error loading enquiries', err);
+    }
+  }
+
+  // ── Load Stats ──
+  async function loadStats() {
+    const statCards = document.querySelectorAll('.stat-card');
+    if (statCards[1]) statCards[1].querySelector('.stat-num').textContent = '0';
+    if (statCards[2]) statCards[2].querySelector('.stat-num').textContent = '0';
   }
 
   // ── Init ──

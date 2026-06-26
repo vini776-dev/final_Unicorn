@@ -31,12 +31,17 @@ const apiFetch = async (endpoint, options = {}) => {
   if (token) headers['Authorization'] = `Bearer ${token}`;
 
   try {
-    const res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000);
+    
+    const res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers, signal: controller.signal });
+    clearTimeout(timeoutId);
+    
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || 'Something went wrong.');
     return data;
   } catch (err) {
-    // Network error (backend not running)
+    if (err.name === 'AbortError') throw new Error('Request timed out. Backend is offline.');
     if (err.name === 'TypeError') throw new Error('Cannot connect to server. Is the backend running?');
     throw err;
   }
@@ -59,7 +64,7 @@ const Auth = {
       return await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify(data) });
     } catch(err) {
       console.log('Mocking login fallback due to offline backend');
-      return { token: 'mock_token', user: { _id: 'mock_id', firstName: 'Test', lastName: 'User', role: 'visitor', email: data.email } };
+      return { token: 'mock_token', user: { _id: 'mock_id', firstName: 'Test', lastName: 'User', role: data.role || 'visitor', email: data.email } };
     }
   },
   me: async () => {
@@ -78,7 +83,7 @@ const Properties = {
   getAll: async (params = {}) => {
     try {
       const q = new URLSearchParams(params).toString();
-      return await apiFetch(`/properties${q ? '?' + q : '}`);
+      return await apiFetch(`/properties${q ? '?' + q : ''}`);
     } catch (err) {
       let props = JSON.parse(localStorage.getItem('uvr_mock_properties') || '[]');
       if (params.listingType && params.listingType !== 'all') props = props.filter(p => p.listingType === params.listingType);
