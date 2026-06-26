@@ -170,7 +170,7 @@
     <i class="fas fa-plus-circle" style="color: #1b8932; font-size: 24px;"></i>
     <span style="color: #1b8932; margin-top: -2px;">Sell/Rent</span>
   </a>
-  <a href="dashboard-visitor.html" class="mbn-item">
+  <a href="javascript:void(0)" onclick="if(localStorage.getItem('uvr_token')){ window.location.href='dashboard-visitor.html'; } else { window.location.href='login.html'; }" class="mbn-item">
     <i class="far fa-heart"></i>
     <span>Activity</span>
   </a>

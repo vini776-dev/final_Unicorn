@@ -1959,6 +1959,9 @@ footer {
     height: 250px !important;
     width: 100% !important;
   }
+  .hero-bg-layer::after {
+    display: none !important; /* Remove dark shadow overlay on mobile */
+  }
   .hero-text-content {
     display: none; /* Hide heavy text on mobile to match 99acres clean look */
   }
