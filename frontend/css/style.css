@@ -636,7 +636,7 @@ footer {
 }
 @media (max-width: 600px) {
   .quick-actions-float {
-    bottom: 20px;
+    bottom: 80px !important;
     right: 20px;
   }
   .qa-btn {
@@ -648,7 +648,7 @@ footer {
   }
 }
 
-/* â”€â”€ LUCKY DRAW â”€â”€ */
+/* -- LUCKY DRAW -- */
 .lucky-draw-section {
   padding: 60px 40px;
   background: linear-gradient(135deg, var(--color-primary), #8B5CF6);
@@ -2100,11 +2100,30 @@ footer {
     font-size: 20px;
   }
   .mbn-item.active {
-    color: var(--text-dark);
-    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+  .mbn-item.active i {
+    font-weight: 900;
   }
 
-  /* 7. POPUPS AND BANNERS */
+  /* 7. EMI CALCULATOR MOBILE */
+  .calculator-section {
+    padding: 30px 15px !important;
+  }
+  .calc-inputs, .calc-results {
+    padding: 20px !important;
+  }
+  .result-value {
+    font-size: 32px !important;
+  }
+  .calc-input-wrap input {
+    font-size: 14px;
+  }
+  .breakdown-label, .breakdown-val {
+    font-size: 14px;
+  }
+
+  /* 8. POPUPS AND BANNERS */
   .signup-banner {
     bottom: 80px !important; /* Above bottom nav */
     left: 0;

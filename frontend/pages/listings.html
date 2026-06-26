@@ -458,7 +458,7 @@
     <i class="fas fa-plus-circle" style="color: #1b8932; font-size: 24px;"></i>
     <span style="color: #1b8932; margin-top: -2px;">Sell/Rent</span>
   </a>
-  <a href="#" class="mbn-item">
+  <a href="dashboard-visitor.html" class="mbn-item">
     <i class="far fa-heart"></i>
     <span>Activity</span>
   </a>
@@ -529,9 +529,9 @@
           ⚠️ Backend offline. Showing sample data.
         </div>`;
       console.log('Backend offline:', err.message);
+    } finally {
+      document.getElementById('filterSidebar').classList.remove('open');
     }
-
-    document.getElementById('filterSidebar').classList.remove('open');
   }
 
   // ── Pagination ──
@@ -558,8 +558,15 @@
   document.querySelectorAll('.filter-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       const group = chip.dataset.filter;
-      document.querySelectorAll(`[data-filter="${group}"]`).forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
+      
+      if (group === 'amenity') {
+        // Multi-select behavior for amenities
+        chip.classList.toggle('active');
+      } else {
+        // Single-select behavior for others
+        document.querySelectorAll(`[data-filter="${group}"]`).forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      }
     });
   });
 
