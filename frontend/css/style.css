@@ -1216,9 +1216,10 @@ footer {
 /* Mobile Adjustments */
 @media (max-width: 768px) {
   .hero-text-content {
-    top: 10%;
+    top: 60px;
     left: 20px;
     right: 20px;
+    transform: translateY(0);
     text-align: center;
   }
   .hero-main-title { font-size: 38px; }
