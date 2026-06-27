@@ -887,7 +887,6 @@ footer {
   opacity: 0;
   transition: opacity 1.5s ease-in-out;
   z-index: 0;
-  transform: scale(1.1);
 }
 
 .hero-bg-layer::after {
@@ -899,14 +898,8 @@ footer {
   z-index: 1;
 }
 
-@keyframes kenburns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.08); }
-}
-
 .hero-bg-layer.active {
   opacity: 1;
-  animation: kenburns 6s linear forwards;
 }
 
 /* Premium Typography for Hero */

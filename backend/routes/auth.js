@@ -42,7 +42,7 @@ router.post('/register', asyncHandler(async (req, res) => {
     message: userRole === 'agent'
       ? 'Agent registered! Awaiting admin approval.'
       : 'Account created successfully!',
-    token: generateToken(user._id),
+    token: userRole === 'agent' ? null : generateToken(user._id),
     user: {
       _id: user._id,
       firstName: user.firstName,

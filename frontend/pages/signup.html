@@ -204,11 +204,14 @@
 
     try {
       const data = await Auth.register(payload);
-      saveAuth(data.token, data.user);
-      showToast(`Account created! Welcome 🎉`);
-      setTimeout(() => {
-        window.location.href = role === 'agent' ? 'dashboard-agent.html' : 'dashboard-visitor.html';
-      }, 800);
+      if (role === 'agent') {
+        showToast('Agent registered! Please wait for admin approval.');
+        setTimeout(() => window.location.href = 'login.html', 2000);
+      } else {
+        saveAuth(data.token, data.user);
+        showToast(`Account created! Welcome 🎉`);
+        setTimeout(() => window.location.href = 'dashboard-visitor.html', 800);
+      }
     } catch (err) {
       showToast(err.message, 'error');
       btn.textContent = 'Create Account →';
