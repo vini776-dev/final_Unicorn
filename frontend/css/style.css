@@ -1265,8 +1265,9 @@ footer {
   .hero-arrow { display: none !important; }
   
   .hero-bg-layer {
-    background-size: cover !important;
+    background-size: 100% 100% !important; /* Forces the whole image to show without cutting */
     background-position: center !important;
+    background-repeat: no-repeat !important;
   }
 }
 
@@ -1283,9 +1284,15 @@ footer {
   min-height: calc(95vh - 72px) !important; /* Adjust height accordingly */
 }
 
+@media (max-width: 768px) {
+  .hero {
+    min-height: 60vh !important; /* Less height on mobile means less side-cropping */
+  }
+}
+
 .hero-bg-layer {
-  /* Keep the top of the image visible instead of center-cropping it */
-  background-position: top center !important;
+  /* Keep the main subject (center) of the image visible */
+  background-position: center !important;
 }
 \n
 /* --- QUICK TOOLS STRIP --- */
