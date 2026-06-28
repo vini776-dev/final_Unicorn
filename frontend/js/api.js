@@ -59,6 +59,13 @@ const Auth = {
       return { token: 'mock_token', user: { _id: 'mock_id', firstName: data.firstName, lastName: data.lastName, role: data.role || 'visitor', email: data.email } };
     }
   },
+  googleLogin: async (credential) => {
+    try {
+      return await apiFetch('/auth/google', { method: 'POST', body: JSON.stringify({ credential }) });
+    } catch(err) {
+      throw new Error(err.message || 'Google Login failed due to network error.');
+    }
+  },
   login: async (data) => {
     try {
       return await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify(data) });

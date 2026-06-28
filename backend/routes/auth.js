@@ -4,6 +4,8 @@ const asyncHandler = require('express-async-handler');
 const jwt  = require('jsonwebtoken');
 const User = require('../models/User');
 const { protect } = require('../middleware/auth');
+const { OAuth2Client } = require('google-auth-library');
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 // ── Generate JWT Token ──
 const generateToken = (id) => {
@@ -145,6 +147,62 @@ router.put('/profile', protect, asyncHandler(async (req, res) => {
     success: true,
     message: 'Profile updated.',
     user: { _id: updated._id, firstName: updated.firstName, lastName: updated.lastName, email: updated.email, phone: updated.phone, role: updated.role },
+  });
+}));
+
+// ── @route  POST /api/auth/google
+// ── @desc   Google Sign In / Sign Up
+// ── @access Public
+router.post('/google', asyncHandler(async (req, res) => {
+  const { credential } = req.body;
+  if (!credential) {
+    res.status(400); throw new Error('Missing Google credential.');
+  }
+
+  // Verify the Google JWT token
+  const ticket = await client.verifyIdToken({
+    idToken: credential,
+    audience: process.env.GOOGLE_CLIENT_ID,
+  });
+  
+  const payload = ticket.getPayload();
+  const { sub: googleId, email, given_name: firstName, family_name: lastName } = payload;
+
+  // Check if user already exists
+  let user = await User.findOne({ email });
+
+  if (!user) {
+    // If not, create a new visitor user
+    user = await User.create({
+      firstName,
+      lastName: lastName || ' ',
+      email,
+      googleId,
+      role: 'visitor',
+      isApproved: true, // Visitors don't need approval
+    });
+  } else if (!user.googleId) {
+    // If user exists but no googleId (signed up via normal form), link it
+    user.googleId = googleId;
+    await user.save();
+  }
+
+  if (user.role === 'agent' && !user.isApproved) {
+    res.status(403); throw new Error('Your agent account is pending admin approval.');
+  }
+
+  res.status(200).json({
+    success: true,
+    message: 'Google login successful',
+    token: generateToken(user._id),
+    user: {
+      _id: user._id,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.email,
+      role: user.role,
+      isApproved: user.isApproved,
+    },
   });
 }));
 

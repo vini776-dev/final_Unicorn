@@ -119,6 +119,25 @@
       <button class="auth-btn" onclick="handleLogin()">Login →</button>
 
       <div class="auth-divider"><span>or</span></div>
+      
+      <!-- Google Auth Button -->
+      <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+        <div id="g_id_onload"
+           data-client_id="820834530557-8s9gqnikfh93tnmirea8fjr6o1jrk5rm.apps.googleusercontent.com"
+           data-context="signin"
+           data-ux_mode="popup"
+           data-callback="handleGoogleCallback"
+           data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin"
+           data-type="standard"
+           data-shape="rectangular"
+           data-theme="outline"
+           data-text="signin_with"
+           data-size="large"
+           data-logo_alignment="left">
+        </div>
+      </div>
 
       <div class="auth-switch">
         Don't have an account? <a href="signup.html">Sign Up Free</a>
@@ -126,9 +145,30 @@
     </div>
   </div>
 
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="../js/api.js"></script>
 <script src="../js/main.js"></script>
 <script>
+  async function handleGoogleCallback(response) {
+    if (response.credential) {
+      try {
+        const btn = document.querySelector('.auth-btn');
+        btn.textContent = 'Logging in...';
+        
+        const data = await Auth.googleLogin(response.credential);
+        
+        saveAuth(data.token, data.user);
+        showToast('Login successful! 🎉');
+        setTimeout(() => {
+          window.location.href = data.user.role === 'admin' ? 'dashboard-admin.html' 
+            : data.user.role === 'agent' ? 'dashboard-agent.html' : 'dashboard-visitor.html';
+        }, 800);
+      } catch (err) {
+        showToast(err.message, 'error');
+        document.querySelector('.auth-btn').textContent = 'Login →';
+      }
+    }
+  }
   function setRole(role, btn) {
     document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');

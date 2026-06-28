@@ -144,15 +144,60 @@
 
       <button class="auth-btn" onclick="handleSignup()">Create Account →</button>
 
+      <div style="text-align: center; color: #999; margin: 20px 0; font-size: 14px;">or</div>
+      
+      <!-- Google Auth Button -->
+      <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+        <div id="g_id_onload"
+           data-client_id="820834530557-8s9gqnikfh93tnmirea8fjr6o1jrk5rm.apps.googleusercontent.com"
+           data-context="signup"
+           data-ux_mode="popup"
+           data-callback="handleGoogleCallback"
+           data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin"
+           data-type="standard"
+           data-shape="rectangular"
+           data-theme="outline"
+           data-text="signup_with"
+           data-size="large"
+           data-logo_alignment="left">
+        </div>
+      </div>
+
       <div class="auth-switch">
         Already have an account? <a href="login.html">Login</a>
       </div>
     </div>
   </div>
 
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="../js/api.js"></script>
 <script src="../js/main.js"></script>
 <script>
+  async function handleGoogleCallback(response) {
+    if (!document.getElementById('termsCheck').checked) {
+      showToast('Please accept the terms to continue with Google.', 'error'); return;
+    }
+    if (response.credential) {
+      try {
+        const btn = document.querySelector('.auth-btn');
+        btn.textContent = 'Creating account...';
+        
+        const data = await Auth.googleLogin(response.credential);
+        
+        saveAuth(data.token, data.user);
+        showToast('Account created successfully! 🎉');
+        setTimeout(() => {
+          window.location.href = data.user.role === 'admin' ? 'dashboard-admin.html' 
+            : data.user.role === 'agent' ? 'dashboard-agent.html' : 'dashboard-visitor.html';
+        }, 800);
+      } catch (err) {
+        showToast(err.message, 'error');
+        document.querySelector('.auth-btn').textContent = 'Create Account →';
+      }
+    }
+  }
   function setRole(role, btn) {
     document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
