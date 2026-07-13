@@ -21,10 +21,10 @@ const seed = async () => {
 
     // ── Create Admin ──
     const admin = await User.create({
-      firstName: 'Vinit',
+      firstName: 'John',
       lastName:  'Singh',
-      email:     process.env.ADMIN_EMAIL || 'vinit@unicornvistarealty.com',
-      phone:     '+919321484558',
+      email:     process.env.ADMIN_EMAIL || 'admin@unicornvistarealty.com',
+      phone:     '+919876543210',
       password:  process.env.ADMIN_PASSWORD || 'Admin@UVR2025',
       role:      'admin',
       isApproved: true,

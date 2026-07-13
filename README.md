@@ -1,6 +1,6 @@
 # 🦄 Unicorn Vista Realty — Full Project
 
-**Owner:** Vinit Singh | **Phone:** +91 93214 84558
+**Owner:** John Doe | **Phone:** +91 98765 43210
 **Company:** Unicorn Vista Realty | **Area:** Vasai-Virar, Maharashtra
 
 ---
@@ -97,7 +97,7 @@ Server: **http://localhost:5000**
 
 | Role    | Email                              | Password      |
 |---------|------------------------------------|---------------|
-| Admin   | vinit@unicornvistarealty.com       | Admin@UVR2025 |
+| Admin   | admin@unicornvistarealty.com       | Admin@UVR2025 |
 | Agent   | ramesh@unicornvistarealty.com      | Agent@123     |
 | Visitor | rahul@example.com                  | Visitor@123   |
 
@@ -146,8 +146,8 @@ http://localhost:5000/api
 ---
 
 ## 📞 Contact
-**Vinit Singh** — Unicorn Vista Realty
-📞 +91 93214 84558
+**John Doe** — Unicorn Vista Realty
+📞 +91 98765 43210
 📍 Vasai-Nalasopara East, Maharashtra
 
 *Built with ❤️ for Vasai-Virar's real estate market*

@@ -1,6 +1,6 @@
 # 🦄 Unicorn Vista Realty — Backend Setup Guide
 
-**Owner:** Vinit Singh | **Phone:** +91 93214 84558
+**Owner:** John Doe | **Phone:** +91 98765 43210
 **Area:** Vasai-Virar, Maharashtra
 
 ---
@@ -65,7 +65,7 @@ Then open `.env` and fill in:
 node seed.js
 ```
 This creates:
-- 👑 Admin: vinit@unicornvistarealty.com / Admin@UVR2025
+- 👑 Admin: admin@unicornvistarealty.com / Admin@UVR2025
 - 🏢 Agent: ramesh@unicornvistarealty.com / Agent@123
 - 👤 Visitor: rahul@example.com / Visitor@123
 - 5 sample properties
@@ -147,4 +147,4 @@ GET /api/properties?listingType=buy&locality=Vasai West&bhk=2&minPrice=2000000&m
 
 ---
 
-*Built for Unicorn Vista Realty — Vasai-Virar | Vinit Singh +91 93214 84558*
+*Built for Unicorn Vista Realty — Vasai-Virar | John Doe +91 98765 43210*

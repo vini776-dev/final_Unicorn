@@ -32,8 +32,8 @@ app.get('/api/health', (req, res) => {
     message: '✅ Unicorn Vista Realty API is running!',
     version: '1.0.0',
     company: 'Unicorn Vista Realty — Vasai-Virar',
-    owner: 'Vinit Singh',
-    contact: '+91 93214 84558',
+    owner: 'John Doe',
+    contact: '+91 98765 43210',
   });
 });
 
