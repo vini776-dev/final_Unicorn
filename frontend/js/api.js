@@ -52,12 +52,7 @@ const apiFetch = async (endpoint, options = {}) => {
 // ══════════════════════════════════════════════
 const Auth = {
   register: async (data) => {
-    try {
-      return await apiFetch('/auth/register', { method: 'POST', body: JSON.stringify(data) });
-    } catch(err) {
-      console.log('Mocking register fallback due to offline backend');
-      return { token: 'mock_token', user: { _id: 'mock_id', firstName: data.firstName, lastName: data.lastName, role: data.role || 'visitor', email: data.email } };
-    }
+    return await apiFetch('/auth/register', { method: 'POST', body: JSON.stringify(data) });
   },
   googleLogin: async (credential) => {
     try {
@@ -67,19 +62,13 @@ const Auth = {
     }
   },
   login: async (data) => {
-    try {
-      return await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify(data) });
-    } catch(err) {
-      console.log('Mocking login fallback due to offline backend');
-      return { token: 'mock_token', user: { _id: 'mock_id', firstName: 'Test', lastName: 'User', role: data.role || 'visitor', email: data.email } };
-    }
+    return await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify(data) });
   },
   me: async () => {
-    try { return await apiFetch('/auth/me'); } catch(err) { return { _id:'mock_id', firstName:'Test' }; }
+    return await apiFetch('/auth/me');
   },
   update: async (data) => {
-    try { return await apiFetch('/auth/profile', { method: 'PUT', body: JSON.stringify(data) }); }
-    catch(err) { return { user: { ...data } }; }
+    return await apiFetch('/auth/profile', { method: 'PUT', body: JSON.stringify(data) });
   }
 };
 
