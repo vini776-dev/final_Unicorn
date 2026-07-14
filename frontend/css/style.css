@@ -1265,7 +1265,7 @@ footer {
   .hero-arrow { display: none !important; }
   
   .hero-bg-layer {
-    background-size: 100% 100% !important; /* Forces the whole image to show without cutting */
+    background-size: cover !important; /* Proper cover so image fills without distortion */
     background-position: center !important;
     background-repeat: no-repeat !important;
   }
