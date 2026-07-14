@@ -2135,3 +2135,80 @@ footer {
     width: 90%;
   }
 }
+
+
+/* QUICK ACTION BUTTONS - OPTION 2 */
+.qa-grid-container {
+  max-width: 1200px;
+  margin: -20px auto 30px;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.qa-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.qa-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.1);
+}
+.qa-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+.qa-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  color: var(--text-dark);
+}
+.qa-line {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+}
+/* Colors */
+.qa-card.buy .qa-icon { color: #6366f1; }
+.qa-card.buy .qa-line { background: #6366f1; }
+.qa-card.buy:hover { border-color: #6366f1; }
+
+.qa-card.rent .qa-icon { color: #10b981; }
+.qa-card.rent .qa-line { background: #10b981; }
+.qa-card.rent:hover { border-color: #10b981; }
+
+.qa-card.new .qa-icon { color: #3b82f6; }
+.qa-card.new .qa-line { background: #3b82f6; }
+.qa-card.new:hover { border-color: #3b82f6; }
+
+.qa-card.emi .qa-icon { color: #f59e0b; }
+.qa-card.emi .qa-line { background: #f59e0b; }
+.qa-card.emi:hover { border-color: #f59e0b; }
+
+@media(max-width: 900px) {
+  .qa-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .qa-grid-container { margin-top: 20px; }
+}
+@media(max-width: 480px) {
+  .qa-grid { gap: 12px; }
+  .qa-card { padding: 16px 12px; border-radius: 12px; }
+  .qa-icon { font-size: 24px; margin-bottom: 10px; }
+  .qa-title { font-size: 13px; margin-bottom: 8px; }
+  .qa-grid-container { padding: 0 16px; }
+}
