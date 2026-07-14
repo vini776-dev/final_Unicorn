@@ -18,6 +18,24 @@
     .gallery-thumb:hover, .gallery-thumb.active { opacity:1; border-color: var(--color-primary); }
     @media(max-width:600px){ .gallery-main{height:260px;} .gallery-thumbs{grid-template-columns:repeat(3,1fr);} }
 
+
+    /* PROPERTY TABS */
+    .property-tabs { display:flex; border-bottom:2px solid var(--border); margin-bottom:24px; gap:30px; font-weight:500; overflow-x:auto; white-space:nowrap; padding-bottom:8px; }
+    .prop-tab { cursor:pointer; color:var(--text-soft); padding-bottom:10px; margin-bottom:-10px; border-bottom:3px solid transparent; transition:0.2s; }
+    .prop-tab:hover { color:var(--color-primary-dark); }
+    .prop-tab.active { color:var(--color-primary-dark); border-bottom-color:var(--color-primary); font-weight:600; }
+    .prop-tab-content { display:none; animation:fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+    
+    .info-box { flex:1; }
+    .info-label { font-size:12px; color:var(--text-soft); margin-bottom:4px; }
+    .info-val { font-weight:600; color:var(--text-dark); font-size:15px; }
+
+    .nearby-item { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border:1px solid var(--border); border-radius:8px; margin-bottom:12px; background:#fafafa; }
+    .nearby-icon { font-size:20px; }
+    .nearby-name { font-weight:500; color:var(--text-dark); font-size:14px; margin-left:12px; flex:1; }
+    .nearby-dist { font-size:13px; color:var(--text-soft); font-weight:600; }
+
     /* DETAIL LEFT */
     .prop-title-row { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
     .prop-detail-title { font-family: var(--font-display); font-size:clamp(22px,3vw,32px); font-weight:700; color: var(--color-primary-dark); }
@@ -161,75 +179,108 @@
       <div class="spec-item"><div class="spec-icon">🚗</div><div class="spec-val">1</div><div class="spec-label">Parking</div></div>
     </div>
 
-    <!-- DESCRIPTION -->
-    <div class="section-block">
-      <h3>About This Property</h3>
-      <p class="prop-description">This beautifully designed 2 BHK flat is located in the heart of Vasai West, just a 5-minute walk from the railway station. The apartment features a spacious living room with large windows offering natural light throughout the day, a modern modular kitchen, two well-sized bedrooms, and two bathrooms. The society is gated with 24-hour security. Ideal for families and working professionals commuting to Mumbai.</p>
-      <p style="margin-top:12px;">The property is RERA registered and legally clear. Possession is immediate. Loan assistance available through our partnered banks (SBI, HDFC, ICICI).</p>
+
+    <!-- TABS -->
+    <div class="property-tabs">
+      <div class="prop-tab active" onclick="switchPropTab('overview', this)">Overview</div>
+      <div class="prop-tab" onclick="switchPropTab('floorplan', this)">Floor Plan</div>
+      <div class="prop-tab" onclick="switchPropTab('amenities', this)">Amenities</div>
+      <div class="prop-tab" onclick="switchPropTab('gallery', this)">Gallery</div>
+      <div class="prop-tab" onclick="switchPropTab('neighbourhood', this)">Neighbourhood</div>
     </div>
 
-    <!-- AMENITIES -->
-    <div class="section-block">
-      <h3>Amenities</h3>
-      <div class="amenities-grid">
-        <div class="amenity-item"><span>🔐</span> 24/7 Security</div>
-        <div class="amenity-item"><span>🛗</span> Lift Available</div>
-        <div class="amenity-item"><span>🚗</span> Covered Parking</div>
-        <div class="amenity-item"><span>💧</span> 24hr Water Supply</div>
-        <div class="amenity-item"><span>⚡</span> Power Backup</div>
-        <div class="amenity-item"><span>🌳</span> Garden Area</div>
-        <div class="amenity-item"><span>🏋️</span> Gym</div>
-        <div class="amenity-item"><span>🏊</span> Swimming Pool</div>
-        <div class="amenity-item"><span>🛝</span> Kids Play Area</div>
-        <div class="amenity-item"><span>📡</span> CCTV Cameras</div>
-        <div class="amenity-item"><span>🧹</span> Maintenance Staff</div>
-        <div class="amenity-item"><span>🌐</span> Internet Ready</div>
+    <!-- OVERVIEW TAB -->
+    <div id="tab-overview" class="prop-tab-content" style="display:block;">
+      <div class="section-block" style="display:flex; flex-wrap:wrap; gap:30px; margin-bottom:20px; background:#fbfbfb;">
+         <div class="info-box">
+           <div class="info-label">Possession Start Date</div>
+           <div class="info-val dyn-possession-date">-</div>
+         </div>
+         <div class="info-box">
+           <div class="info-label">Status</div>
+           <div class="info-val dyn-status" style="color:green;">-</div>
+         </div>
+         <div class="info-box">
+           <div class="info-label">Total Launched Apartments</div>
+           <div class="info-val dyn-total-units">-</div>
+         </div>
+      </div>
+
+      <div class="section-block">
+        <h3>About This Property</h3>
+        <p class="prop-description"></p>
+      </div>
+
+      <div class="section-block">
+        <h3>Property Details</h3>
+        <table class="details-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 0;color:var(--text-soft);width:50%;">Property Type</td>
+            <td style="padding:10px 0;color:var(--text-dark);font-weight:500;" class="dyn-type">-</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 0;color:var(--text-soft);">Transaction Type</td>
+            <td style="padding:10px 0;color:var(--text-dark);font-weight:500;" class="dyn-listing">-</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 0;color:var(--text-soft);">Possession Status</td>
+            <td style="padding:10px 0;color:green;font-weight:500;" class="dyn-possession">-</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 0;color:var(--text-soft);">Age of Property</td>
+            <td style="padding:10px 0;color:var(--text-dark);font-weight:500;" class="dyn-age">-</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 0;color:var(--text-soft);">Total Floors</td>
+            <td style="padding:10px 0;color:var(--text-dark);font-weight:500;" class="dyn-floors">-</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 0;color:var(--text-soft);">Facing</td>
+            <td style="padding:10px 0;color:var(--text-dark);font-weight:500;" class="dyn-facing">-</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 0;color:var(--text-soft);">RERA Number</td>
+            <td style="padding:10px 0;color:var(--text-dark);font-weight:500;" class="dyn-rera">-</td>
+          </tr>
+        </table>
       </div>
     </div>
 
-    <!-- PROPERTY DETAILS TABLE -->
-    <div class="section-block">
-      <h3>Property Details</h3>
-      <table class="details-table" style="width:100%;border-collapse:collapse;font-size:13px;">
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:10px 0;color:var(--text-soft);width:50%;">Property Type</td>
-          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">Flat / Apartment</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:10px 0;color:var(--text-soft);">Transaction Type</td>
-          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">New Property (Buy)</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:10px 0;color:var(--text-soft);">Possession Status</td>
-          <td style="padding:10px 0;color:green;font-weight:500;">Ready to Move</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:10px 0;color:var(--text-soft);">Age of Property</td>
-          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">3 Years</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:10px 0;color:var(--text-soft);">Total Floors</td>
-          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">10 Floors</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:10px 0;color:var(--text-soft);">Facing</td>
-          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">East</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;color:var(--text-soft);">RERA Number</td>
-          <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">P99000012345</td>
-        </tr>
-      </table>
+    <!-- FLOOR PLAN TAB -->
+    <div id="tab-floorplan" class="prop-tab-content">
+      <div class="section-block" style="text-align:center;">
+         <img src="" id="floorPlanImg" style="max-width:100%; border-radius:8px; display:none;" alt="Floor Plan" />
+         <p id="noFloorPlanMsg" style="color:var(--text-soft); padding:30px;">Floor plan not available for this property.</p>
+      </div>
     </div>
 
-    <!-- MAP -->
-    <div class="section-block">
-      <h3>Location on Map</h3>
-      <iframe class="map-frame"
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2866.4460735098037!2d72.82394237521358!3d19.406822681867098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7a924b1252565%3A0x546b4fe93976a91a!2sUnicorn%20Kids%20Preschool%20Vasai-Nalasopara%20East!5e1!3m2!1sen!2sin!4v1779470621861!5m2!1sen!2sin"
-        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-      <p style="font-size:12px;color:var(--text-soft);margin-top:10px;">📍 Vasai West — 5 min from Railway Station · 2 min from Highway</p>
+    <!-- AMENITIES TAB -->
+    <div id="tab-amenities" class="prop-tab-content">
+       <div class="section-block">
+         <div class="amenities-grid" id="dyn-amenities-grid">
+         </div>
+       </div>
+    </div>
+
+    <!-- GALLERY TAB -->
+    <div id="tab-gallery" class="prop-tab-content">
+       <div class="section-block">
+         <div class="gallery-thumbs" id="dyn-gallery-tab" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px;">
+         </div>
+       </div>
+    </div>
+
+    <!-- NEIGHBOURHOOD TAB -->
+    <div id="tab-neighbourhood" class="prop-tab-content">
+       <div class="section-block">
+         <h3 style="margin-bottom:16px;">Nearby Places</h3>
+         <div id="dyn-neighbourhood-list"></div>
+       </div>
+       <div class="section-block">
+         <h3>Location on Map</h3>
+         <iframe class="map-frame" id="prop-map-frame" src="" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+         <p style="font-size:12px;color:var(--text-soft);margin-top:10px;" class="prop-location-text"></p>
+       </div>
     </div>
 
   </div><!-- end left -->
@@ -352,6 +403,14 @@
 
 <script src="../js/main.js"></script>
 <script>
+
+    window.switchPropTab = function(tabId, btn) {
+      document.querySelectorAll('.prop-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.prop-tab-content').forEach(c => c.style.display = 'none');
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabId).style.display = 'block';
+    };
+
   updateNavbar();
 
   const DEFAULT_IMG = 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=85';
@@ -427,52 +486,81 @@
     // Description
     document.querySelector('.prop-description').textContent = p.description;
 
-    // Amenities
-    const amenityLabels = {
-      security:'24/7 Security', lift:'Lift Available', parking:'Covered Parking',
-      water:'24hr Water Supply', power:'Power Backup', garden:'Garden Area',
-      gym:'Gym', pool:'Swimming Pool', playground:'Kids Play Area',
-      cctv:'CCTV Cameras', maintenance:'Maintenance Staff', internet:'Internet Ready'
-    };
-    const amenityIcons = {
-      security:'🔐', lift:'🛗', parking:'🚗', water:'💧', power:'⚡',
-      garden:'🌳', gym:'🏋️', pool:'🏊', playground:'🛝', cctv:'📡',
-      maintenance:'🧹', internet:'🌐'
-    };
-    if (p.amenities && p.amenities.length > 0) {
-      document.querySelector('.amenities-grid').innerHTML = p.amenities.map(a =>
-        `<div class="amenity-item"><span>${amenityIcons[a] || '✅'}</span> ${amenityLabels[a] || a}</div>`
-      ).join('');
+    // Populate new fields
+    document.querySelector('.dyn-possession-date').textContent = p.possessionDate || '-';
+    document.querySelector('.dyn-status').textContent = p.possession === 'ready' ? 'Completed' : (p.possession === 'under_construction' ? 'Under Construction' : 'New');
+    document.querySelector('.dyn-total-units').textContent = p.totalUnits || '-';
+
+    document.querySelector('.dyn-type').textContent = p.propertyType || '-';
+    document.querySelector('.dyn-listing').textContent = p.listingType === 'buy' ? 'New Property (Buy)' : (p.listingType === 'rent' ? 'Rent' : 'Resale');
+    document.querySelector('.dyn-possession').textContent = p.possession === 'ready' ? 'Ready to Move' : 'Under Construction';
+    document.querySelector('.dyn-age').textContent = p.ageOfProperty || 'New';
+    document.querySelector('.dyn-floors').textContent = p.totalFloors ? p.totalFloors + ' Floors' : '-';
+    document.querySelector('.dyn-facing').textContent = p.facing || '-';
+    document.querySelector('.dyn-rera').textContent = p.reraNumber || 'Not Registered';
+
+    // Floor Plan
+    const fpImg = document.getElementById('floorPlanImg');
+    const fpMsg = document.getElementById('noFloorPlanMsg');
+    if (p.floorPlanImage) {
+      fpImg.src = p.floorPlanImage;
+      fpImg.style.display = 'inline-block';
+      fpMsg.style.display = 'none';
     } else {
-      document.querySelector('.amenities-grid').innerHTML = '<div style="color:var(--text-soft);font-size:13px;">Standard common amenities apply. No specific extras listed.</div>';
+      fpImg.style.display = 'none';
+      fpMsg.style.display = 'block';
     }
 
-    // Details table
-    document.querySelector('.details-table').innerHTML = `
-      <tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:10px 0;color:var(--text-soft);width:50%;">Property Type</td>
-        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;text-transform:capitalize;">${p.propertyType}</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:10px 0;color:var(--text-soft);">Transaction Type</td>
-        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;text-transform:capitalize;">${p.listingType}</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:10px 0;color:var(--text-soft);">Possession Status</td>
-        <td style="padding:10px 0;color:green;font-weight:500;">${p.possession === 'ready' ? 'Ready to Move' : p.possession === 'under_construction' ? 'Under Construction' : 'New'}</td>
-      </tr>
-      ${p.floor ? `<tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:10px 0;color:var(--text-soft);">Floor</td>
-        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">${p.floor}${p.totalFloors ? ' of ' + p.totalFloors : ''}</td>
-      </tr>` : ''}
-      ${p.facing ? `<tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:10px 0;color:var(--text-soft);">Facing</td>
-        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">${p.facing}</td>
-      </tr>` : ''}
-      ${p.reraNumber ? `<tr>
-        <td style="padding:10px 0;color:var(--text-soft);">RERA Number</td>
-        <td style="padding:10px 0;color:var(--text-dark);font-weight:500;">${p.reraNumber}</td>
-      </tr>` : ''}`;
+    // Nearby Places
+    const nbList = document.getElementById('dyn-neighbourhood-list');
+    if (p.nearbyPlaces && p.nearbyPlaces.length > 0) {
+      nbList.innerHTML = p.nearbyPlaces.map(n => {
+        let icon = '📍';
+        if(n.type === 'School') icon = '🏫';
+        if(n.type === 'Hospital') icon = '🏥';
+        if(n.type === 'Mall') icon = '🛍️';
+        return `<div class="nearby-item">
+          <div class="nearby-icon">${icon}</div>
+          <div class="nearby-name">${n.name}</div>
+          <div class="nearby-dist">${n.distance}</div>
+        </div>`;
+      }).join('');
+    } else {
+      nbList.innerHTML = '<p style="color:var(--text-soft);">No nearby places listed.</p>';
+    }
+
+    // Amenities Grid (Custom names support)
+    const amGrid = document.getElementById('dyn-amenities-grid');
+    if (p.amenities && p.amenities.length > 0) {
+      const iconMap = {
+        'Car Parking': '🚗', 'Garden': '🌳', 'Power Backup': '⚡', 'Security guards': '🔐',
+        'Lift Available': '🛗', "Children's play area": '🛝', 'Gym': '🏋️', 'Water Supply': '💧',
+        'security':'🔐', 'lift':'🛗', 'parking':'🚗', 'water':'💧', 'power':'⚡', 'cctv':'📡'
+      };
+      amGrid.innerHTML = p.amenities.map(a => 
+        `<div class="amenity-item"><span style="font-size:24px;">${iconMap[a] || '✅'}</span> ${a}</div>`
+      ).join('');
+    } else {
+      amGrid.innerHTML = '<p style="color:var(--text-soft);">No specific amenities listed.</p>';
+    }
+
+    // Map logic (simple embed url generation based on locality if no maplink provided)
+    if(p.mapLink) {
+       document.getElementById('prop-map-frame').src = p.mapLink;
+    } else {
+       const q = encodeURIComponent(p.locality + ', Vasai-Virar, Maharashtra');
+       document.getElementById('prop-map-frame').src = 'https://www.google.com/maps/embed/v1/place?key=MOCK_KEY&q=' + q;
+       // For mock purposes without API key, just show a static maps embed link of Vasai:
+       document.getElementById('prop-map-frame').src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.535098037!2d72.82394237521358!3d19.406822681867098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI0JzI0LjYiTiA3MsKwNDknMjYuMiJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin';
+    }
+
+    // Gallery Tab (Clone images)
+    const galTab = document.getElementById('dyn-gallery-tab');
+    if(p.images && p.images.length > 0) {
+       galTab.innerHTML = p.images.map(img => `<img src="${img.url}" style="width:100%;height:100px;object-fit:cover;border-radius:8px;" />`).join('');
+    } else {
+       galTab.innerHTML = '<p>No additional photos.</p>';
+    }
 
     // Sticky card
     document.querySelector('.sticky-price').innerHTML =

@@ -377,6 +377,12 @@
         </div>
         <div class="form-group"><label>Floor</label><input type="text" id="prop-floor" placeholder="e.g. 5th of 10"/></div>
         <div class="form-group form-full"><label>Full Address</label><input type="text" id="prop-address" placeholder="Society name, street, landmark..."/></div>
+        <div class="form-group"><label>Possession Date</label><input type="text" id="prop-possession" placeholder="e.g. Nov 16"/></div>
+        <div class="form-group"><label>Total Units / Apartments</label><input type="number" id="prop-totalunits" placeholder="e.g. 48"/></div>
+        <div class="form-group form-full"><label>Floor Plan Image URL</label><input type="text" id="prop-floorplan" placeholder="https://..."/></div>
+        <div class="form-group"><label>Nearby School (Name | Distance)</label><input type="text" id="prop-school" placeholder="e.g. ABC School | 1.5 km"/></div>
+        <div class="form-group"><label>Nearby Hospital (Name | Distance)</label><input type="text" id="prop-hospital" placeholder="e.g. XYZ Hospital | 2 km"/></div>
+        <div class="form-group"><label>Nearby Mall (Name | Distance)</label><input type="text" id="prop-mall" placeholder="e.g. City Mall | 3 km"/></div>
         <div class="form-group"><label>RERA Number (if any)</label><input type="text" id="prop-rera" placeholder="e.g. P99000012345"/></div>
         <div class="form-group form-full"><label>Description</label>
           <textarea id="prop-desc" rows="4" placeholder="Describe the property — features, nearby landmarks, society name..."></textarea>
@@ -384,14 +390,14 @@
         <div class="form-group form-full">
           <label>Amenities</label>
           <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13px;padding:8px 0;" id="prop-amenities">
-            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="security" style="width:auto;"> 24/7 Security</label>
-            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="lift" style="width:auto;"> Lift</label>
-            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="parking" style="width:auto;"> Parking</label>
-            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="water" style="width:auto;"> Water Supply</label>
-            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="power" style="width:auto;"> Power Backup</label>
-            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="gym" style="width:auto;"> Gym</label>
-            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="pool" style="width:auto;"> Swimming Pool</label>
-            <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;"><input type="checkbox" value="cctv" style="width:auto;"> CCTV</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" value="Car Parking" style="width:auto;"> Car Parking</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" value="Garden" style="width:auto;"> Garden</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" value="Power Backup" style="width:auto;"> Generator facility</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" value="Security guards" style="width:auto;"> Security guards</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" value="Lift Available" style="width:auto;"> Lift Available</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" value="Children's play area" style="width:auto;"> Children's play area</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" value="Gym" style="width:auto;"> Gym</label>
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" value="Water Supply" style="width:auto;"> Water Supply</label>
           </div>
         </div>
         <div class="form-group form-full">
@@ -906,6 +912,18 @@
     const description = document.getElementById('prop-desc')?.value;
     const reraNumber  = document.getElementById('prop-rera')?.value;
     const amenities   = Array.from(document.querySelectorAll('#prop-amenities input[type=checkbox]:checked')).map(cb => cb.value);
+    
+    const possessionDate = document.getElementById('prop-possession')?.value;
+    const totalUnits  = document.getElementById('prop-totalunits')?.value;
+    const floorPlanImage = document.getElementById('prop-floorplan')?.value;
+    const school      = document.getElementById('prop-school')?.value;
+    const hospital    = document.getElementById('prop-hospital')?.value;
+    const mall        = document.getElementById('prop-mall')?.value;
+
+    let nearbyPlaces = [];
+    if(school) nearbyPlaces.push({ type: 'School', name: school.split('|')[0]?.trim(), distance: school.split('|')[1]?.trim() });
+    if(hospital) nearbyPlaces.push({ type: 'Hospital', name: hospital.split('|')[0]?.trim(), distance: hospital.split('|')[1]?.trim() });
+    if(mall) nearbyPlaces.push({ type: 'Mall', name: mall.split('|')[0]?.trim(), distance: mall.split('|')[1]?.trim() });
 
     if (!title || !price || !locality || !description) {
       showToast('Please fill Title, Price, Location and Description.', 'error');
@@ -937,6 +955,10 @@
       locality, floor, address, description, reraNumber,
       isReraApproved: !!reraNumber,
       amenities,
+      possessionDate,
+      totalUnits: Number(totalUnits) || 0,
+      floorPlanImage,
+      nearbyPlaces,
       ...(images.length > 0 && { images }),
     };
 

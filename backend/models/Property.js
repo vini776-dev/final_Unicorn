@@ -51,16 +51,27 @@ const propertySchema = new mongoose.Schema({
   ],
 
   // ── AMENITIES ──
-  amenities: [{
-    type: String,
-    enum: ['security', 'lift', 'parking', 'water', 'power', 'garden', 'gym', 'pool', 'cctv', 'internet', 'maintenance', 'playground'],
-  }],
+  amenities: [{ type: String }], // Array of strings (e.g. 'Car Parking', 'Garden', 'Power Backup', etc.)
 
   // ── LEGAL ──
   reraNumber:    { type: String },
   isReraApproved:{ type: Boolean, default: false },
   ageOfProperty: { type: String },
   possession:    { type: String, enum: ['ready', 'under_construction', 'new'], default: 'ready' },
+  possessionDate:{ type: String }, // e.g. "Nov '26"
+  totalUnits:    { type: Number },
+
+  // ── FLOOR PLAN ──
+  floorPlanImage: { type: String },
+
+  // ── NEIGHBOURHOOD ──
+  nearbyPlaces: [
+    {
+      type: { type: String }, // e.g., 'School', 'Hospital', 'Mall'
+      name: { type: String },
+      distance: { type: String } // e.g., '1.5 km'
+    }
+  ],
 
   // ── OWNERSHIP ──
   agent: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
