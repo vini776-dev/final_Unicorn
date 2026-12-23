@@ -32,7 +32,7 @@ const apiFetch = async (endpoint, options = {}) => {
 
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3000);
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
     
     const res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers, signal: controller.signal });
     clearTimeout(timeoutId);
